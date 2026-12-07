@@ -1,11 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
-<<<<<<< HEAD
-=======
 import { geocodificarDireccion } from "../api";
 import { contenidoTexto } from "../utilidades/leafletTexto";
->>>>>>> 2292969e032026aaf1771a69c05b6b40329c1e8b
 
 const TIJUANA: L.LatLngExpression = [32.5149, -117.0382];
 const TESELA = "https://tile.openstreetmap.org/{z}/{x}/{y}.png";
