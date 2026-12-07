@@ -495,7 +495,6 @@ class CasosDemoSeeder extends Seeder
                 'comision_mxn' => $comision,
                 'comision_pct' => $pctStr,
                 'costo_mxn' => $costoStr,
-                'alquiler_n_mxn' => '0.00',
                 'cotizacion_id' => (string) $cotizacion->id,
             ];
 
