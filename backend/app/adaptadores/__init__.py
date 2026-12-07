@@ -13,14 +13,18 @@ from app.adaptadores.avisos import (
 )
 from app.adaptadores.correo import ResultadoCorreo, enviar_correo
 from app.adaptadores.osm import (
+    DireccionReversa,
     PuntoMapa,
     VistaMapa,
     atribucion_osm,
+    geocodificar_consulta,
+    geocodificar_reversa,
     geocodificar_ubicacion,
     guardar_ubicacion,
     persistir_coordenadas,
     tesela_url,
     url_mapa,
+    url_nominatim_reversa,
     vista_mapa,
 )
 from app.adaptadores.recuperacion import confirmar_recuperacion, solicitar_recuperacion
@@ -35,9 +39,13 @@ __all__ = [
     "confirmar_recuperacion",
     "ReferenciaArchivo",
     "subir_archivo",
+    "DireccionReversa",
     "PuntoMapa",
     "VistaMapa",
+    "geocodificar_consulta",
+    "geocodificar_reversa",
     "geocodificar_ubicacion",
+    "url_nominatim_reversa",
     "guardar_ubicacion",
     "persistir_coordenadas",
     "url_mapa",

@@ -6,7 +6,7 @@ from fastapi import HTTPException
 from app.core.config import settings
 from app.models.entities import Usuario
 from app.models.enums import TipoCuenta
-from app.services.reportes import listar_reportes_perfil, registrar_reporte
+from app.services.reportes import listar_reportes, listar_reportes_perfil, registrar_reporte
 from tests.sesion_memoria import SesionMemoria
 from tests.test_flujo_h3_h14 import _categoria, _cliente, _datos, _empresa
 from app.services.cotizaciones import cotizar
@@ -44,7 +44,7 @@ def test_cliente_solo_ve_sus_reportes() -> None:
     assert propios[0].accion == "a"
 
 
-def test_proveedor_ve_cierre_y_cotizar() -> None:
+def test_proveedor_no_consulta_reportes_de_perfil() -> None:
     sesion = SesionMemoria()
     cliente = _cliente(sesion)
     empresa, _tecnico = _empresa(sesion)
@@ -61,8 +61,11 @@ def test_proveedor_ve_cierre_y_cotizar() -> None:
     )
     del_cliente = asyncio.run(listar_reportes_perfil(sesion, cliente))
     assert any(item.metrica == "publicar" for item in del_cliente)
-    del_prov = asyncio.run(listar_reportes_perfil(sesion, empresa))
-    assert any(item.metrica == "enviar" for item in del_prov)
+    with pytest.raises(HTTPException) as error:
+        asyncio.run(listar_reportes_perfil(sesion, empresa))
+    assert error.value.status_code == 403
+    del_admin = asyncio.run(listar_reportes(sesion, perfil_proveedor_id=empresa.perfil_proveedor_id))
+    assert any(item.metrica == "enviar" for item in del_admin)
 
 
 def test_admin_no_usa_reportes_de_perfil() -> None:

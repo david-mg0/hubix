@@ -27,8 +27,8 @@ Reglas que el SRS afirma o que el equipo cerró.
 
 ### RN-004 Publicar solicitud
 - Cuando: el usuario del perfil cliente publica soporte.
-- Entonces: la solicitud queda abierta, con el problema, la categoría y la ubicación, validada antes de guardarse.
-- Título, descripción, categoría y ubicación dejan de poder cambiarse cuando algún proveedor acepta. Para cambiarlos se cancela y se publica otra solicitud.
+- Entonces: la solicitud queda abierta con el problema, la **intención**, el **síntoma o razón** y la ubicación, validada antes de guardarse.
+- Título, descripción, intención, síntoma y ubicación dejan de poder cambiarse cuando algún proveedor acepta. La categoría derivada (Hardware/Software/…) no se edita a mano. Para cambiar el pedido se cancela y se publica otra solicitud.
 
 ### RN-005 Aceptar o denegar
 - Cuando: la solicitud está abierta y entra en lo que el proveedor puede atender. Si está dirigida a otro perfil (RN-010), este proveedor no la ve.
@@ -260,7 +260,7 @@ Lo mueven los usuarios del perfil proveedor (administrativo o técnico). Para pa
 
 **Perfil cliente** (un usuario): tipo `persona | empresa`. Si es empresa, nombre comercial. No confundir con `tipo_cuenta = empresa`.
 
-**Perfil proveedor:** tipo `persona | empresa`, nombre comercial o razón social, descripción de servicios, al menos una categoría. Lo usan cuentas `empresa` y `negocio`.
+**Perfil proveedor:** tipo `persona | empresa`, nombre comercial o razón social, descripción de servicios, al menos un tipo de trabajo (`intencion`) y un síntoma/razón cubiertos. Las categorías Hardware/Software/… se derivan. Lo usan cuentas `empresa` y `negocio`.
 
 **Ubicación** (obligatoria en ambos perfiles y en la solicitud): calle y número, colonia, ciudad, estado, código postal. Se guarda y se muestra con OpenStreetMap; latitud y longitud si el punto del mapa las necesita.
 
@@ -268,7 +268,7 @@ Lo mueven los usuarios del perfil proveedor (administrativo o técnico). Para pa
 
 **Usuario de `negocio`,** además: función `administrativo_campo` (única cuenta del perfil).
 
-**Solicitud:** título, descripción del problema, categoría, ubicación del servicio (precarga la del cliente y se puede cambiar).
+**Solicitud:** título, descripción del problema, `intencion` (`arreglar|diagnosticar|instalar|asesoria`), `sintoma` (código del catálogo de esa intención), ubicación del servicio (precarga la del cliente y se puede cambiar).
 
 **Cotización:** descripción del trabajo, costo en MXN, condiciones (plazo y alcance en texto).
 

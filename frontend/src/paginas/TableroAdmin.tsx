@@ -12,13 +12,13 @@ import {
   LuWrench,
 } from "react-icons/lu";
 import { Link } from "react-router-dom";
-import { useAdminTopbarAcciones, useAdminTopbarTitulo } from "../admin/AdminTopbar";
+import { useAdminTopbarAcciones, useAdminTopbarSubtitulo, useAdminTopbarTitulo } from "../admin/AdminTopbar";
 import { BarraScroll } from "../components/BarraScroll";
 import { obtenerTableroAdmin, type InicioAdmin, type SerieAltas, type SerieComision } from "../api";
 import "../tablero-admin.css";
 
 type Escena = "operacion" | "comunidad";
-type Tono = "acento" | "info" | "ok" | "medio" | "alto" | "critico" | "neutro";
+export type Tono = "acento" | "info" | "ok" | "medio" | "alto" | "critico" | "neutro";
 
 const ETIQUETAS = ["1", "5", "10", "15", "20", "25", "30"];
 const CEROS = Array.from({ length: 30 }, () => 0);
@@ -193,7 +193,8 @@ export function TableroAdmin() {
 
   const decididas = datos.cotizaciones_aceptadas + datos.cotizaciones_rechazadas;
   const tasaAceptacion = decididas > 0 ? Math.round((datos.cotizaciones_aceptadas / decididas) * 100) : null;
-  useAdminTopbarTitulo("Panel de control");
+  useAdminTopbarTitulo("Inicio");
+  useAdminTopbarSubtitulo("Salud del marketplace: casos en curso, plazos y padrón.");
 
   const accionesTopbar = useMemo(
     () => (
@@ -288,8 +289,8 @@ export function TableroAdmin() {
                 <div className="card-titulos">
                   <h2>Comisión</h2>
                 </div>
-                <Link to="/admin/ingresos" className="card-link">
-                  Ingresos <LuArrowUpRight aria-hidden />
+                <Link to="/admin/metricas" className="card-link">
+                  Métricas <LuArrowUpRight aria-hidden />
                 </Link>
               </header>
               {cargando ? (
@@ -522,7 +523,7 @@ export function TableroAdmin() {
 
 /* ─────────────────────────── Piezas ─────────────────────────── */
 
-function Stat({
+export function Stat({
   icono,
   etiqueta,
   valor,
@@ -548,7 +549,7 @@ function Stat({
   );
 }
 
-function MiniStat({ etiqueta, valor, tono }: { etiqueta: string; valor: number; tono: Tono }) {
+export function MiniStat({ etiqueta, valor, tono }: { etiqueta: string; valor: number; tono: Tono }) {
   return (
     <div className="mini-stat" data-tono={tono}>
       <span>{etiqueta}</span>
@@ -566,18 +567,20 @@ function Tile({ tono, etiqueta, valor }: { tono: Tono; etiqueta: string; valor: 
   );
 }
 
-function GraficaArea({
+export function GraficaArea({
   serie,
   etiquetas,
   tono,
   formato,
   etiqueta,
+  rotuloPunto,
 }: {
   serie: number[];
   etiquetas: string[];
   tono: "acento" | "ok";
   formato: (valor: number) => string;
   etiqueta: string;
+  rotuloPunto?: (indice: number) => string;
 }) {
   const id = useId();
   const caja = useRef<HTMLDivElement>(null);
@@ -654,7 +657,7 @@ function GraficaArea({
           }}
         >
           <strong>{formato(valores[hover])}</strong>
-          <span>Día {hover + 1}</span>
+          <span>{rotuloPunto ? rotuloPunto(hover) : `Día ${hover + 1}`}</span>
         </div>
       ) : null}
       <div className="grafica-dias" aria-hidden="true">
@@ -666,7 +669,7 @@ function GraficaArea({
   );
 }
 
-function Anillo({
+export function Anillo({
   segmentos,
   centroValor,
   centroEtiqueta,
@@ -689,11 +692,11 @@ function Anillo({
         <circle className="anillo-fondo" cx="55" cy="55" r={r} />
         {segmentos
           .filter((s) => s.valor > 0)
-          .map((s) => {
+          .map((s, indice) => {
             const fraccion = s.valor / total;
             const trazo = (
               <circle
-                key={s.tono}
+                key={`${s.tono}-${indice}`}
                 className="anillo-seg"
                 data-tono={s.tono}
                 cx="55"

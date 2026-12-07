@@ -1,90 +1,123 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import {
   aceptarSolicitudProveedor,
   denegarSolicitudProveedor,
   mercadoProveedor,
   type Solicitud,
+  etiquetaIntencion,
+  etiquetaRazon,
 } from "../../api";
 import {
-  AccionesFila,
-  AvisoLista,
-  BarraLista,
-  BotonTexto,
-  EstadoLista,
-  FiltroLista,
-  PieLista,
-  VistaLista,
-} from "../../vista-lista/VistaLista";
+  FiltroMercadoMulti,
+  parametrosMercadoDesdeFiltros,
+  type FiltroMercadoEstado,
+} from "../../components/FiltroMercadoMulti";
+import { AvisoLista, BarraLista, EstadoLista, PieLista, VistaLista } from "../../vista-lista/VistaLista";
+import { Button } from "@/components/ui/button";
 import { coincideBusqueda, marcaTiempo, ordenarPor, useOrden } from "../../vista-lista/orden";
-import { fechaDia, horaCorta } from "../../utilidades/formato";
+import { fechaDia, horaCorta, tituloEstado } from "../../utilidades/formato";
 import { MapaSolicitudes, type PinSolicitud } from "./MapaSolicitudes";
+import { BarraScroll } from "../../components/BarraScroll";
 import "./proveedor-listas.css";
 
-type ColSolicitud = "solicitud" | "categoria" | "ubicacion" | "creada" | "accion";
+type ColSolicitud = "solicitud" | "pedido" | "ubicacion" | "creada" | "accion";
+
+function leerModoFiltro(valor: string | null, personalizado: string | null): FiltroMercadoEstado {
+  if (!valor) return { modo: "perfil", valores: [] };
+  if (valor === "personalizado") {
+    const valores = (personalizado ?? "")
+      .split(",")
+      .map((item) => item.trim())
+      .filter(Boolean);
+    return valores.length ? { modo: "personalizado", valores } : { modo: "perfil", valores: [] };
+  }
+  if (valor === "todos") return { modo: "todos", valores: [] };
+  if (valor === "perfil") return { modo: "perfil", valores: [] };
+  return { modo: "perfil", valores: [] };
+}
 
 export function SolicitudesProveedor() {
   const navigate = useNavigate();
+  const [params, setParams] = useSearchParams();
   const [lista, setLista] = useState<Solicitud[]>([]);
   const [cargando, setCargando] = useState(true);
   const [error, setError] = useState("");
   const [aviso, setAviso] = useState("");
+  const [avisosMercado, setAvisosMercado] = useState<string[]>([]);
   const [busqueda, setBusqueda] = useState("");
-  const [categoria, setCategoria] = useState("todas");
   const [seleccionada, setSeleccionada] = useState<string | null>(null);
+  const [porDenegar, setPorDenegar] = useState<string | null>(null);
   const orden = useOrden<ColSolicitud>("creada", "desc", ["creada"]);
+
+  const [filtroIntenciones, setFiltroIntenciones] = useState<FiltroMercadoEstado>(() =>
+    leerModoFiltro(params.get("fi"), params.get("fiv")),
+  );
+  const [filtroSintomas, setFiltroSintomas] = useState<FiltroMercadoEstado>(() =>
+    leerModoFiltro(params.get("fs"), params.get("fsv")),
+  );
+
+  useEffect(() => {
+    const siguientes = new URLSearchParams(params);
+    siguientes.set("fi", filtroIntenciones.modo);
+    if (filtroIntenciones.modo === "personalizado" && filtroIntenciones.valores.length) {
+      siguientes.set("fiv", filtroIntenciones.valores.join(","));
+    } else {
+      siguientes.delete("fiv");
+    }
+    siguientes.set("fs", filtroSintomas.modo);
+    if (filtroSintomas.modo === "personalizado" && filtroSintomas.valores.length) {
+      siguientes.set("fsv", filtroSintomas.valores.join(","));
+    } else {
+      siguientes.delete("fsv");
+    }
+    setParams(siguientes, { replace: true });
+  }, [filtroIntenciones, filtroSintomas, setParams]);
 
   const recargar = useCallback(async () => {
     try {
-      setLista(await mercadoProveedor());
+      const salida = await mercadoProveedor(parametrosMercadoDesdeFiltros(filtroIntenciones, filtroSintomas));
+      setLista(salida.solicitudes);
+      setAvisosMercado(salida.avisos);
       setError("");
     } catch (causa) {
       setError(causa instanceof Error ? causa.message : "No se pudo cargar el mercado");
     }
-  }, []);
+  }, [filtroIntenciones, filtroSintomas]);
 
   useEffect(() => {
+    setCargando(true);
     void recargar().finally(() => setCargando(false));
   }, [recargar]);
-
-  const enTijuana = useMemo(() => lista.filter((s) => esTijuana(s.ubicacion?.ciudad)), [lista]);
-
-  const categorias = useMemo(
-    () => [
-      { valor: "todas", etiqueta: "Todas" },
-      ...[...new Set(enTijuana.map((s) => s.categoria).filter(Boolean))]
-        .sort((a, b) => a.localeCompare(b, "es"))
-        .map((c) => ({ valor: c, etiqueta: c })),
-    ],
-    [enTijuana],
-  );
 
   const visibles = useMemo(
     () =>
       ordenarPor(
-        enTijuana.filter(
-          (s) =>
-            (categoria === "todas" || s.categoria === categoria) &&
-            coincideBusqueda(
-              busqueda,
-              s.titulo,
-              s.descripcion,
-              s.categoria,
-              s.ubicacion?.colonia,
-              s.ubicacion?.ciudad,
-              s.ubicacion?.codigo_postal,
-            ),
+        lista.filter((s) =>
+          coincideBusqueda(
+            busqueda,
+            s.titulo,
+            s.descripcion,
+            s.intencion ? etiquetaIntencion(s.intencion) : "",
+            s.sintoma ? etiquetaRazon(s.intencion, s.sintoma) : "",
+            s.ubicacion?.colonia,
+            s.ubicacion?.ciudad,
+            s.ubicacion?.codigo_postal,
+          ),
         ),
         orden,
         {
           solicitud: (s) => s.titulo,
-          categoria: (s) => s.categoria,
+          pedido: (s) =>
+            [s.intencion ? etiquetaIntencion(s.intencion) : "", s.sintoma ? etiquetaRazon(s.intencion, s.sintoma) : ""]
+              .filter(Boolean)
+              .join(" "),
           ubicacion: (s) => lugarSolicitud(s),
           creada: (s) => marcaTiempo(s.creado_en),
           accion: () => "",
         },
       ),
-    [enTijuana, categoria, busqueda, orden],
+    [lista, busqueda, orden],
   );
 
   const pines = useMemo(() => separarSolapes(visibles.map((s, i) => pinDe(s, i + 1))), [visibles]);
@@ -102,14 +135,15 @@ export function SolicitudesProveedor() {
 
   function restablecer() {
     setBusqueda("");
-    setCategoria("todas");
+    setFiltroIntenciones({ modo: "perfil", valores: [] });
+    setFiltroSintomas({ modo: "perfil", valores: [] });
   }
 
   async function aceptar(s: Solicitud) {
     setAviso("");
     try {
       await aceptarSolicitudProveedor(s.id);
-      navigate("/proveedor/servicios", { state: { cotizarId: s.id } });
+      navigate("/proveedor/trabajos", { state: { cotizarId: s.id } });
     } catch (causa) {
       setError(causa instanceof Error ? causa.message : "No se pudo aceptar");
     }
@@ -120,6 +154,7 @@ export function SolicitudesProveedor() {
     try {
       await denegarSolicitudProveedor(s.id);
       setAviso("Solicitud denegada.");
+      setPorDenegar(null);
       setSeleccionada((actual) => (actual === s.id ? null : actual));
       await recargar();
     } catch (causa) {
@@ -131,36 +166,43 @@ export function SolicitudesProveedor() {
     <VistaLista
       className="sol-mapa-vista"
       titulo="Solicitudes del mercado"
-      descripcion="Solo Tijuana. Acepta o deniega; si aceptas, cotizas en Servicios dentro de 24 horas."
+      descripcion="Ves todas las solicitudes abiertas. Filtra por tipo de trabajo y razón; acepta o deniega. Si aceptas, cotizas en Trabajos dentro de 24 horas."
     >
       <BarraLista
         busqueda={busqueda}
         onBusqueda={setBusqueda}
-        placeholder="Buscar título, categoría o colonia"
+        placeholder="Buscar título o colonia"
         onActualizar={recargar}
       >
-        <FiltroLista
-          id="filtro-categoria-solicitudes"
-          etiqueta="Categoría"
-          valor={categoria}
-          opciones={categorias}
-          onCambio={setCategoria}
+        <FiltroMercadoMulti
+          intenciones={filtroIntenciones}
+          sintomas={filtroSintomas}
+          onIntenciones={setFiltroIntenciones}
+          onSintomas={setFiltroSintomas}
         />
       </BarraLista>
       {error ? <AvisoLista tono="error">{error}</AvisoLista> : null}
+      {avisosMercado.map((texto) => (
+        <AvisoLista key={texto}>
+          {texto}
+        </AvisoLista>
+      ))}
       {!error && aviso ? <AvisoLista tono="ok">{aviso}</AvisoLista> : null}
       <div className="sol-mapa-cuerpo">
         <div className="sol-mapa">
           <MapaSolicitudes pines={pines} seleccionada={seleccionada} onSeleccionar={setSeleccionada} />
         </div>
-        <aside className="sol-mapa-lista" aria-label="Solicitudes en Tijuana">
+        <aside className="sol-mapa-lista" aria-label="Solicitudes del mercado">
+          <BarraScroll>
           {cargando ? (
-            <EstadoLista>Cargando…</EstadoLista>
+            <EstadoLista variante="carga">Cargando mercado</EstadoLista>
           ) : visibles.length === 0 ? (
-            enTijuana.length === 0 ? (
-              <EstadoLista>No hay solicitudes en Tijuana para tu perfil.</EstadoLista>
+            lista.length === 0 && !busqueda.trim() ? (
+              <EstadoLista variante="vacio" titulo="Sin solicitudes en el mercado">
+                No hay solicitudes abiertas con estos filtros.
+              </EstadoLista>
             ) : (
-              <EstadoLista onRestablecer={restablecer}>
+              <EstadoLista variante="filtro" titulo="Nada coincide" onRestablecer={restablecer}>
                 {busqueda.trim()
                   ? `Ninguna solicitud coincide con «${busqueda.trim()}».`
                   : "Ninguna solicitud está en este filtro."}
@@ -188,7 +230,9 @@ export function SolicitudesProveedor() {
                         <strong>{s.titulo}</strong>
                         {s.descripcion ? <span className="sol-mapa-card-meta">{s.descripcion}</span> : null}
                         <span className="sol-mapa-card-lugar">
-                          {s.categoria || "Sin categoría"}
+                          {s.intencion ? etiquetaIntencion(s.intencion) : "—"}
+                          {s.sintoma ? ` · ${etiquetaRazon(s.intencion, s.sintoma)}` : ""}
+                          {s.clasificacion_pendiente ? " · clasificación pendiente" : ""}
                           {s.ubicacion?.colonia ? ` · ${s.ubicacion.colonia}` : ""}
                           {s.ubicacion?.codigo_postal ? ` · CP ${s.ubicacion.codigo_postal}` : ""}
                         </span>
@@ -198,31 +242,98 @@ export function SolicitudesProveedor() {
                         </span>
                       </span>
                     </button>
-                    <AccionesFila>
-                      <BotonTexto onClick={() => void aceptar(s)}>Aceptar</BotonTexto>
-                      <BotonTexto peligro onClick={() => void denegar(s)}>
-                        Denegar
-                      </BotonTexto>
-                    </AccionesFila>
+                    <div className="sol-mapa-acciones">
+                      <Button type="button" className="sol-mapa-aceptar" onClick={() => void aceptar(s)}>
+                        Aceptar
+                      </Button>
+                      {porDenegar === s.id ? (
+                        <div className="sol-mapa-confirmar-denegar">
+                          <p>¿Denegar esta solicitud? No volverá a tu mercado.</p>
+                          <Button type="button" variant="destructive" onClick={() => void denegar(s)}>
+                            Sí, denegar
+                          </Button>
+                          <Button type="button" variant="outline" onClick={() => setPorDenegar(null)}>
+                            No
+                          </Button>
+                        </div>
+                      ) : (
+                        <Button type="button" variant="outline" onClick={() => setPorDenegar(s.id)}>
+                          Denegar
+                        </Button>
+                      )}
+                    </div>
+                    <p className="sol-mapa-plazo">Si aceptas, cotiza en 24 h</p>
+                    {s.id === seleccionada ? (
+                      <div className="sol-mapa-detalle">
+                        <dl>
+                          <div>
+                            <dt>Dirección</dt>
+                            <dd>
+                              {[
+                                s.ubicacion?.calle_numero,
+                                s.ubicacion?.colonia,
+                                s.ubicacion?.ciudad,
+                                s.ubicacion?.estado,
+                                s.ubicacion?.codigo_postal,
+                              ]
+                                .filter(Boolean)
+                                .join(", ")}
+                            </dd>
+                          </div>
+                          <div>
+                            <dt>Coordenadas</dt>
+                            <dd>
+                              {s.ubicacion?.latitud != null && s.ubicacion?.longitud != null
+                                ? `${s.ubicacion.latitud}, ${s.ubicacion.longitud}`
+                                : "—"}
+                            </dd>
+                          </div>
+                          <div>
+                            <dt>Tipo de trabajo</dt>
+                            <dd>{s.intencion ? etiquetaIntencion(s.intencion) : "—"}</dd>
+                          </div>
+                          <div>
+                            <dt>Razón</dt>
+                            <dd>{s.sintoma ? etiquetaRazon(s.intencion, s.sintoma) : "—"}</dd>
+                          </div>
+                          <div>
+                            <dt>Creada</dt>
+                            <dd>
+                              {fechaDia(s.creado_en)}
+                              {horaCorta(s.creado_en) ? ` · ${horaCorta(s.creado_en)}` : ""}
+                            </dd>
+                          </div>
+                          <div>
+                            <dt>Datos</dt>
+                            <dd>{s.datos_cerrados ? "Cerrados" : "Abiertos"}</dd>
+                          </div>
+                          <div>
+                            <dt>Tu participación</dt>
+                            <dd>
+                              {s.participacion_estado
+                                ? tituloEstado(s.participacion_estado)
+                                : "Sin participación"}
+                            </dd>
+                          </div>
+                        </dl>
+                      </div>
+                    ) : null}
                   </article>
                 </li>
               ))}
             </ul>
           )}
+          </BarraScroll>
         </aside>
       </div>
       {!cargando ? (
         <PieLista>
-          {visibles.length} en Tijuana
-          {visibles.length !== enTijuana.length ? ` · ${enTijuana.length} en total` : ""}
+          {visibles.length} en esta vista
+          {visibles.length !== lista.length ? ` · ${lista.length} en total` : ""}
         </PieLista>
       ) : null}
     </VistaLista>
   );
-}
-
-function esTijuana(ciudad?: string | null): boolean {
-  return (ciudad ?? "").trim().toLowerCase() === "tijuana";
 }
 
 function lugarSolicitud(s: Solicitud): string {

@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
+import { contenidoTexto } from "../../utilidades/leafletTexto";
 
 export type PinSolicitud = {
   id: string;
@@ -69,7 +70,7 @@ export function MapaSolicitudes({
         zIndexOffset: activa ? 800 : pin.numero,
         title: pin.titulo,
       });
-      marcador.bindTooltip(pin.titulo, { direction: "top", offset: [0, -36] });
+      marcador.bindTooltip(contenidoTexto(pin.titulo), { direction: "top", offset: [0, -36] });
       marcador.on("click", () => onSeleccionarRef.current(pin.id));
       marcador.addTo(grupo);
     }
@@ -91,7 +92,17 @@ export function MapaSolicitudes({
     instancia.fitBounds(limites.pad(0.25), { maxZoom: 14, animate: true });
   }, [pines, seleccionada]);
 
-  return <div ref={contenedor} className="sol-mapa-lienzo" role="img" aria-label="Mapa de solicitudes en Tijuana" />;
+  return (
+    <>
+      <div ref={contenedor} className="sol-mapa-lienzo" role="region" aria-label="Mapa de solicitudes en Tijuana" />
+      <p className="sol-mapa-leyenda">
+        <span className="sol-mapa-leyenda-muestra" />
+        Solicitud
+        <span className="sol-mapa-leyenda-muestra sol-mapa-leyenda-muestra-activa" />
+        Seleccionada
+      </p>
+    </>
+  );
 }
 
 function iconoPin(numero: number, activa: boolean): L.DivIcon {

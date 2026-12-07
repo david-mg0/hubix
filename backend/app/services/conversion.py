@@ -6,10 +6,17 @@ from sqlmodel.ext.asyncio.session import AsyncSession
 
 from app.models.entities import Auditoria, Usuario
 from app.models.enums import FuncionProveedor, TipoCuenta
-from app.schemas.flujo import BajaUsuarioIn, ConversionAutorizarIn, ConversionOut, ConversionPedirIn
+from app.schemas.flujo import (
+    BajaUsuarioIn,
+    ConversionAutorizarIn,
+    ConversionOut,
+    ConversionPedirEstadoOut,
+    ConversionPedirIn,
+)
 from app.services.auditoria import registrar_evento
 from app.services.empresa_usuarios import baja_usuario_extra, primera_cuenta
 from app.services.perfiles import es_lado_administrativo, es_proveedor
+from app.services.solicitudes_activas import MOTIVO_SOLICITUDES_ACTIVAS, contar_solicitudes_activas_perfil
 
 
 def _hacia(valor: str) -> TipoCuenta:
@@ -71,6 +78,38 @@ def _out(
     )
 
 
+async def _solicitudes_activas_del_perfil(session: AsyncSession, actor: Usuario) -> int:
+    return await contar_solicitudes_activas_perfil(
+        session,
+        perfil_proveedor_id=actor.perfil_proveedor_id,
+        perfil_cliente_id=actor.perfil_cliente_id,
+    )
+
+
+async def estado_pedido_conversion(session: AsyncSession, actor: Usuario) -> ConversionPedirEstadoOut:
+    if not es_proveedor(actor) or not es_lado_administrativo(actor):
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Solo un administrativo o administrativo de campo pide la conversión de su perfil",
+        )
+    perfil_id = actor.perfil_proveedor_id
+    assert perfil_id is not None
+    pendiente = await _pedido_pendiente(session, perfil_id) is not None
+    activas = await _solicitudes_activas_del_perfil(session, actor)
+    motivo: str | None = None
+    puede = not pendiente and activas == 0
+    if pendiente:
+        motivo = "Ya hay un pedido de conversión pendiente."
+    elif activas > 0:
+        motivo = MOTIVO_SOLICITUDES_ACTIVAS
+    return ConversionPedirEstadoOut(
+        puede_pedir=puede,
+        motivo=motivo,
+        solicitudes_activas=activas,
+        conversion_pendiente=pendiente,
+    )
+
+
 async def pedir_conversion(session: AsyncSession, actor: Usuario, datos: ConversionPedirIn) -> ConversionOut:
     if not es_proveedor(actor) or not es_lado_administrativo(actor):
         raise HTTPException(
@@ -86,6 +125,9 @@ async def pedir_conversion(session: AsyncSession, actor: Usuario, datos: Convers
         raise HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_ENTITY, detail="La conversión solo es empresa ↔ negocio")
     if await _pedido_pendiente(session, perfil_id) is not None:
         raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="Ya hay un pedido de conversión pendiente")
+    activas = await _solicitudes_activas_del_perfil(session, actor)
+    if activas > 0:
+        raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail=MOTIVO_SOLICITUDES_ACTIVAS)
     cuentas = await _cuentas(session, perfil_id)
     extras = [item.id for item in cuentas if item.id != primera_cuenta(cuentas).id and item.baja_procesada_en is None]
     detalle = f"hacia={hacia.value};extras={','.join(str(x) for x in extras)}"
@@ -180,8 +222,17 @@ async def autorizar_conversion(
     pedido = await _pedido_pendiente(session, perfil_id)
     if pedido is None:
         raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="No hay un pedido de conversión pendiente")
-    hacia = _parse_hacia(pedido.detalle)
     cuentas = await _cuentas(session, perfil_id)
+    if cuentas:
+        primera_cuenta_activa = primera_cuenta(cuentas)
+        activas = await contar_solicitudes_activas_perfil(
+            session,
+            perfil_proveedor_id=perfil_id,
+            perfil_cliente_id=primera_cuenta_activa.perfil_cliente_id,
+        )
+        if activas > 0:
+            raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail=MOTIVO_SOLICITUDES_ACTIVAS)
+    hacia = _parse_hacia(pedido.detalle)
     if not cuentas:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="No existe ese perfil")
     primera = primera_cuenta(cuentas)

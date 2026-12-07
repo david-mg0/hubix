@@ -1,21 +1,21 @@
 /* Vista Usuarios v2 · React (desde prototipo usuarios-v2) */
 
 .vista-usuarios-v2 {
-  --ground: #f6f9fc;
-  --surface: #ffffff;
-  --raised: #eef3f7;
-  --border: #e3e8ee;
-  --rule: #e9eef3;
-  --control: #cbd5e1;
-  --text: #111827;
-  --muted: #646464;
-  --faint: #7a7a7a;
-  --accent: #306998;
-  --accent-soft: #e4eef6;
-  --accent-track: #c5d7e8;
-  --accent-ink: #4584b6;
-  --primary: #111827;
-  --primary-ink: #ffffff;
+  --ground: var(--nx-paper);
+  --surface: var(--nx-raised);
+  --raised: var(--nx-surface);
+  --border: var(--nx-line);
+  --rule: var(--nx-line);
+  --control: var(--nx-line);
+  --text: var(--nx-ink);
+  --muted: var(--nx-muted);
+  --faint: var(--nx-faint);
+  --accent: var(--nx-accent);
+  --accent-soft: var(--nx-accent-soft);
+  --accent-track: color-mix(in srgb, var(--nx-accent) 35%, var(--nx-raised));
+  --accent-ink: var(--nx-accent);
+  --primary: var(--nx-ink);
+  --primary-ink: var(--nx-accent-ink);
   --negative: #c4242a;
   --pill-positive-bg: #dcfce7;
   --pill-positive-ink: #14532d;
@@ -983,21 +983,21 @@
 /* El diseño define sus propias variables en claro; aquí se re-mapean para
    que las tarjetas, campos y el riel respeten el tema oscuro. */
 [data-tema="oscuro"] .vista-usuarios-v2 {
-  --ground: #0d1116;
-  --surface: #161d25;
-  --raised: #1c2630;
-  --border: #2a3846;
-  --rule: #232e3a;
-  --control: #3a4d5e;
-  --text: #e8eef3;
-  --muted: #a8b8c5;
-  --faint: #8b9cab;
-  --accent: #6aa8d4;
-  --accent-soft: #1b2a37;
-  --accent-track: #2d4256;
-  --accent-ink: #bcd9ee;
-  --primary: #3573a4;
-  --primary-ink: #fbfbfb;
+  --ground: var(--nx-paper);
+  --surface: var(--nx-raised);
+  --raised: var(--nx-surface);
+  --border: var(--nx-line);
+  --rule: var(--nx-line);
+  --control: var(--nx-line);
+  --text: var(--nx-ink);
+  --muted: var(--nx-muted);
+  --faint: var(--nx-faint);
+  --accent: var(--nx-accent);
+  --accent-soft: var(--nx-accent-soft);
+  --accent-track: color-mix(in srgb, var(--nx-accent) 35%, var(--nx-raised));
+  --accent-ink: var(--nx-accent);
+  --primary: var(--nx-accent);
+  --primary-ink: var(--nx-accent-ink);
   --negative: #f07070;
   --pill-positive-bg: #12351f;
   --pill-positive-ink: #86efac;

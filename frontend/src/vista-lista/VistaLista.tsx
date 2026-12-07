@@ -4,7 +4,7 @@ import { cn } from "cn";
 import { Button } from "@/components/ui/button";
 import { Desplegable } from "../components/Desplegable";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
-import { useAccionesEnTopbar, useEnAdminShell } from "../admin/AdminTopbar";
+import { useAccionesEnTopbar, useAdminTopbarSubtitulo } from "../admin/AdminTopbar";
 import { BarraScroll } from "../components/BarraScroll";
 import { fechaDia, horaCorta } from "../utilidades/formato";
 import { inicialesDe, tonoDeTexto, type Orden } from "./orden";
@@ -36,6 +36,7 @@ export function VistaLista({
   className?: string;
 }) {
   const enAdmin = useAccionesEnTopbar(acciones ?? null);
+  useAdminTopbarSubtitulo(enAdmin && typeof descripcion === "string" ? descripcion : null);
   return (
     <section
       className={cn("vista-lista", enAdmin ? "hub-page vista-lista-admin" : "vista-lista-sesion", className)}
@@ -156,7 +157,7 @@ function BotonActualizar({ onActualizar }: { onActualizar: () => Promise<unknown
   );
 }
 
-export type OpcionFiltro<T extends string> = { valor: T; etiqueta: string };
+export type OpcionFiltro<T extends string> = { valor: T; etiqueta: string; grupo?: string };
 
 /** Etiqueta + select compacto, igual que «Estado» en Usuarios. */
 export function FiltroLista<T extends string>({
@@ -166,6 +167,8 @@ export function FiltroLista<T extends string>({
   opciones,
   onCambio,
   ancho = "6.75rem",
+  className,
+  menuClassName,
 }: {
   id: string;
   etiqueta: string;
@@ -173,9 +176,11 @@ export function FiltroLista<T extends string>({
   opciones: readonly OpcionFiltro<T>[];
   onCambio: (valor: T) => void;
   ancho?: string;
+  className?: string;
+  menuClassName?: string;
 }) {
   return (
-    <span className="vl-filtro">
+    <span className={cn("vl-filtro", className)}>
       <label className="vl-filtro-etiq" htmlFor={id}>
         {etiqueta}
       </label>
@@ -186,7 +191,8 @@ export function FiltroLista<T extends string>({
         value={valor}
         placeholder={etiqueta}
         onChange={(v) => onCambio(v as T)}
-        opciones={opciones.map((o) => ({ valor: o.valor, etiqueta: o.etiqueta }))}
+        listaClassName={menuClassName}
+        opciones={opciones.map((o) => ({ valor: o.valor, etiqueta: o.etiqueta, grupo: o.grupo }))}
       />
     </span>
   );
@@ -209,16 +215,16 @@ export function AvisoLista({
 
 /** Zona con scroll propio que contiene la tabla o el estado vacío. */
 export function ListaScroll({ children }: { children: ReactNode }) {
-  const enAdmin = useEnAdminShell();
-  if (enAdmin) {
-    return <BarraScroll className="vl-scroll">{children}</BarraScroll>;
-  }
-  return <div className="vl-scroll">{children}</div>;
+  return <BarraScroll className="vl-scroll">{children}</BarraScroll>;
 }
 
 /** Contenido con padding dentro de la mesa, para vistas que no son tabla (formularios, avisos). */
 export function CuerpoLista({ children }: { children: ReactNode }) {
-  return <div className="vl-cuerpo">{children}</div>;
+  return (
+    <BarraScroll className="vl-cuerpo-scroll">
+      <div className="vl-cuerpo">{children}</div>
+    </BarraScroll>
+  );
 }
 
 export type ColumnaLista<C extends string> = {
@@ -229,6 +235,8 @@ export type ColumnaLista<C extends string> = {
   alinear?: "derecha";
   /** Ancho CSS de la columna (p. ej. "38%" o "9rem"). */
   ancho?: string;
+  /** Se oculta bajo 760px para dejar visibles las acciones. */
+  ocultaMovil?: boolean;
 };
 
 export function TablaLista<C extends string>({
@@ -244,7 +252,14 @@ export function TablaLista<C extends string>({
     <table className="vl-tabla">
       <colgroup>
         {columnas.map((c) => (
-          <col key={c.id} style={c.ancho ? { width: c.ancho } : undefined} />
+          <col
+            key={c.id}
+            className={cn(
+              c.ocultaMovil && "vl-col-movil-oculta",
+              (c.id === "acciones" || c.id === "accion") && "vl-col-acciones",
+            )}
+            style={c.ancho ? { width: c.ancho } : undefined}
+          />
         ))}
       </colgroup>
       <thead>
@@ -257,7 +272,11 @@ export function TablaLista<C extends string>({
               <th
                 key={c.id}
                 scope="col"
-                className={cn(c.alinear === "derecha" && "vl-derecha")}
+                className={cn(
+                  c.alinear === "derecha" && "vl-derecha",
+                  c.ocultaMovil && "vl-col-movil-oculta",
+                  (c.id === "acciones" || c.id === "accion") && "vl-col-acciones",
+                )}
                 aria-sort={ariaSort}
               >
                 {ordenable ? (
@@ -395,24 +414,61 @@ export function Ausente({ titulo }: { titulo?: string }) {
   );
 }
 
-/** Mensaje centrado para carga, vacío o filtro sin resultados. */
+export type VarianteEstadoLista = "carga" | "vacio" | "error" | "filtro";
+
+/** Carga (esqueleto), vacío que enseña el siguiente paso, error con reintento o filtro sin resultados. */
 export function EstadoLista({
+  variante,
+  titulo,
   children,
   onRestablecer,
   textoRestablecer = "Restablecer filtros",
+  onReintentar,
+  accion,
 }: {
-  children: ReactNode;
+  variante?: VarianteEstadoLista;
+  titulo?: string;
+  children?: ReactNode;
   onRestablecer?: () => void;
   textoRestablecer?: string;
+  onReintentar?: () => void;
+  accion?: ReactNode;
 }) {
+  const textoPlano = typeof children === "string" ? children : "";
+  const modo: VarianteEstadoLista =
+    variante ??
+    (onRestablecer ? "filtro" : onReintentar ? "error" : /cargando/i.test(textoPlano) ? "carga" : "vacio");
+
+  if (modo === "carga") {
+    return (
+      <div className="vl-esqueleto" aria-busy="true" aria-live="polite">
+        <span className="sr-only">{textoPlano || "Cargando"}</span>
+        {Array.from({ length: 6 }, (_, i) => (
+          <div key={i} className="vl-esqueleto-fila">
+            <span className="vl-esqueleto-hueso vl-esqueleto-hueso-a" />
+            <span className="vl-esqueleto-hueso vl-esqueleto-hueso-b" />
+            <span className="vl-esqueleto-hueso vl-esqueleto-hueso-c" />
+          </div>
+        ))}
+      </div>
+    );
+  }
+
   return (
-    <div className="vl-vacio">
-      <p>{children}</p>
+    <div className={cn("vl-vacio", `vl-vacio-${modo}`)} role={modo === "error" ? "alert" : "status"}>
+      {titulo ? <p className="vl-vacio-titulo">{titulo}</p> : null}
+      {children ? <p className="vl-vacio-cuerpo">{children}</p> : null}
       {onRestablecer ? (
         <button type="button" data-slot="vl-boton-texto" className="vl-btn-texto" onClick={onRestablecer}>
           {textoRestablecer}
         </button>
       ) : null}
+      {onReintentar ? (
+        <button type="button" data-slot="vl-boton-texto" className="vl-btn-texto" onClick={onReintentar}>
+          Reintentar
+        </button>
+      ) : null}
+      {accion ? <div className="vl-vacio-accion">{accion}</div> : null}
     </div>
   );
 }

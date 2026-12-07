@@ -1,9 +1,12 @@
-import { useState, type CSSProperties } from "react";
+import { Fragment, useState, type CSSProperties } from "react";
 import { cn } from "cn";
 import {
   Select,
   SelectContent,
+  SelectGroup,
   SelectItem,
+  SelectLabel,
+  SelectSeparator,
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
@@ -13,6 +16,8 @@ export type OpcionDesplegable = {
   valor: string;
   etiqueta: string;
   deshabilitada?: boolean;
+  /** Agrupa la opción bajo un título. Un título distinto abre otro grupo, separado del anterior. */
+  grupo?: string;
 };
 
 export function Desplegable({
@@ -69,18 +74,39 @@ export function Desplegable({
           <SelectValue placeholder={placeholder} />
         </SelectTrigger>
         <SelectContent position="popper" align="start" className={cn("desplegable-lista", listaClassName)}>
-          {opciones.map((opcion) => (
-            <SelectItem
-              key={opcion.valor}
-              value={opcion.valor}
-              disabled={opcion.deshabilitada}
-              title={opcion.etiqueta}
-            >
-              {opcion.etiqueta}
-            </SelectItem>
-          ))}
+          {opciones.some((opcion) => opcion.grupo)
+            ? agruparOpciones(opciones).map((grupo, indice) => (
+                <Fragment key={grupo.titulo ?? `sin-grupo-${indice}`}>
+                  {indice > 0 ? <SelectSeparator /> : null}
+                  <SelectGroup>
+                    {grupo.titulo ? <SelectLabel>{grupo.titulo}</SelectLabel> : null}
+                    {grupo.opciones.map((opcion) => (
+                      <OpcionItem key={opcion.valor} opcion={opcion} />
+                    ))}
+                  </SelectGroup>
+                </Fragment>
+              ))
+            : opciones.map((opcion) => <OpcionItem key={opcion.valor} opcion={opcion} />)}
         </SelectContent>
       </Select>
     </span>
   );
+}
+
+function OpcionItem({ opcion }: { opcion: OpcionDesplegable }) {
+  return (
+    <SelectItem value={opcion.valor} disabled={opcion.deshabilitada} title={opcion.etiqueta}>
+      {opcion.etiqueta}
+    </SelectItem>
+  );
+}
+
+function agruparOpciones(opciones: readonly OpcionDesplegable[]) {
+  const grupos: { titulo?: string; opciones: OpcionDesplegable[] }[] = [];
+  for (const opcion of opciones) {
+    const ultimo = grupos[grupos.length - 1];
+    if (ultimo && ultimo.titulo === opcion.grupo) ultimo.opciones.push(opcion);
+    else grupos.push({ titulo: opcion.grupo, opciones: [opcion] });
+  }
+  return grupos;
 }

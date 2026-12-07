@@ -11,6 +11,8 @@ from app.models.enums import (
     EstadoCotizacion,
     EstadoParticipacion,
     FuncionProveedor,
+    IntencionSolicitud,
+    SintomaSolicitud,
     TipoCuenta,
     TipoHistorial,
     TipoPerfilCliente,
@@ -100,6 +102,8 @@ def _datos(categoria: CategoriaServicio) -> SolicitudCrearIn:
         titulo="Equipo sin red",
         descripcion="No conecta",
         categoria_id=categoria.id,
+        intencion=IntencionSolicitud.arreglar,
+        sintoma=SintomaSolicitud.sin_internet,
         ubicacion=_UBICACION,
     )
 
@@ -314,3 +318,59 @@ def test_negocio_es_tecnico_al_elegir() -> None:
     assert servicio.tecnico_usuario_id == negocio.id
     iniciado = asyncio.run(iniciar_servicio(sesion, negocio, servicio.id))
     assert iniciado.estado == "en_curso"
+
+
+def test_tipo_informe_sigue_la_intencion() -> None:
+    from app.models.enums import tipo_informe_sugerido
+
+    assert tipo_informe_sugerido("diagnosticar") == TipoHistorial.diagnostico
+    assert tipo_informe_sugerido("instalar") == TipoHistorial.instalacion
+    assert tipo_informe_sugerido("asesoria") == TipoHistorial.asesoria
+    assert tipo_informe_sugerido("arreglar") == TipoHistorial.mantenimiento
+
+
+def test_informe_diagnostico_cierra_el_servicio() -> None:
+    sesion = SesionMemoria()
+    cliente = _cliente(sesion)
+    empresa, tecnico = _empresa(sesion)
+    categoria = _categoria(sesion)
+    solicitud = asyncio.run(
+        publicar(
+            sesion,
+            cliente,
+            SolicitudCrearIn(
+                titulo="Solo ver qué tiene",
+                descripcion="No queremos arreglo aún",
+                categoria_id=categoria.id,
+                intencion=IntencionSolicitud.diagnosticar,
+                sintoma=SintomaSolicitud.lento,
+                ubicacion=_UBICACION,
+            ),
+        )
+    )
+    asyncio.run(decidir(sesion, empresa, solicitud.id, aceptar=True))
+    cotizacion = asyncio.run(
+        cotizar(
+            sesion,
+            empresa,
+            solicitud.id,
+            CotizacionCrearIn(descripcion="Diagnóstico", costo_mxn=Decimal("800"), condiciones="remoto"),
+        )
+    )
+    servicio = asyncio.run(elegir_cotizacion(sesion, cliente, cotizacion.id))
+    asyncio.run(asignar_tecnico(sesion, empresa, servicio.id, TecnicoIn(tecnico_usuario_id=tecnico.id)))
+    asyncio.run(iniciar_servicio(sesion, tecnico, servicio.id))
+    asyncio.run(terminar_trabajo(sesion, tecnico, servicio.id))
+    informe = asyncio.run(
+        registrar_informe(
+            sesion,
+            tecnico,
+            servicio.id,
+            InformeIn(descripcion="Disco al 98 %. Conviene SSD.", tipo=TipoHistorial.diagnostico),
+        )
+    )
+    assert informe.tipo == TipoHistorial.diagnostico
+    detalle = asyncio.run(obtener_servicio(sesion, tecnico, servicio.id))
+    assert detalle.intencion == "diagnosticar"
+    assert detalle.informe is not None
+    assert detalle.informe.tipo == TipoHistorial.diagnostico

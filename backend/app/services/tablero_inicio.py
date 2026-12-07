@@ -243,9 +243,10 @@ def construir_inicio_admin(
     marcas_30d = sum(1 for san in sanciones if asegurar_utc(san.creada_en, ahora) >= limite_30d)
 
     promedio_calificacion: float | None = None
-    if calificaciones:
-        suma = sum((cal.valor for cal in calificaciones), Decimal("0"))
-        promedio_calificacion = round(float(suma / Decimal(len(calificaciones))), 2)
+    manuales = [cal for cal in calificaciones if not cal.es_automatica]
+    if manuales:
+        suma = sum((cal.valor for cal in manuales), Decimal("0"))
+        promedio_calificacion = round(float(suma / Decimal(len(manuales))), 2)
     sin_calificar = sum(1 for cal in calificaciones if cal.es_automatica)
     menores_2 = sum(1 for cal in calificaciones if cal.valor < Decimal("2"))
     mayores_45 = sum(1 for cal in calificaciones if cal.valor > Decimal("4.5"))

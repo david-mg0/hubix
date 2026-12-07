@@ -1,14 +1,33 @@
 import { type FormEvent, useState } from "react";
-import { Link, useSearchParams } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { LuArrowRight, LuEye, LuEyeOff, LuLock, LuMail } from "react-icons/lu";
 import { confirmarRecuperacion, solicitarRecuperacion } from "../api";
 import { BotonTema } from "../BotonTema";
 import { Logo } from "../Logo";
 import "../login.css";
 
+function leerYLimpiarTokenRecuperacion(): string {
+  const hash = window.location.hash.startsWith("#")
+    ? window.location.hash.slice(1)
+    : window.location.hash;
+  const delFragmento = new URLSearchParams(hash).get("token");
+  if (delFragmento) return delFragmento;
+
+  const params = new URLSearchParams(window.location.search);
+  const deQuery = params.get("token");
+  if (!deQuery) return "";
+  params.delete("token");
+  const qs = params.toString();
+  window.history.replaceState(
+    null,
+    "",
+    `${window.location.pathname}${qs ? `?${qs}` : ""}${window.location.hash}`,
+  );
+  return deQuery;
+}
+
 export function RecuperarContrasena() {
-  const [params] = useSearchParams();
-  const token = params.get("token") ?? "";
+  const [token] = useState(() => leerYLimpiarTokenRecuperacion());
   const [correo, setCorreo] = useState("");
   const [contrasena, setContrasena] = useState("");
   const [repetir, setRepetir] = useState("");
@@ -64,7 +83,6 @@ export function RecuperarContrasena() {
           <span className="login-marca-nombre">NEXORA</span>
         </div>
         <div className="login-marca-cuerpo">
-          <p className="login-kicker">Recuperar acceso</p>
           <h1 className="login-titulo">
             {token ? (
               <>
@@ -91,7 +109,6 @@ export function RecuperarContrasena() {
         </div>
         <section className="login-tarjeta">
           <div>
-            <p className="login-kicker">{token ? "Nueva contraseña" : "Recuperación"}</p>
             <h2 className="login-titulo-acceso">
               {token ? "Restablece tu contraseña" : "¿Olvidaste tu contraseña?"}
             </h2>

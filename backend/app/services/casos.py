@@ -34,6 +34,7 @@ from app.models.enums import (
     EstadoServicio,
     EstadoSolicitud,
     LadoCalificacion,
+    ModalidadServicio,
     TipoHistorial,
     TipoMarca,
 )
@@ -79,14 +80,21 @@ async def armar_caso(
     texto_cotizacion: str = "Diagnóstico y reparación",
     costo: str = "1500.00",
     condiciones: str = "24 horas en sitio",
+    plazo_inicio_horas: int = 24,
+    modalidad: ModalidadServicio = ModalidadServicio.en_sitio,
     texto_cotizacion_b: str = "Segunda oferta",
     costo_b: str = "1800.00",
     condiciones_b: str | None = None,
+    plazo_b: int = 24,
+    modalidad_b: ModalidadServicio = ModalidadServicio.en_sitio,
     texto_informe: str = "Se restableció la red local",
     tipo_informe: TipoHistorial = TipoHistorial.mantenimiento,
     detalle_pieza: str | None = None,
     motivo_reclamacion: str = "El trabajo no arrancó en el plazo acordado",
     comentario_calificacion: str | None = "Quedó bien",
+    sintoma: str = "sin_internet",
+    intencion: str = "arreglar",
+    clasificacion_pendiente: bool = False,
 ) -> CasoArmado:
     existente = (await session.exec(select(Solicitud).where(Solicitud.titulo == clave))).first()
     if existente is not None:
@@ -94,6 +102,8 @@ async def armar_caso(
 
     if cliente.perfil_cliente_id is None or proveedor.perfil_proveedor_id is None:
         raise ValueError("El caso requiere un cliente y un proveedor con perfil")
+    if not sintoma.strip():
+        raise ValueError(f"El caso «{clave}» necesita sintoma")
 
     solicitud = Solicitud(
         perfil_cliente_id=cliente.perfil_cliente_id,
@@ -103,6 +113,9 @@ async def armar_caso(
         descripcion=descripcion,
         estado=estado_solicitud,
         datos_cerrados=estado_solicitud != EstadoSolicitud.abierta or con_cotizacion,
+        sintoma=sintoma,
+        intencion=intencion or "arreglar",
+        clasificacion_pendiente=clasificacion_pendiente,
     )
     session.add(solicitud)
     await session.flush()
@@ -135,6 +148,8 @@ async def armar_caso(
             texto=texto_cotizacion,
             costo=costo,
             condiciones=condiciones,
+            plazo_inicio_horas=plazo_inicio_horas,
+            modalidad=modalidad,
         )
         session.add(part)
         await session.flush()
@@ -153,6 +168,8 @@ async def armar_caso(
             texto=texto_cotizacion_b,
             costo=costo_b,
             condiciones=condiciones_b or condiciones,
+            plazo_inicio_horas=plazo_b,
+            modalidad=modalidad_b,
         )
         session.add(part_b)
         await session.flush()
@@ -326,6 +343,8 @@ async def asegurar_casos_demo(
                 "Telmex tres veces y el problema vuelve."
             ),
             estado_solicitud=EstadoSolicitud.abierta,
+            intencion="arreglar",
+            sintoma="sin_internet",
             categoria=_cat("Redes"),
             ubicacion=playas,
             coords=(32.53050, -117.11730),
@@ -339,6 +358,8 @@ async def asegurar_casos_demo(
             estado_solicitud=EstadoSolicitud.abierta,
             con_cotizacion=True,
             segunda_cotizacion=True,
+            intencion="arreglar",
+            sintoma="no_enciende",
             categoria=_cat("Hardware"),
             ubicacion=playas,
             coords=(32.53050, -117.11730),
@@ -363,6 +384,8 @@ async def asegurar_casos_demo(
             estado_solicitud=EstadoSolicitud.asignada,
             con_cotizacion=True,
             estado_servicio=EstadoServicio.en_curso,
+            intencion="instalar",
+            sintoma="pos",
             categoria=_cat("Software"),
             ubicacion=centro,
             coords=(32.51490, -117.03820),
@@ -384,6 +407,8 @@ async def asegurar_casos_demo(
             estado_servicio=EstadoServicio.cerrado,
             con_informe=True,
             calificacion="auto",
+            intencion="arreglar",
+            sintoma="no_seguro",
             categoria=_cat("Soporte técnico"),
             ubicacion=rio,
             coords=(32.53010, -117.01980),
@@ -407,6 +432,8 @@ async def asegurar_casos_demo(
             estado_servicio=EstadoServicio.cerrado,
             con_informe=True,
             calificacion="manual",
+            intencion="arreglar",
+            sintoma="no_enciende",
             categoria=_cat("Hardware"),
             ubicacion=rio,
             coords=(32.53010, -117.01980),
@@ -433,6 +460,8 @@ async def asegurar_casos_demo(
             estado_solicitud=EstadoSolicitud.cancelada,
             con_cotizacion=True,
             estado_servicio=EstadoServicio.cancelado,
+            intencion="instalar",
+            sintoma="red",
             categoria=_cat("Redes"),
             ubicacion={
                 "calle_numero": "Blvd. Lázaro Cárdenas 1850",
@@ -462,6 +491,8 @@ async def asegurar_casos_demo(
                 "Confirmaron visita a las 10:00 del jueves 13 de noviembre y no se presentaron. "
                 "Nadie avisó. La impresora del mostrador sigue sin imprimir y estamos cobrando a mano."
             ),
+            intencion="arreglar",
+            sintoma="no_seguro",
             categoria=_cat("Soporte técnico"),
             ubicacion=playas,
             coords=(32.53050, -117.11730),
@@ -486,6 +517,8 @@ async def asegurar_casos_demo(
                 "El servicio lleva cuatro días en pendiente. El técnico no se presentó el martes "
                 "ni reprogramó. Pedimos que Nexora lo marque; no es la primera vez con este proveedor."
             ),
+            intencion="arreglar",
+            sintoma="sin_internet",
             categoria=_cat("Redes"),
             ubicacion=playas,
             coords=(32.53050, -117.11730),
@@ -503,6 +536,8 @@ async def asegurar_casos_demo(
             con_cotizacion=True,
             estado_servicio=EstadoServicio.pendiente_historial,
             marca_codigo=CodigoMarca.informe_no_completado,
+            intencion="arreglar",
+            sintoma="sin_internet",
             categoria=_cat("Ciberseguridad"),
             ubicacion=centro,
             coords=(32.51490, -117.03820),
@@ -537,6 +572,8 @@ def _cotizacion_de(
     texto: str,
     costo: str,
     condiciones: str = "24 horas en sitio",
+    plazo_inicio_horas: int = 24,
+    modalidad: ModalidadServicio = ModalidadServicio.en_sitio,
 ) -> tuple[Participacion, Cotizacion]:
     participacion = Participacion(
         solicitud_id=solicitud_id,
@@ -551,6 +588,8 @@ def _cotizacion_de(
         descripcion=texto,
         costo_mxn=Decimal(costo),
         condiciones=condiciones,
+        plazo_inicio_horas=plazo_inicio_horas,
+        modalidad=modalidad,
         estado=EstadoCotizacion.aceptada if aceptada else EstadoCotizacion.enviada,
     )
     return participacion, cotizacion

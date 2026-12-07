@@ -1,7 +1,7 @@
 from datetime import datetime
 from uuid import UUID
 
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 from app.models.enums import EstadoServicio, TipoPerfilCliente, TipoPerfilProveedor
 
@@ -79,11 +79,21 @@ class ServicioActivoItem(BaseModel):
     estado: EstadoServicio
     requisito_avance: str
     creado_en: datetime | None
+    vencido_sin_iniciar: bool = False
 
 
 class CoberturaCategoriaItem(BaseModel):
     id: UUID
     nombre: str
+    proveedores_activos: int
+    solicitudes_abiertas: int
+    sin_cobertura: bool
+
+
+class CoberturaParItem(BaseModel):
+    intencion: str
+    codigo: str
+    etiqueta: str
     proveedores_activos: int
     solicitudes_abiertas: int
     sin_cobertura: bool
@@ -167,5 +177,59 @@ class TableroAdminOut(BaseModel):
     solicitudes_atencion: list[SolicitudAbiertaItem]
     servicios_activos: list[ServicioActivoItem]
     cobertura_categorias: list[CoberturaCategoriaItem]
+    cobertura_pares: list[CoberturaParItem] = Field(default_factory=list)
     padron_reciente: list[PadronRecienteItem]
     inicio: InicioAdminOut
+
+
+class KpisTableroProveedor(BaseModel):
+    mercado_visible: int
+    pendientes_sin_cotizar: int
+    cotizaciones_en_espera: int
+
+    participaciones_aceptadas_abiertas: int
+    participaciones_rechazadas: int
+    participaciones_vencidas: int
+    participaciones_retiradas: int
+    participaciones_en_plazo: int
+    participaciones_por_vencer_6h: int
+
+    cotizaciones_enviadas_activas: int
+    cotizaciones_aceptadas: int
+    cotizaciones_rechazadas: int
+    cotizaciones_descartadas: int
+
+    servicios_activos: int
+    servicios_sin_tecnico: int
+    servicios_en_curso: int
+    servicios_pendiente_historial: int
+    servicios_cerrados: int
+    servicios_cancelados: int
+
+    promedio_calificacion: float | None
+    calificaciones_totales: int
+    calificaciones_manuales: int
+    calificaciones_automaticas_45: int
+    calificaciones_bajas: int
+
+    reclamaciones_abiertas: int
+    reclamaciones_totales: int
+
+    marcas_totales: int
+    bloqueado: bool
+    en_riesgo: bool
+    vencimientos_24h: int
+
+
+class CoberturaDemandaParItem(BaseModel):
+    intencion: str
+    codigo: str
+    etiqueta: str
+    atiende: bool
+    demanda_abierta: int
+    sin_atender: bool
+
+
+class TableroProveedorOut(BaseModel):
+    kpis: KpisTableroProveedor
+    cobertura_pares: list[CoberturaDemandaParItem] = Field(default_factory=list)

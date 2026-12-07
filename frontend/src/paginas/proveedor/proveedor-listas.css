@@ -37,6 +37,14 @@
   min-height: 0;
 }
 
+.vista-lista.sol-mapa-vista .vl-filtro-ambito [data-slot="select-trigger"] {
+  max-width: 12.5rem;
+}
+
+.filtro-ambito-menu {
+  min-width: 12.5rem;
+}
+
 .sol-mapa-cuerpo {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(280px, 400px);
@@ -57,6 +65,37 @@
   background: color-mix(in srgb, var(--vl-raised, var(--superficie-suave)) 80%, #c5d4e0);
 }
 
+.sol-mapa-leyenda {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  z-index: 400;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: rgb(251 251 251 / 94%);
+  color: #0a0a0a;
+  font-size: 11px;
+  font-weight: 650;
+  box-shadow: 0 2px 8px rgb(10 10 10 / 18%);
+  pointer-events: none;
+}
+
+.sol-mapa-leyenda-muestra {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--cerulean);
+}
+
+.sol-mapa-leyenda-muestra-activa {
+  background: var(--pollen);
+  outline: 1px solid #0a0a0a;
+}
+
 .sol-mapa-lienzo {
   width: 100%;
   height: 100%;
@@ -72,7 +111,9 @@
 .sol-mapa-lista {
   min-width: 0;
   min-height: 0;
-  overflow: auto;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
   border-left: 1px solid var(--vl-line, var(--borde));
   background: var(--vl-surface, var(--superficie));
 }
@@ -99,7 +140,6 @@
 .sol-mapa-card-activa {
   border-color: var(--vl-accent, var(--cerulean));
   background: var(--vl-accent-soft, color-mix(in srgb, var(--cerulean) 12%, var(--superficie)));
-  box-shadow: inset 3px 0 0 var(--vl-accent, var(--cerulean));
 }
 
 .sol-mapa-card-cuerpo {
@@ -139,8 +179,8 @@
 }
 
 .sol-mapa-card-activa .sol-mapa-num {
-  background: var(--pollen, #ffd43b);
-  color: #1f2937;
+  background: var(--pollen);
+  color: #0a0a0a;
 }
 
 .sol-mapa-card-textos {
@@ -176,6 +216,43 @@
   padding-left: 32px;
 }
 
+.sol-mapa-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 8px;
+  padding: 4px 4px 8px 32px;
+}
+
+.sol-mapa-acciones button {
+  min-height: 44px;
+  min-width: 44px;
+  flex: 1 1 8rem;
+}
+
+.sol-mapa-plazo {
+  margin: 0 4px 8px 32px;
+  color: var(--cerulean);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.sol-mapa-confirmar-denegar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  width: 100%;
+}
+
+.sol-mapa-confirmar-denegar p {
+  flex: 1 1 100%;
+  margin: 0;
+  color: var(--vl-muted, var(--texto-suave));
+  font-size: 12px;
+  font-weight: 600;
+}
+
 .sol-pin-wrap {
   background: none;
   border: 0;
@@ -192,7 +269,7 @@
 .sol-pin svg {
   width: 30px;
   height: 42px;
-  fill: var(--cerulean, #306998);
+  fill: var(--cerulean);
   stroke: #fff;
   stroke-width: 1.4;
 }
@@ -211,7 +288,7 @@
 }
 
 .sol-pin-activa svg {
-  fill: var(--pollen, #ffd43b);
+  fill: var(--pollen);
   stroke: #1f2937;
 }
 
@@ -222,11 +299,83 @@
 @media (max-width: 960px) {
   .sol-mapa-cuerpo {
     grid-template-columns: 1fr;
-    grid-template-rows: minmax(240px, 42vh) minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) 160px;
+  }
+
+  .sol-mapa {
+    order: 2;
+    min-height: 160px;
   }
 
   .sol-mapa-lista {
+    order: 1;
     border-left: 0;
-    border-top: 1px solid var(--vl-line, var(--borde));
+    border-top: 0;
+    border-bottom: 1px solid var(--vl-line, var(--borde));
+  }
+}
+
+.sol-mapa-detalle {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--vl-line, var(--borde));
+}
+
+.sol-mapa-detalle dl {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px 12px;
+  margin: 0;
+}
+
+.sol-mapa-detalle dt {
+  color: var(--vl-muted, var(--texto-suave));
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.sol-mapa-detalle dd {
+  margin: 1px 0 0;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 640px) {
+  .sol-mapa-detalle dl {
+    grid-template-columns: 1fr;
+  }
+}
+
+.pv-detalle-equipo {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px 18px;
+  margin: 0;
+}
+
+.pv-detalle-equipo > div {
+  min-width: 0;
+}
+
+.pv-detalle-equipo dt {
+  color: var(--texto-suave);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.pv-detalle-equipo dd {
+  margin: 2px 0 0;
+  font-size: 0.85rem;
+  color: var(--texto);
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 520px) {
+  .pv-detalle-equipo {
+    grid-template-columns: 1fr;
   }
 }

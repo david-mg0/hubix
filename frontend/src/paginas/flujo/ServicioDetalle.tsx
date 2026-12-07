@@ -14,8 +14,12 @@ import {
   registrarInforme,
   terminarServicio,
   type ServicioDetalle as ServicioDetalleDatos,
+  etiquetaIntencion,
+  etiquetaRazon,
   type Usuario,
 } from "../../api";
+import { GaleriaFotos, SelectorFotos } from "./FotosCaso";
+import { BarraScroll } from "../../components/BarraScroll";
 import { useAdminTopbarAcciones, useAdminTopbarContexto } from "../../admin/AdminTopbar";
 import { useSesion } from "../../sesion";
 import {
@@ -138,17 +142,22 @@ export function ServicioDetalle({ servicioId, tecnicos = [], volverA }: Props) {
   const k = estado.toLowerCase();
   const cerrado = k === "cerrado" || k === "cancelado";
   const miLado = rol === "cliente" ? "cliente" : "proveedor";
+<<<<<<< HEAD
   const yaCalifique = detalle.calificaciones.some((c) => c.lado === miLado);
+=======
+  const yaCalifique = detalle.calificaciones.some((c) => c.lado === miLado && !c.es_automatica);
+  const leyenda = leyendaAvance(rol, k, detalle.tecnico);
+>>>>>>> 2292969e032026aaf1771a69c05b6b40329c1e8b
   const asignar = puedeAsignar(rol, k, detalle.tecnico_usuario_id, usuario);
   const iniciar = puedeIniciar(rol, k, detalle.tecnico_usuario_id, usuario);
   const terminar = puedeTerminar(rol, k, detalle.tecnico_usuario_id, usuario);
   const informe = puedeInforme(k, usuario);
-  const calificar = puedeCalificar(rol, k, yaCalifique);
+  const calificar = puedeCalificar(rol, k, yaCalifique, Boolean(detalle.informe));
   const reclamacionesAbiertas =
     detalle.reclamaciones_abiertas ?? (detalle.reclamacion_abierta ? [detalle.reclamacion_abierta] : []);
   const reclamar = puedeReclamar(rol, k);
   const cancelar = puedeCancelar(rol, k);
-  const hayHerramientas = asignar || iniciar || terminar || informe || (!cerrado && (calificar || reclamar || cancelar));
+  const hayHerramientas = asignar || iniciar || terminar || informe || calificar || (!cerrado && (reclamar || cancelar));
 
   async function conAccion(accion: () => Promise<unknown>, ok: string) {
     setError("");
@@ -169,6 +178,7 @@ export function ServicioDetalle({ servicioId, tecnicos = [], volverA }: Props) {
     <article className="ficha-servicio hub-page">
       <div className={`ficha-cuerpo${hayHerramientas ? "" : " ficha-cuerpo-sin-herramientas"}`}>
         <section className="ficha-caso" aria-labelledby="ficha-caso">
+          <BarraScroll>
           {error || mensaje || reclamacionesAbiertas.length > 0 ? (
             <div className="ficha-avisos">
               {error ? (
@@ -216,14 +226,28 @@ export function ServicioDetalle({ servicioId, tecnicos = [], volverA }: Props) {
               <strong>{dineroMxn(detalle.costo_mxn)}</strong>
             </div>
             <div className="ficha-hecho">
-              <span>Categoría</span>
-              <strong>{detalle.categoria || "—"}</strong>
+              <span>Pedido</span>
+              <strong>
+                {etiquetaIntencion(detalle.intencion)}
+                {detalle.sintoma ? ` · ${etiquetaRazon(detalle.intencion, detalle.sintoma)}` : ""}
+              </strong>
             </div>
             <div className="ficha-hecho">
               <span>Creado</span>
               <strong>{fechaDia(detalle.creado_en)}</strong>
             </div>
+            {detalle.plazo_inicio_horas || detalle.modalidad ? (
+              <div className="ficha-hecho">
+                <span>Pacto de inicio</span>
+                <strong>
+                  {detalle.modalidad === "remoto" ? "Remoto" : "En sitio"}
+                  {detalle.plazo_inicio_horas ? ` · ${detalle.plazo_inicio_horas} h` : ""}
+                </strong>
+                {detalle.vencido_sin_iniciar ? <em>Sin iniciar fuera de plazo</em> : null}
+              </div>
+            ) : null}
           </div>
+<<<<<<< HEAD
           {detalle.informe || detalle.calificaciones.length > 0 ? (
             <div
               className={cn(
@@ -256,11 +280,57 @@ export function ServicioDetalle({ servicioId, tecnicos = [], volverA }: Props) {
                         {c.comentario ? <p>{c.comentario}</p> : null}
                       </div>
                     ))}
+=======
+          <GaleriaFotos fotos={detalle.fotos_solicitud} etiqueta="Fotos de la solicitud" />
+          {detalle.equipos && detalle.equipos.length > 0 ? (
+            <p className="ayuda">
+              Equipos: {detalle.equipos.map((eq) => eq.nombre).join(", ")}
+            </p>
+          ) : null}
+          <div className="ficha-partes">
+            <Parte etiqueta="Cliente" nombre={detalle.cliente} />
+            <Parte etiqueta="Proveedor" nombre={detalle.proveedor} />
+            <Parte etiqueta="Técnico" nombre={detalle.tecnico} vacio="Sin asignar" />
+          </div>
+          {detalle.informe ? (
+            <div className="ficha-bloque">
+              <h3>Informe de servicio</h3>
+              <p className="ficha-bloque-meta">
+                {tituloTipoInforme(detalle.informe.tipo)}
+                {detalle.informe.detalle_pieza ? ` · Pieza: ${detalle.informe.detalle_pieza}` : ""}
+                {detalle.informe.fecha ? ` · ${fechaCorta(detalle.informe.fecha)}` : ""}
+              </p>
+              <p>{detalle.informe.descripcion}</p>
+              <GaleriaFotos fotos={detalle.informe.fotos} etiqueta="Fotos del trabajo" />
+            </div>
+          ) : null}
+          {detalle.calificaciones.length > 0 ? (
+            <div className="ficha-bloque">
+              <h3>Calificaciones</h3>
+              <div className="ficha-califs">
+                {detalle.calificaciones.map((c) => (
+                  <div key={c.id} className="ficha-calif">
+                    <span>
+                      {c.lado === "cliente" ? "Cliente" : "Proveedor"}
+                      {c.es_automatica ? " · sin calificar" : ""}
+                    </span>
+                    <strong>
+                      {c.es_automatica ? (
+                        "Sin calificar"
+                      ) : (
+                        <>
+                          <span className="ficha-estrellas">{estrellas(Number(c.valor))}</span> {Number(c.valor).toFixed(1)}
+                        </>
+                      )}
+                    </strong>
+                    {c.comentario ? <p>{c.comentario}</p> : null}
+>>>>>>> 2292969e032026aaf1771a69c05b6b40329c1e8b
                   </div>
                 </div>
               ) : null}
             </div>
           ) : null}
+<<<<<<< HEAD
           <div className="ficha-hechos ficha-hechos-partes" aria-label="Participantes">
             <div className="ficha-hecho">
               <span>Cliente</span>
@@ -275,10 +345,14 @@ export function ServicioDetalle({ servicioId, tecnicos = [], volverA }: Props) {
               <strong>{detalle.tecnico || "Sin asignar"}</strong>
             </div>
           </div>
+=======
+          </BarraScroll>
+>>>>>>> 2292969e032026aaf1771a69c05b6b40329c1e8b
         </section>
 
         {hayHerramientas ? (
         <aside className="ficha-avance" aria-label="Herramientas">
+          <BarraScroll>
           {asignar ? (
             <Herramienta titulo="Asignar técnico">
               <FormAsignar
@@ -325,6 +399,7 @@ export function ServicioDetalle({ servicioId, tecnicos = [], volverA }: Props) {
               <FormCancelar ocupado={ocupado} onConfirmar={() => conAccion(() => cancelarServicio(detalle.id), "Servicio cancelado.")} />
             </Herramienta>
           ) : null}
+          </BarraScroll>
         </aside>
         ) : null}
       </div>
@@ -346,6 +421,42 @@ function Herramienta({ titulo, defaultOpen = true, children }: { titulo: string;
   );
 }
 
+<<<<<<< HEAD
+=======
+function Parte({ etiqueta, nombre, vacio = "—" }: { etiqueta: string; nombre: string | null; vacio?: string }) {
+  return (
+    <div className="ficha-parte">
+      {nombre ? <Avatar nombre={nombre} /> : <span className="ficha-parte-hueco">?</span>}
+      <div className="ficha-parte-textos">
+        <span className="ficha-parte-rol">{etiqueta}</span>
+        <strong>{nombre || vacio}</strong>
+      </div>
+    </div>
+  );
+}
+
+function leyendaAvance(rol: string, estado: string, tecnico: string | null): string {
+  const cliente = rol === "cliente";
+  if (estado === "cancelado") return "La cotización aceptada se conserva como antecedente.";
+  if (estado === "cerrado") return "El informe quedó registrado. Las calificaciones ya no se cambian.";
+  if (estado === "pendiente" && !tecnico) {
+    return cliente ? "El proveedor asigna un técnico de su perfil." : "Asigna un técnico de este perfil para poder iniciar.";
+  }
+  if (estado === "pendiente") {
+    return cliente
+      ? "El proveedor se comprometió a un plazo de inicio. El técnico asignado puede comenzar."
+      : "Inicia el trabajo dentro del plazo pactado en la cotización.";
+  }
+  if (estado === "en_curso") {
+    return cliente ? "El técnico está en el sitio." : "Cuando termines en sitio, cierra el trabajo para pasar al informe.";
+  }
+  if (esPendienteInforme(estado)) {
+    return cliente ? "Falta el informe de servicio para cerrar." : "Registra el informe. Al hacerlo, el servicio se cierra.";
+  }
+  return "";
+}
+
+>>>>>>> 2292969e032026aaf1771a69c05b6b40329c1e8b
 function FormAsignar({
   ocupado,
   usuario,
@@ -400,10 +511,16 @@ function FormInforme({
   onEnviar,
 }: {
   ocupado: boolean;
-  onEnviar: (datos: { descripcion: string; tipo: "mantenimiento" | "cambio_de_pieza" | "otro_servicio"; detalle_pieza?: string }) => void;
+  onEnviar: (datos: {
+    descripcion: string;
+    tipo: "mantenimiento" | "cambio_de_pieza" | "otro_servicio";
+    detalle_pieza?: string;
+    fotos?: { url: string; public_id?: string | null }[];
+  }) => void;
 }) {
   const [tipo, setTipo] = useState<"mantenimiento" | "cambio_de_pieza" | "otro_servicio">("mantenimiento");
   const [error, setError] = useState("");
+  const [fotos, setFotos] = useState<{ url: string; public_id?: string | null }[]>([]);
 
   function onSubmit(evento: FormEvent<HTMLFormElement>) {
     evento.preventDefault();
@@ -420,6 +537,7 @@ function FormInforme({
       descripcion,
       tipo,
       detalle_pieza: tipo === "cambio_de_pieza" ? pieza : undefined,
+      fotos,
     });
   }
 
@@ -452,6 +570,7 @@ function FormInforme({
             <Input id="inf-pieza" name="pieza" required />
           </Field>
         ) : null}
+        <SelectorFotos fotos={fotos} onCambio={setFotos} etiqueta="Fotos del trabajo (hasta 3)" />
         {error ? (
           <Alert variant="destructive">
             <AlertDescription>{error}</AlertDescription>
@@ -483,7 +602,7 @@ function FormCalificar({
 
   return (
     <form className="flex flex-col gap-3" onSubmit={onSubmit}>
-      <p>De 1 a 5. Si no calificas, al cerrar queda 4.5.</p>
+      <p>De 1 a 5, con el informe a la vista. El 4.5 automático no se muestra como reputación.</p>
       <FieldGroup>
         <Field>
           <FieldLabel htmlFor="cal-valor">Valor</FieldLabel>
@@ -600,9 +719,9 @@ function puedeInforme(estado: string, usuario: Usuario): boolean {
   return usuario.funcion === "tecnico" || usuario.funcion === "administrativo_campo" || usuario.funcion === "administrativo";
 }
 
-function puedeCalificar(rol: string, estado: string, yaCalifique: boolean) {
-  if (yaCalifique) return false;
-  if (estado === "cerrado" || estado === "cancelado") return false;
+function puedeCalificar(rol: string, estado: string, yaCalifique: boolean, hayInforme: boolean) {
+  if (yaCalifique || !hayInforme) return false;
+  if (estado === "cancelado") return false;
   return rol === "cliente" || rol === "admin_proveedor";
 }
 

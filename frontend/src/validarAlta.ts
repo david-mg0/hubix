@@ -36,8 +36,9 @@ function validarProveedor(datos: Record<string, unknown>): string | null {
   if (tipo !== "persona" && tipo !== "empresa") return "El tipo de proveedor no es válido";
   if (!texto(datos.nombre_comercial)) return "El nombre comercial es obligatorio";
   if (!texto(datos.descripcion)) return "La presentación de la empresa es obligatoria";
-  const categorias = Array.isArray(datos.categorias) ? datos.categorias.map(texto).filter(Boolean) : [];
-  if (categorias.length === 0) return "Indica al menos una categoría";
+  const cobertura = datos.cobertura as { intenciones?: unknown[]; razones?: unknown[] } | undefined;
+  if (!cobertura?.intenciones?.length) return "Indica al menos un tipo de trabajo";
+  if (!cobertura?.razones?.length) return "Indica al menos un síntoma o encargo";
   return null;
 }
 

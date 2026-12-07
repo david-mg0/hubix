@@ -3,6 +3,7 @@ from pydantic import ValidationError
 
 from app.models.enums import TipoPerfilCliente, TipoPerfilProveedor
 from app.schemas.auth import RegistroCliente, RegistroProveedor
+from app.services.cobertura_proveedor import CoberturaProveedorIn, ProveedorRazonIn
 
 UBICACION = {
     "calle_numero": "Calle 1",
@@ -11,6 +12,11 @@ UBICACION = {
     "estado": "Baja California",
     "codigo_postal": "22000",
 }
+
+_COBERTURA = CoberturaProveedorIn(
+    intenciones=["arreglar"],
+    razones=[ProveedorRazonIn(intencion="arreglar", codigo="sin_internet")],
+)
 
 
 def test_cliente_persona_no_exige_nombre_comercial() -> None:
@@ -50,7 +56,7 @@ def test_cliente_empresa_exige_nombre_comercial() -> None:
         )
 
 
-def test_proveedor_exige_categoria() -> None:
+def test_proveedor_exige_cobertura() -> None:
     with pytest.raises(ValidationError):
         RegistroProveedor(
             nombre="Luis",
@@ -60,7 +66,7 @@ def test_proveedor_exige_categoria() -> None:
             tipo=TipoPerfilProveedor.empresa,
             nombre_comercial="Soporte Norte",
             descripcion="Redes",
-            categorias=["  "],
+            cobertura=CoberturaProveedorIn(intenciones=["arreglar"], razones=[]),
             ubicacion=UBICACION,
         )
 
@@ -97,12 +103,12 @@ def test_proveedor_permite_alta_sin_ubicacion() -> None:
         tipo=TipoPerfilProveedor.empresa,
         nombre_comercial="Soporte Norte",
         descripcion="Redes y campo",
-        categorias=["Redes"],
+        cobertura=_COBERTURA,
     )
     assert datos.ubicacion is None
 
 
-def test_proveedor_rechaza_categoria_fuera_del_catalogo() -> None:
+def test_proveedor_rechaza_razon_de_intencion_no_marcada() -> None:
     with pytest.raises(ValidationError):
         RegistroProveedor(
             nombre="Luis",
@@ -112,5 +118,8 @@ def test_proveedor_rechaza_categoria_fuera_del_catalogo() -> None:
             tipo=TipoPerfilProveedor.empresa,
             nombre_comercial="Soporte Norte",
             descripcion="Redes",
-            categorias=["Mantenimiento"],
+            cobertura=CoberturaProveedorIn(
+                intenciones=["instalar"],
+                razones=[ProveedorRazonIn(intencion="arreglar", codigo="lento")],
+            ),
         )

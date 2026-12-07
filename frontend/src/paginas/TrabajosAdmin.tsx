@@ -1,6 +1,9 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useState } from "react";
+import { PercentIcon } from "lucide-react";
 import { useNavigate } from "react-router-dom";
-import { listarTrabajosAdmin, type TrabajoLista } from "../api";
+import { listarTrabajosAdmin, textoPedido, type TrabajoLista } from "../api";
+import { DialogoTarifasTramo } from "./admin/DialogosTarifa";
+import { Button } from "@/components/ui/button";
 import {
   Ausente,
   AvisoLista,
@@ -121,7 +124,19 @@ export function TrabajosAdmin() {
   const [casos, setCasos] = useState<TrabajoLista[]>([]);
   const [cargando, setCargando] = useState(true);
   const [errorGlobal, setErrorGlobal] = useState("");
+  const [avisoTarifa, setAvisoTarifa] = useState("");
+  const [tarifasAbiertas, setTarifasAbiertas] = useState(false);
   const orden = useOrden<ColTrabajo>("creado", "desc", ["creado"]);
+
+  const acciones = useMemo(
+    () => (
+      <Button type="button" size="sm" variant="outline" onClick={() => setTarifasAbiertas(true)}>
+        <PercentIcon data-icon="inline-start" />
+        Tarifas por monto
+      </Button>
+    ),
+    [],
+  );
 
   useEffect(() => {
     const t = window.setTimeout(() => setBusquedaApi(busqueda.trim()), 320);
@@ -207,11 +222,15 @@ export function TrabajosAdmin() {
   }
 
   return (
-    <VistaLista titulo="Trabajos" descripcion="Solicitudes, cotizaciones, servicios y reclamaciones por caso.">
+    <VistaLista
+      titulo="Trabajos"
+      descripcion="Solicitudes, cotizaciones, servicios y reclamaciones por caso."
+      acciones={acciones}
+    >
       <BarraLista
         busqueda={busqueda}
         onBusqueda={setBusqueda}
-        placeholder="Buscar caso, cliente o categoría"
+        placeholder="Buscar título o colonia"
         onActualizar={recargar}
       >
         <FiltroLista
@@ -244,27 +263,35 @@ export function TrabajosAdmin() {
         />
       </BarraLista>
       {errorGlobal ? <AvisoLista tono="error">{errorGlobal}</AvisoLista> : null}
+      {avisoTarifa ? <AvisoLista tono="ok">{avisoTarifa}</AvisoLista> : null}
       <ListaScroll>
         {cargando ? (
-          <EstadoLista>Cargando casos…</EstadoLista>
+          <EstadoLista variante="carga">Cargando casos</EstadoLista>
         ) : visibles.length === 0 ? (
           hayFiltros ? (
-            <EstadoLista onRestablecer={restablecer}>Sin casos con estos filtros.</EstadoLista>
+            <EstadoLista variante="filtro" titulo="Sin casos con estos filtros" onRestablecer={restablecer}>
+              Cambia etapa, reclamación o marca, o restablece para ver todo el padrón.
+            </EstadoLista>
           ) : (
-            <EstadoLista>Aún no hay casos que mostrar.</EstadoLista>
+            <EstadoLista variante="vacio" titulo="Aún no hay casos">
+              Cuando existan solicitudes, aparecerán aquí como expediente.
+            </EstadoLista>
           )
         ) : (
           <TablaLista columnas={COLUMNAS} orden={orden}>
             {visibles.map((c) => (
               <FilaLista key={c.solicitud_id} onAbrir={() => navigate(`/admin/trabajos/${c.solicitud_id}`)}>
                 <td>
-                  <CeldaPrincipal titulo={c.titulo} meta={c.categoria} />
+                  <CeldaPrincipal titulo={c.titulo} meta={textoPedido(c.intencion, c.sintoma, c.categoria)} />
                 </td>
                 <td>
                   <Pastilla tono={tonoEtapa(c.etapa)}>{etiquetaEtapa(c.etapa)}</Pastilla>
                 </td>
                 <td>
                   <Pastilla tono={tonoEstadoTrabajo(c)}>{etiquetaEstadoTrabajo(c)}</Pastilla>
+                  {c.vencido_sin_iniciar ? (
+                    <Pastilla tono="negativa">Sin iniciar fuera de plazo</Pastilla>
+                  ) : null}
                 </td>
                 <td>{c.hay_marca ? <Pastilla tono="alerta">Con marca</Pastilla> : <Ausente />}</td>
                 <td>{c.cliente}</td>
@@ -286,6 +313,11 @@ export function TrabajosAdmin() {
         )}
       </ListaScroll>
       {!cargando && visibles.length > 0 ? <PieLista>{visibles.length} en esta vista</PieLista> : null}
+      <DialogoTarifasTramo
+        abierto={tarifasAbiertas}
+        onCerrar={() => setTarifasAbiertas(false)}
+        onGuardado={() => setAvisoTarifa("Tarifas por rango de monto actualizadas. Los cierres anteriores no cambian.")}
+      />
     </VistaLista>
   );
 }

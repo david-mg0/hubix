@@ -90,12 +90,31 @@ Tabla `categoria_servicio`.
 
 ## PerfilProveedorCategoria
 
-Tabla `perfil_proveedor_categoria`. Realiza el N:M entre perfil proveedor y categoría.
+Tabla `perfil_proveedor_categoria`. N:M **derivado** entre perfil proveedor y categoría de servicio (se actualiza al guardar cobertura por intención+razón; no define matching).
 
 | Atributo | Tipo | Obligatorio | Notas |
 |----------|------|-------------|--------|
 | perfil_proveedor_id | UUID | sí | Parte de la clave. Apunta a `perfil_proveedor`. |
 | categoria_id | UUID | sí | Parte de la clave. Apunta a `categoria_servicio`. |
+
+## PerfilProveedorIntencion
+
+Tabla `perfil_proveedor_intencion`. Tipos de trabajo que el proveedor declara (`arreglar`, `diagnosticar`, `instalar`, `asesoria`).
+
+| Atributo | Tipo | Obligatorio | Notas |
+|----------|------|-------------|--------|
+| perfil_proveedor_id | UUID | sí | Parte de la clave. Apunta a `perfil_proveedor`. |
+| intencion | texto | sí | Parte de la clave. Código del tipo de trabajo. |
+
+## PerfilProveedorRazon
+
+Tabla `perfil_proveedor_razon`. Pares cobertura `(intencion, razon)` que el proveedor atiende. El matching con solicitudes usa el par `(solicitud.intencion, solicitud.sintoma)`.
+
+| Atributo | Tipo | Obligatorio | Notas |
+|----------|------|-------------|--------|
+| perfil_proveedor_id | UUID | sí | Parte de la clave. Apunta a `perfil_proveedor`. |
+| intencion | texto | sí | Parte de la clave. Debe existir en `perfil_proveedor_intencion` del mismo perfil. |
+| razon | texto | sí | Parte de la clave. Código del síntoma o encargo (catálogo de esa intención). |
 
 ## EquipoComputo
 
@@ -115,12 +134,15 @@ Tabla `solicitud`.
 |----------|------|-------------|--------|
 | id | UUID | sí | |
 | perfil_cliente_id | UUID | sí | Quien la crea. Apunta a `perfil_cliente`. |
-| categoria_id | UUID | sí | Apunta a `categoria_servicio`. |
+| categoria_id | UUID | sí | Apunta a `categoria_servicio`. **Derivada** de intención+síntoma al publicar; no la elige el cliente como eje. |
 | dirigida_a_perfil_proveedor_id | UUID | no | Recontratación. Apunta a `perfil_proveedor`. |
 | titulo | texto | sí | |
 | descripcion | texto | sí | Problema. |
+| intencion | texto | sí | Tipo de trabajo. Por defecto `arreglar`. |
+| sintoma | texto | no | Código del catálogo de razones de esa intención. Obligatorio en el alta (validación de negocio). |
+| clasificacion_pendiente | booleano | sí | Por defecto `false`. `true` si el cliente eligió «no estoy seguro» u otro caso de clasificación pendiente. |
 | estado | `abierta` \| `asignada` \| `cancelada` \| `cerrada` | sí | Por defecto `abierta`. |
-| datos_cerrados | booleano | sí | Por defecto `false`. Pasa a `true` cuando algún proveedor acepta: título, descripción, categoría y ubicación ya no cambian. |
+| datos_cerrados | booleano | sí | Por defecto `false`. Pasa a `true` cuando algún proveedor acepta: título, descripción, intención, síntoma y ubicación ya no cambian. |
 | creado_en | fecha-hora | sí | La base lo pone al insertar. |
 
 La ubicación del servicio es una fila de `Ubicacion` con `solicitud_id`.

@@ -1,17 +1,19 @@
 import { type FormEvent, useCallback, useEffect, useMemo, useState } from "react";
-import { MapPinIcon, UserPlusIcon } from "lucide-react";
+import { UserPlusIcon } from "lucide-react";
 import {
   altaUsuarioEmpresa,
   bajaUsuarioEmpresa,
-  listarReportesPerfil,
   listarUsuariosEmpresa,
+  estadoConversion,
   pedirConversion,
+  type ConversionPedirEstado,
   type EmpresaUsuario,
   type Usuario,
 } from "../../api";
 import { useSesion } from "../../sesion";
 import { digitos, texto } from "../../validarAlta";
 import {
+  AccionesFila,
   AvisoLista,
   BarraLista,
   BotonTexto,
@@ -28,7 +30,6 @@ import {
   type ColumnaLista,
   type TonoPastilla,
 } from "../../vista-lista/VistaLista";
-import { VistaReportes } from "../../vista-lista/VistaReportes";
 import { coincideBusqueda, ordenarPor, useOrden } from "../../vista-lista/orden";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
@@ -57,7 +58,7 @@ type FiltroFuncion = "todas" | "administrativo" | "tecnico";
 
 const COLUMNAS_EQUIPO: ColumnaLista<ColEquipo>[] = [
   { id: "usuario", etiqueta: "Usuario", ancho: "52%" },
-  { id: "funcion", etiqueta: "Función", ancho: "22%" },
+  { id: "funcion", etiqueta: "Función", ancho: "22%", ocultaMovil: true },
   { id: "accion", etiqueta: "Acción", ancho: "26%", ordenable: false },
 ];
 
@@ -77,6 +78,7 @@ export function EquipoProveedor() {
   const [funcion, setFuncion] = useState<FiltroFuncion>("todas");
   const [altaAbierta, setAltaAbierta] = useState(false);
   const [bajaDe, setBajaDe] = useState<EmpresaUsuario | null>(null);
+  const [detalleDe, setDetalleDe] = useState<EmpresaUsuario | null>(null);
   const orden = useOrden<ColEquipo>("usuario", "asc");
 
   const recargar = useCallback(async () => {
@@ -174,12 +176,14 @@ export function EquipoProveedor() {
       {!error && aviso ? <AvisoLista tono="ok">{aviso}</AvisoLista> : null}
       <ListaScroll>
         {cargando ? (
-          <EstadoLista>Cargando…</EstadoLista>
+          <EstadoLista variante="carga">Cargando equipo</EstadoLista>
         ) : visibles.length === 0 ? (
           usuarios.length === 0 ? (
-            <EstadoLista>Aún no hay usuarios en el equipo.</EstadoLista>
+            <EstadoLista variante="vacio" titulo="Aún no hay usuarios en el equipo">
+              Da de alta al personal para asignar servicios.
+            </EstadoLista>
           ) : (
-            <EstadoLista onRestablecer={restablecer}>
+            <EstadoLista variante="filtro" titulo="Nada coincide" onRestablecer={restablecer}>
               {busqueda.trim()
                 ? `Ningún usuario coincide con «${busqueda.trim()}».`
                 : "Ningún usuario está en este filtro."}
@@ -202,15 +206,18 @@ export function EquipoProveedor() {
                     }
                   />
                 </td>
-                <td>
+                <td className="vl-col-movil-oculta">
                   <Pastilla tono={tonoFuncion(u.funcion)}>{etiquetaFuncion(u.funcion)}</Pastilla>
                 </td>
-                <td>
-                  {!u.primera && !u.baja_procesada && u.id !== usuario.id ? (
-                    <BotonTexto peligro onClick={() => setBajaDe(u)}>
-                      Dar de baja
-                    </BotonTexto>
-                  ) : null}
+                <td className="vl-col-acciones">
+                  <AccionesFila>
+                    <BotonTexto onClick={() => setDetalleDe(u)}>Detalles</BotonTexto>
+                    {!u.primera && !u.baja_procesada && u.id !== usuario.id ? (
+                      <BotonTexto peligro onClick={() => setBajaDe(u)}>
+                        Dar de baja
+                      </BotonTexto>
+                    ) : null}
+                  </AccionesFila>
                 </td>
               </FilaLista>
             ))}
@@ -242,6 +249,20 @@ export function EquipoProveedor() {
           }}
         />
       ) : null}
+      {detalleDe ? (
+        <DialogDetalleEquipo
+          usuario={detalleDe}
+          onCerrar={() => setDetalleDe(null)}
+          onBaja={
+            !detalleDe.primera && !detalleDe.baja_procesada && detalleDe.id !== usuario.id
+              ? () => {
+                  setBajaDe(detalleDe);
+                  setDetalleDe(null);
+                }
+              : undefined
+          }
+        />
+      ) : null}
     </VistaLista>
   );
 }
@@ -249,33 +270,98 @@ export function EquipoProveedor() {
 function ConversionTipo({ usuario }: { usuario: Usuario }) {
   const [mensaje, setMensaje] = useState("");
   const [fallo, setFallo] = useState(false);
+  const [confirmar, setConfirmar] = useState(false);
+  const [enviando, setEnviando] = useState(false);
+  const [estado, setEstado] = useState<ConversionPedirEstado | null>(null);
   const hacia = usuario.tipo_cuenta === "empresa" ? "negocio" : "empresa";
-  if (usuario.tipo_cuenta !== "empresa" && usuario.tipo_cuenta !== "negocio") return null;
+  const aplica =
+    usuario.tipo_cuenta === "empresa" || usuario.tipo_cuenta === "negocio";
+
+  useEffect(() => {
+    if (!aplica) return;
+    let activo = true;
+    void (async () => {
+      try {
+        const datos = await estadoConversion();
+        if (activo) setEstado(datos);
+      } catch {
+        if (activo) setEstado(null);
+      }
+    })();
+    return () => {
+      activo = false;
+    };
+  }, [usuario.id, aplica]);
+
+  const bloqueado = estado !== null && !estado.puede_pedir;
+  const motivoBloqueo = estado?.motivo ?? "";
+
+  if (!aplica) return null;
+
+  async function enviarPedido() {
+    if (bloqueado) return;
+    setEnviando(true);
+    try {
+      await pedirConversion(hacia);
+      setFallo(false);
+      setMensaje("Pedido registrado.");
+      setConfirmar(false);
+      setEstado((prev) =>
+        prev ? { ...prev, puede_pedir: false, conversion_pendiente: true, motivo: "Ya hay un pedido de conversión pendiente." } : prev,
+      );
+    } catch (causa) {
+      setFallo(true);
+      setMensaje(causa instanceof Error ? causa.message : "No se pudo pedir");
+    } finally {
+      setEnviando(false);
+    }
+  }
+
   return (
     <div className="pv-conversion">
       <p>
         Pide convertir el perfil a <strong>{hacia}</strong>. El administrador de plataforma autoriza o rechaza.
       </p>
+      {bloqueado && motivoBloqueo ? (
+        <AvisoLista tono="error">{motivoBloqueo}</AvisoLista>
+      ) : null}
       <Button
         type="button"
         variant="outline"
         size="sm"
-        onClick={async () => {
-          try {
-            await pedirConversion(hacia);
-            setFallo(false);
-            setMensaje("Pedido registrado.");
-          } catch (causa) {
-            setFallo(true);
-            setMensaje(causa instanceof Error ? causa.message : "No se pudo pedir");
-          }
-        }}
+        disabled={bloqueado}
+        onClick={() => setConfirmar(true)}
       >
         Pedir conversión a {hacia}
       </Button>
       {mensaje ? (
         <p className={fallo ? "pv-conversion-msg pv-conversion-error" : "pv-conversion-msg"}>{mensaje}</p>
       ) : null}
+      <Dialog
+        open={confirmar}
+        onOpenChange={(siguiente) => {
+          if (!siguiente && !enviando) setConfirmar(false);
+        }}
+      >
+        <DialogContent className="sm:max-w-md">
+          <DialogHeader>
+            <DialogTitle>Convertir perfil a {hacia}</DialogTitle>
+            <DialogDescription>
+              Se registrará un pedido para cambiar el tipo de cuenta de{" "}
+              <strong>{usuario.tipo_cuenta}</strong> a <strong>{hacia}</strong>. Un administrador de plataforma lo
+              autorizará o rechazará; el cambio no es inmediato.
+            </DialogDescription>
+          </DialogHeader>
+          <DialogFooter>
+            <Button type="button" variant="outline" onClick={() => setConfirmar(false)} disabled={enviando}>
+              Cancelar
+            </Button>
+            <Button type="button" onClick={() => void enviarPedido()} disabled={enviando || bloqueado}>
+              {enviando ? "Enviando…" : "Confirmar pedido"}
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }
@@ -502,79 +588,81 @@ function DialogBajaEquipo({
   );
 }
 
-export function MapaProveedor() {
-  const [enlace, setEnlace] = useState("");
-
+function DialogDetalleEquipo({
+  usuario,
+  onCerrar,
+  onBaja,
+}: {
+  usuario: EmpresaUsuario;
+  onCerrar: () => void;
+  onBaja?: () => void;
+}) {
   return (
-    <VistaLista
-      titulo="Mapa del perfil"
-      descripcion="Abre la ubicación del perfil en OpenStreetMap (D8 expone geocódigo en admin)."
-    >
-      <CuerpoLista>
-        <form
-          onSubmit={(e: FormEvent<HTMLFormElement>) => {
-            e.preventDefault();
-            const fd = new FormData(e.currentTarget);
-            const q = [
-              texto(fd.get("calle_numero")),
-              texto(fd.get("colonia")),
-              texto(fd.get("ciudad")),
-              texto(fd.get("estado")),
-              digitos(fd.get("codigo_postal")),
-            ].join(", ");
-            setEnlace(`https://www.openstreetmap.org/search?query=${encodeURIComponent(q)}`);
-          }}
-        >
-          <FieldGroup>
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-              <Field>
-                <FieldLabel htmlFor="mapa-calle">Calle y número</FieldLabel>
-                <Input id="mapa-calle" name="calle_numero" required autoComplete="off" />
-              </Field>
-              <Field>
-                <FieldLabel htmlFor="mapa-colonia">Colonia</FieldLabel>
-                <Input id="mapa-colonia" name="colonia" required autoComplete="off" />
-              </Field>
-              <Field>
-                <FieldLabel htmlFor="mapa-ciudad">Ciudad</FieldLabel>
-                <Input id="mapa-ciudad" name="ciudad" required autoComplete="off" />
-              </Field>
-              <Field>
-                <FieldLabel htmlFor="mapa-estado">Estado</FieldLabel>
-                <Input id="mapa-estado" name="estado" required autoComplete="off" />
-              </Field>
-              <Field>
-                <FieldLabel htmlFor="mapa-cp">C.P.</FieldLabel>
-                <Input id="mapa-cp" name="codigo_postal" required pattern="\d{5}" inputMode="numeric" maxLength={5} />
-              </Field>
-            </div>
-            <Button type="submit" className="w-fit">
-              <MapPinIcon data-icon="inline-start" />
-              Buscar en mapa
+    <Dialog open onOpenChange={(siguiente) => (!siguiente ? onCerrar() : undefined)}>
+      <DialogContent className="sm:max-w-md">
+        <DialogHeader>
+          <DialogTitle style={{ fontFamily: "var(--fuente-cuerpo)" }} className="text-base font-semibold">
+            {usuario.nombre}
+          </DialogTitle>
+          <DialogDescription>{usuario.correo}</DialogDescription>
+        </DialogHeader>
+        <dl className="pv-detalle-equipo">
+          <div>
+            <dt>Nombre</dt>
+            <dd>{usuario.nombre}</dd>
+          </div>
+          <div>
+            <dt>Correo</dt>
+            <dd>{usuario.correo}</dd>
+          </div>
+          <div>
+            <dt>Teléfono</dt>
+            <dd>{telefonoLegible(usuario.telefono)}</dd>
+          </div>
+          <div>
+            <dt>Función</dt>
+            <dd>{etiquetaFuncion(usuario.funcion)}</dd>
+          </div>
+          <div>
+            <dt>Tipo de cuenta</dt>
+            <dd>{etiquetaTipoCuenta(usuario.tipo_cuenta)}</dd>
+          </div>
+          <div>
+            <dt>Primera cuenta</dt>
+            <dd>{usuario.primera ? "Sí" : "No"}</dd>
+          </div>
+          <div>
+            <dt>Estado</dt>
+            <dd>{usuario.baja_procesada ? "Baja procesada" : "Activo"}</dd>
+          </div>
+        </dl>
+        <DialogFooter>
+          {onBaja ? (
+            <Button type="button" variant="destructive" onClick={onBaja}>
+              Dar de baja
             </Button>
-          </FieldGroup>
-        </form>
-        {enlace ? (
-          <AvisoLista tono="ok">
-            <a href={enlace} target="_blank" rel="noreferrer">
-              Ver en OpenStreetMap
-            </a>
-          </AvisoLista>
-        ) : null}
-      </CuerpoLista>
-    </VistaLista>
+          ) : null}
+          <Button type="button" variant="outline" onClick={onCerrar}>
+            Cerrar
+          </Button>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
   );
 }
 
-export function ReportesProveedor() {
-  return (
-    <VistaReportes
-      cargar={listarReportesPerfil}
-      descripcion="Mediciones del perfil empresa o negocio. Las genera el sistema."
-      vacio="Aún no hay mediciones en este perfil."
-      filtroId="filtro-metrica-reportes-proveedor"
-    />
-  );
+function telefonoLegible(valor: string): string {
+  const limpio = digitos(valor).slice(0, 10);
+  if (limpio.length !== 10) return valor || "—";
+  return `${limpio.slice(0, 3)} ${limpio.slice(3, 6)} ${limpio.slice(6)}`;
+}
+
+function etiquetaTipoCuenta(tipo: EmpresaUsuario["tipo_cuenta"]): string {
+  if (tipo === "empresa") return "Empresa";
+  if (tipo === "negocio") return "Negocio";
+  if (tipo === "proveedor") return "Proveedor";
+  if (tipo === "cliente") return "Cliente";
+  return "Administrador";
 }
 
 export function CapturaCampo() {

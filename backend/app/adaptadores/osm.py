@@ -35,6 +35,7 @@ class PuntoMapa:
 
 
 _cache: dict[str, "PuntoMapa"] = {}
+_cache_reversa: dict[str, "DireccionReversa"] = {}
 
 
 @dataclass(frozen=True, slots=True)
@@ -44,6 +45,21 @@ class VistaMapa:
     punto: PuntoMapa
     tesela_url: str
     atribucion: str
+
+
+@dataclass(frozen=True, slots=True)
+class DireccionReversa:
+    """Resultado de Nominatim reverse, sin secretos de User-Agent."""
+
+    latitud: float
+    longitud: float
+    calle: str
+    colonia: str
+    ciudad: str
+    estado: str
+    codigo_postal: str
+    etiqueta: str
+    geocodificacion: ResultadoExterno
 
 
 def _consulta_direccion(
@@ -64,6 +80,17 @@ def user_agent_nominatim() -> str:
     if email and email.lower() not in base.lower():
         return f"{base} (contacto: {email})"
     return base
+
+
+def url_nominatim_search() -> str:
+    return settings.osm_nominatim_url.strip() or "https://nominatim.openstreetmap.org/search"
+
+
+def url_nominatim_reversa() -> str:
+    search = url_nominatim_search().rstrip("/")
+    if search.endswith("/search"):
+        return f"{search[:-7]}/reverse"
+    return "https://nominatim.openstreetmap.org/reverse"
 
 
 def url_mapa(*, latitud: float | None = None, longitud: float | None = None, etiqueta: str = "") -> str:
@@ -124,23 +151,29 @@ def _punto_sin_coords(etiqueta: str, geocodificacion: ResultadoExterno) -> Punto
     )
 
 
-async def geocodificar_ubicacion(
-    *,
-    calle_numero: str,
-    colonia: str,
-    ciudad: str,
-    estado: str,
-    codigo_postal: str,
-) -> PuntoMapa:
-    """Geocodifica con Nominatim. Caché por dirección; máx. 1 req/s hacia Nominatim."""
-    etiqueta = _consulta_direccion(
-        calle_numero=calle_numero,
-        colonia=colonia,
-        ciudad=ciudad,
-        estado=estado,
-        codigo_postal=codigo_postal,
-    )
-    cached = _cache.get(etiqueta.casefold())
+def _params_contacto(params: dict[str, str]) -> dict[str, str]:
+    email = settings.osm_contact_email.strip()
+    if email:
+        params["email"] = email
+    return params
+
+
+async def _nominatim_get(url: str, params: dict[str, str]) -> Any:
+    headers = {"User-Agent": user_agent_nominatim()}
+    await _respetar_un_por_segundo()
+    async with httpx.AsyncClient(timeout=20.0, headers=headers) as cliente:
+        respuesta = await cliente.get(url, params=params)
+        respuesta.raise_for_status()
+        return respuesta.json()
+
+
+async def geocodificar_consulta(consulta: str) -> PuntoMapa:
+    """Geocodifica texto libre. Caché por consulta; Nominatim solo desde el backend."""
+    etiqueta = consulta.strip()
+    if not etiqueta:
+        return _punto_sin_coords("", ResultadoExterno(EstadoEnvio.omitido, "consulta vacía"))
+    clave = etiqueta.casefold()
+    cached = _cache.get(clave)
     if cached is not None:
         return cached
 
@@ -148,32 +181,26 @@ async def geocodificar_ubicacion(
         punto = _punto_sin_coords(
             etiqueta, ResultadoExterno(EstadoEnvio.omitido, "geocodificación desactivada")
         )
-        _cache[etiqueta.casefold()] = punto
+        _cache[clave] = punto
         return punto
 
-    params = {
-        "q": etiqueta,
-        "format": "json",
-        "limit": "1",
-        "addressdetails": "0",
-    }
-    email = settings.osm_contact_email.strip()
-    if email:
-        params["email"] = email
-    headers = {"User-Agent": user_agent_nominatim()}
+    params = _params_contacto(
+        {
+            "q": etiqueta,
+            "format": "json",
+            "limit": "1",
+            "addressdetails": "0",
+        }
+    )
     try:
-        await _respetar_un_por_segundo()
-        async with httpx.AsyncClient(timeout=20.0, headers=headers) as cliente:
-            respuesta = await cliente.get(settings.osm_nominatim_url, params=params)
-            respuesta.raise_for_status()
-            filas = respuesta.json()
+        filas = await _nominatim_get(url_nominatim_search(), params)
     except Exception as exc:  # noqa: BLE001
         logger.warning("OSM Nominatim falló | %s: %s", etiqueta, exc)
         return _punto_sin_coords(etiqueta, ResultadoExterno(EstadoEnvio.fallido, str(exc)))
 
     if not filas:
         punto = _punto_sin_coords(etiqueta, ResultadoExterno(EstadoEnvio.omitido, "sin coincidencias"))
-        _cache[etiqueta.casefold()] = punto
+        _cache[clave] = punto
         return punto
 
     primero = filas[0]
@@ -193,8 +220,132 @@ async def geocodificar_ubicacion(
         mapa_url=url_mapa(latitud=lat, longitud=lon),
         geocodificacion=ResultadoExterno(EstadoEnvio.enviado, "geocodificado"),
     )
-    _cache[etiqueta.casefold()] = punto
+    _cache[clave] = punto
     return punto
+
+
+async def geocodificar_ubicacion(
+    *,
+    calle_numero: str,
+    colonia: str,
+    ciudad: str,
+    estado: str,
+    codigo_postal: str,
+) -> PuntoMapa:
+    """Geocodifica con Nominatim. Caché por dirección; máx. 1 req/s hacia Nominatim."""
+    etiqueta = _consulta_direccion(
+        calle_numero=calle_numero,
+        colonia=colonia,
+        ciudad=ciudad,
+        estado=estado,
+        codigo_postal=codigo_postal,
+    )
+    return await geocodificar_consulta(etiqueta)
+
+
+def _texto_direccion(valor: object) -> str:
+    if valor is None:
+        return ""
+    return str(valor).strip()
+
+
+def _direccion_desde_nominatim(address: dict[str, Any]) -> tuple[str, str, str, str, str]:
+    calle = " ".join(
+        p for p in (_texto_direccion(address.get("road")), _texto_direccion(address.get("house_number"))) if p
+    )
+    colonia = (
+        _texto_direccion(address.get("suburb"))
+        or _texto_direccion(address.get("neighbourhood"))
+        or _texto_direccion(address.get("city_district"))
+    )
+    ciudad = (
+        _texto_direccion(address.get("city"))
+        or _texto_direccion(address.get("town"))
+        or _texto_direccion(address.get("village"))
+        or _texto_direccion(address.get("municipality"))
+    )
+    estado = _texto_direccion(address.get("state"))
+    codigo_postal = _texto_direccion(address.get("postcode"))
+    return calle, colonia, ciudad, estado, codigo_postal
+
+
+def _direccion_reversa_vacia(
+    latitud: float,
+    longitud: float,
+    geocodificacion: ResultadoExterno,
+    etiqueta: str = "",
+) -> DireccionReversa:
+    return DireccionReversa(
+        latitud=latitud,
+        longitud=longitud,
+        calle="",
+        colonia="",
+        ciudad="",
+        estado="",
+        codigo_postal="",
+        etiqueta=etiqueta,
+        geocodificacion=geocodificacion,
+    )
+
+
+async def geocodificar_reversa(latitud: float, longitud: float) -> DireccionReversa:
+    """Reverse geocode. Caché por punto; Nominatim solo desde el backend."""
+    clave = f"rev:{latitud:.5f}:{longitud:.5f}"
+    cached = _cache_reversa.get(clave)
+    if cached is not None:
+        return cached
+
+    if not settings.osm_geocoding_enabled:
+        direccion = _direccion_reversa_vacia(
+            latitud,
+            longitud,
+            ResultadoExterno(EstadoEnvio.omitido, "geocodificación desactivada"),
+        )
+        _cache_reversa[clave] = direccion
+        return direccion
+
+    params = _params_contacto(
+        {
+            "lat": str(latitud),
+            "lon": str(longitud),
+            "format": "jsonv2",
+            "addressdetails": "1",
+            "accept-language": "es",
+        }
+    )
+    try:
+        datos = await _nominatim_get(url_nominatim_reversa(), params)
+    except Exception as exc:  # noqa: BLE001
+        logger.warning("OSM Nominatim reverse falló | %s,%s: %s", latitud, longitud, exc)
+        return _direccion_reversa_vacia(
+            latitud, longitud, ResultadoExterno(EstadoEnvio.fallido, str(exc))
+        )
+
+    if not isinstance(datos, dict) or datos.get("error"):
+        direccion = _direccion_reversa_vacia(
+            latitud,
+            longitud,
+            ResultadoExterno(EstadoEnvio.omitido, str(datos.get("error") if isinstance(datos, dict) else "sin coincidencias")),
+        )
+        _cache_reversa[clave] = direccion
+        return direccion
+
+    address = datos.get("address") if isinstance(datos.get("address"), dict) else {}
+    calle, colonia, ciudad, estado, codigo_postal = _direccion_desde_nominatim(address)
+    etiqueta = _texto_direccion(datos.get("display_name"))
+    direccion = DireccionReversa(
+        latitud=latitud,
+        longitud=longitud,
+        calle=calle,
+        colonia=colonia,
+        ciudad=ciudad,
+        estado=estado,
+        codigo_postal=codigo_postal,
+        etiqueta=etiqueta,
+        geocodificacion=ResultadoExterno(EstadoEnvio.enviado, "geocodificado"),
+    )
+    _cache_reversa[clave] = direccion
+    return direccion
 
 
 async def vista_mapa(

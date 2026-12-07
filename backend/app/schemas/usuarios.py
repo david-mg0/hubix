@@ -19,6 +19,7 @@ class UsuarioListaOut(BaseModel):
     perfil_cliente_id: UUID | None
     perfil_proveedor_id: UUID | None
     perfil_nombre: str
+    perfil_tipo: str | None = None
     bloqueado: bool
     conteo_marcas: int
     advertencias_ciclo: int = 0

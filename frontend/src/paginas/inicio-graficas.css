@@ -1,0 +1,31 @@
+.rol-graficas {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  min-height: 0;
+  align-items: stretch;
+}
+
+.rol-graficas .card {
+  min-height: 0;
+}
+
+.rol-graficas .grafica svg {
+  min-height: 120px;
+}
+
+@media (max-width: 900px) {
+  .rol-graficas {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 760px) {
+  .rol-graficas .franja-cuerpo {
+    flex-wrap: wrap;
+  }
+
+  .rol-graficas .franja-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

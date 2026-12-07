@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import asyncio
+from datetime import UTC, datetime
 from decimal import Decimal
 from typing import Literal
 
@@ -17,6 +18,9 @@ from app.models.entities import (
     Cotizacion,
     DispositivoEsp32,
     EquipoComputo,
+    Participacion,
+    Solicitud,
+    SolicitudEquipo,
     TarifaAlquiler,
     Servicio,
     TarifaTramo,
@@ -25,26 +29,46 @@ from app.models.entities import (
 )
 from app.models.categorias import CATEGORIAS_SERVICIO
 from app.models.enums import (
+    EstadoEquipoComputo,
+    EstadoParticipacion,
     EstadoServicio,
     EstadoSolicitud,
     FuncionProveedor,
     TipoCuenta,
-    TipoHistorial,
     TipoPerfilCliente,
     TipoPerfilProveedor,
 )
 from app.schemas.auth import RegistroCliente, RegistroProveedor, UbicacionIn
+from app.services.cobertura_proveedor import CoberturaProveedorIn, ProveedorRazonIn
+from app.schemas.usuarios import MarcaIn
+from app.seed_catalogo import (
+    COBERTURA_PROVEEDOR,
+    ADMIN_CORREO,
+    ADMINS,
+    BAJAS_SOLICITADAS,
+    CASOS_EXTRA,
+    CLIENTE_CORREO,
+    CLIENTES,
+    EQUIPOS_INACTIVOS,
+    EQUIPOS_POR_CORREO,
+    ESP32,
+    FICHAS_EQUIPO,
+    LUGARES,
+    MARCAS_PERFIL,
+    NEGOCIO_CORREO,
+    PARTICIPACIONES_EXTRA,
+    PROVEEDOR_CORREO,
+    PROVEEDOR2_CORREO,
+    PROVEEDORES,
+    STAFF,
+    TECNICO_CORREO,
+    VINCULOS_DEMO,
+)
 from app.services.casos import armar_caso, asegurar_casos_demo
 from app.services.ingresos import aplicar_cierre
+from app.services.marcas import aplicar_marca, marcas_del_usuario
 from app.services.registro import registrar_cliente, registrar_proveedor
 
-ADMIN_CORREO = "admin@example.com"
-ADMIN_CONTRASENA = "admin123"
-CLIENTE_CORREO = "cliente@example.com"
-PROVEEDOR_CORREO = "proveedor@example.com"
-PROVEEDOR2_CORREO = "proveedor2@example.com"
-TECNICO_CORREO = "tecnico@example.com"
-NEGOCIO_CORREO = "negocio@example.com"
 DEMO_CONTRASENA = "demo12345"
 
 TARIFA_N_ALQUILER = Decimal("10.00")
@@ -57,76 +81,40 @@ TRAMOS_COMISION = (
 
 CATEGORIAS = CATEGORIAS_SERVICIO
 
-# Puntos aproximados (WGS84) para el mapa si Nominatim no responde.
-_COORDS = {
-    "centro": (32.514900, -117.038200),
-    "rio": (32.530100, -117.019800),
-    "playas": (32.530500, -117.117300),
-    "otay": (32.547600, -116.938000),
-    "mesa": (32.502400, -116.978200),
-    "mexicali": (32.624500, -115.452300),
-    "ensenada": (31.866700, -116.596400),
-    "rosarito": (32.366000, -117.061800),
-}
-
-_UBI = {
-    "playas": UbicacionIn(
-        calle_numero="Paseo Pedregal 220-B",
-        colonia="Playas de Tijuana",
-        ciudad="Tijuana",
-        estado="Baja California",
-        codigo_postal="22504",
-    ),
-    "otay": UbicacionIn(
-        calle_numero="Blvd. Lázaro Cárdenas 1850",
-        colonia="Otay Constituyentes",
-        ciudad="Tijuana",
-        estado="Baja California",
-        codigo_postal="22457",
-    ),
-    "mexicali": UbicacionIn(
-        calle_numero="Av. Francisco L. Montejano 1080",
-        colonia="Centro Cívico",
-        ciudad="Mexicali",
-        estado="Baja California",
-        codigo_postal="21000",
-    ),
-    "centro": UbicacionIn(
-        calle_numero="Av. Revolución 1480",
-        colonia="Zona Centro",
-        ciudad="Tijuana",
-        estado="Baja California",
-        codigo_postal="22000",
-    ),
-    "rio": UbicacionIn(
-        calle_numero="Paseo de los Héroes 9350 int. 4",
-        colonia="Zona Río",
-        ciudad="Tijuana",
-        estado="Baja California",
-        codigo_postal="22010",
-    ),
-    "ensenada": UbicacionIn(
-        calle_numero="Av. Ruiz 345",
-        colonia="Centro",
-        ciudad="Ensenada",
-        estado="Baja California",
-        codigo_postal="22800",
-    ),
-    "rosarito": UbicacionIn(
-        calle_numero="Blvd. Benito Juárez 2108",
-        colonia="Centro",
-        ciudad="Playas de Rosarito",
-        estado="Baja California",
-        codigo_postal="22710",
-    ),
-    "mesa": UbicacionIn(
-        calle_numero="Blvd. Díaz Ordaz 15400 local 12",
-        colonia="La Mesa",
-        ciudad="Tijuana",
-        estado="Baja California",
-        codigo_postal="22650",
-    ),
-}
+_CLAVES_CASO = (
+    "clave",
+    "descripcion",
+    "estado_solicitud",
+    "con_cotizacion",
+    "segunda_cotizacion",
+    "estado_servicio",
+    "con_informe",
+    "calificacion",
+    "reclamacion",
+    "categoria_reclamacion",
+    "marca_codigo",
+    "marca_via_reclamacion",
+    "marca_lado",
+    "dirigida",
+    "texto_cotizacion",
+    "costo",
+    "condiciones",
+    "plazo_inicio_horas",
+    "modalidad",
+    "texto_cotizacion_b",
+    "costo_b",
+    "condiciones_b",
+    "plazo_b",
+    "modalidad_b",
+    "texto_informe",
+    "tipo_informe",
+    "detalle_pieza",
+    "motivo_reclamacion",
+    "comentario_calificacion",
+    "sintoma",
+    "intencion",
+    "clasificacion_pendiente",
+)
 
 
 class _Cuenta:
@@ -158,22 +146,22 @@ async def _como_empresa(usuario: Usuario) -> Usuario:
     return usuario
 
 
-async def _asegurar_admin(session: AsyncSession) -> tuple[Usuario, _Cuenta]:
-    cuenta = _Cuenta("administrador", "Héctor Rivas", ADMIN_CORREO, ADMIN_CONTRASENA)
-    existente = await _usuario_por_correo(session, ADMIN_CORREO)
+async def _asegurar_admin(session: AsyncSession, *, nombre: str, correo: str, telefono: str) -> tuple[Usuario, _Cuenta]:
+    cuenta = _Cuenta("administrador", nombre, correo, DEMO_CONTRASENA)
+    existente = await _usuario_por_correo(session, correo)
     if existente is not None:
-        print(f"  · admin ya existe ({ADMIN_CORREO})")
+        print(f"  · admin ya existe ({correo})")
         return existente, cuenta
     admin = Usuario(
-        nombre=cuenta.nombre,
-        correo=ADMIN_CORREO,
-        contrasena_hash=hash_password(ADMIN_CONTRASENA),
-        telefono="6641201847",
+        nombre=nombre,
+        correo=correo,
+        contrasena_hash=hash_password(DEMO_CONTRASENA),
+        telefono=telefono,
         tipo_cuenta=TipoCuenta.administrador,
     )
     session.add(admin)
     await session.flush()
-    print(f"  · admin creado ({ADMIN_CORREO} / {ADMIN_CONTRASENA})")
+    print(f"  · admin creado ({correo} / {DEMO_CONTRASENA})")
     return admin, cuenta
 
 
@@ -223,6 +211,7 @@ async def _asegurar_proveedor(
     categorias: list[str],
     ubicacion: UbicacionIn,
     tipo_cuenta: Literal["empresa", "negocio"] = "empresa",
+    cobertura: CoberturaProveedorIn | None = None,
 ) -> tuple[Usuario, _Cuenta]:
     lugar = "negocio" if tipo_cuenta == "negocio" else "empresa"
     cuenta = _Cuenta(lugar, nombre, correo, DEMO_CONTRASENA)
@@ -230,8 +219,16 @@ async def _asegurar_proveedor(
     if existente is not None:
         if tipo_cuenta == "empresa":
             await _como_empresa(existente)
+        assert existente.perfil_proveedor_id is not None
+        if cobertura is None:
+            raise ValueError(f"Falta COBERTURA_PROVEEDOR para {correo}")
+        from app.services.cobertura_proveedor import guardar_cobertura_proveedor
+
+        await guardar_cobertura_proveedor(session, existente.perfil_proveedor_id, cobertura)
         print(f"  · {lugar} ya existe ({correo})")
         return existente, cuenta
+    if cobertura is None:
+        raise ValueError(f"Falta COBERTURA_PROVEEDOR para {correo}")
     usuario = await registrar_proveedor(
         session,
         RegistroProveedor(
@@ -242,7 +239,7 @@ async def _asegurar_proveedor(
             tipo=tipo,
             nombre_comercial=nombre_comercial,
             descripcion=descripcion,
-            categorias=categorias,
+            cobertura=cobertura,
             tipo_cuenta=tipo_cuenta,
             ubicacion=ubicacion,
         ),
@@ -322,8 +319,8 @@ async def _asegurar_coords(
 async def _asegurar_equipos(session: AsyncSession, cliente: Usuario, nombres: list[str]) -> None:
     if cliente.perfil_cliente_id is None:
         return
-    existentes = {
-        fila.nombre
+    filas = {
+        fila.nombre: fila
         for fila in (
             await session.exec(
                 select(EquipoComputo).where(EquipoComputo.perfil_cliente_id == cliente.perfil_cliente_id)
@@ -332,12 +329,89 @@ async def _asegurar_equipos(session: AsyncSession, cliente: Usuario, nombres: li
     }
     nuevos = 0
     for nombre in nombres:
-        if nombre in existentes:
+        tipo, marca, modelo = FICHAS_EQUIPO.get(nombre, (None, None, None))
+        if tipo is None:
+            raise ValueError(f"Falta ficha de equipo: {nombre}")
+        existente = filas.get(nombre)
+        if existente is not None:
+            existente.tipo = tipo
+            existente.marca = marca
+            existente.modelo = modelo
             continue
-        session.add(EquipoComputo(perfil_cliente_id=cliente.perfil_cliente_id, nombre=nombre))
+        session.add(
+            EquipoComputo(
+                perfil_cliente_id=cliente.perfil_cliente_id,
+                nombre=nombre,
+                tipo=tipo,
+                marca=marca,
+                modelo=modelo,
+                estado=EstadoEquipoComputo.activo,
+            )
+        )
         nuevos += 1
     if nuevos:
         print(f"  · {nuevos} equipo(s) de {cliente.nombre}")
+
+
+async def _equipo_por_nombre(
+    session: AsyncSession, perfil_cliente_id, nombre: str
+) -> EquipoComputo | None:
+    return (
+        await session.exec(
+            select(EquipoComputo).where(
+                EquipoComputo.perfil_cliente_id == perfil_cliente_id,
+                EquipoComputo.nombre == nombre,
+            )
+        )
+    ).first()
+
+
+async def _solicitud_por_titulo(session: AsyncSession, titulo: str) -> Solicitud | None:
+    return (await session.exec(select(Solicitud).where(Solicitud.titulo == titulo))).first()
+
+
+async def _vincular_si_falta(session: AsyncSession, equipo: EquipoComputo, solicitud: Solicitud) -> None:
+    existente = (
+        await session.exec(
+            select(SolicitudEquipo).where(
+                SolicitudEquipo.solicitud_id == solicitud.id,
+                SolicitudEquipo.equipo_id == equipo.id,
+            )
+        )
+    ).first()
+    if existente is None:
+        session.add(SolicitudEquipo(solicitud_id=solicitud.id, equipo_id=equipo.id))
+    if solicitud.estado in {EstadoSolicitud.abierta, EstadoSolicitud.asignada}:
+        equipo.estado = EstadoEquipoComputo.en_mantenimiento
+
+
+async def _asegurar_vinculos(
+    session: AsyncSession,
+    por_correo: dict[str, Usuario],
+) -> None:
+    pares: list[tuple[str, str, str]] = list(VINCULOS_DEMO)
+    for caso in CASOS_EXTRA:
+        for nombre in caso.get("equipos") or []:
+            pares.append((caso["cliente"], nombre, caso["clave"]))
+    hechos = 0
+    for correo, nombre, titulo in pares:
+        cliente = por_correo.get(correo)
+        if cliente is None or cliente.perfil_cliente_id is None:
+            continue
+        equipo = await _equipo_por_nombre(session, cliente.perfil_cliente_id, nombre)
+        solicitud = await _solicitud_por_titulo(session, titulo)
+        if equipo is None or solicitud is None:
+            continue
+        await _vincular_si_falta(session, equipo, solicitud)
+        hechos += 1
+    for correo, nombre in EQUIPOS_INACTIVOS:
+        cliente = por_correo.get(correo)
+        if cliente is None or cliente.perfil_cliente_id is None:
+            continue
+        equipo = await _equipo_por_nombre(session, cliente.perfil_cliente_id, nombre)
+        if equipo is not None and equipo.estado != EstadoEquipoComputo.en_mantenimiento:
+            equipo.estado = EstadoEquipoComputo.inactivo
+    print(f"  · vínculos solicitud-equipo ({hechos}) y estados")
 
 
 async def _asegurar_tarifas(session: AsyncSession) -> Decimal:
@@ -379,26 +453,39 @@ async def _dispositivo(session: AsyncSession, identificador: str, nombre: str) -
 
 async def _asegurar_esp32(
     session: AsyncSession,
-    *,
-    cliente: Usuario,
-    empresa: Usuario,
-    negocio: Usuario,
+    por_correo: dict[str, Usuario],
     porcentaje_n: Decimal,
 ) -> None:
-    pool_a = await _dispositivo(session, "NEX-ESP32-POOL-01", "Nexora campo · bodega 1")
-    pool_b = await _dispositivo(session, "NEX-ESP32-POOL-02", "Nexora campo · bodega 2")
-    de_empresa = await _dispositivo(session, "NEX-ESP32-EMP-01", "Nexora campo · Nortec")
-    de_cliente = await _dispositivo(session, "NEX-ESP32-CLI-01", "Nexora campo · Daniela")
-    de_negocio = await _dispositivo(session, "NEX-ESP32-NEG-01", "Nexora campo · Taller Espinoza")
+    libres = 0
+    asignados = 0
+    for item in ESP32:
+        dispositivo = await _dispositivo(session, item["identificador"], item["nombre"])
+        cliente = por_correo.get(item["cliente"]) if item.get("cliente") else None
+        proveedor = por_correo.get(item["proveedor"]) if item.get("proveedor") else None
+        if (
+            cliente is not None
+            and cliente.perfil_cliente_id is not None
+            and dispositivo.perfil_cliente_id is None
+            and dispositivo.perfil_proveedor_id is None
+        ):
+            dispositivo.perfil_cliente_id = cliente.perfil_cliente_id
+        if (
+            proveedor is not None
+            and proveedor.perfil_proveedor_id is not None
+            and dispositivo.perfil_proveedor_id is None
+            and dispositivo.perfil_cliente_id is None
+        ):
+            dispositivo.perfil_proveedor_id = proveedor.perfil_proveedor_id
 
-    if de_empresa.perfil_proveedor_id is None and de_empresa.perfil_cliente_id is None:
-        de_empresa.perfil_proveedor_id = empresa.perfil_proveedor_id
-    if de_cliente.perfil_cliente_id is None and de_cliente.perfil_proveedor_id is None:
-        de_cliente.perfil_cliente_id = cliente.perfil_cliente_id
-    if de_negocio.perfil_proveedor_id is None and de_negocio.perfil_cliente_id is None:
-        de_negocio.perfil_proveedor_id = negocio.perfil_proveedor_id
+        perfiles: dict[str, object] = {}
+        if dispositivo.perfil_proveedor_id is not None:
+            perfiles["perfil_proveedor_id"] = dispositivo.perfil_proveedor_id
+        elif dispositivo.perfil_cliente_id is not None:
+            perfiles["perfil_cliente_id"] = dispositivo.perfil_cliente_id
+        else:
+            libres += 1
+            continue
 
-    async def _alquiler_activo(dispositivo: DispositivoEsp32, **perfiles) -> None:
         activo = (
             await session.exec(
                 select(AlquilerEsp32).where(
@@ -407,166 +494,117 @@ async def _asegurar_esp32(
                 )
             )
         ).first()
-        if activo is not None:
-            return
-        session.add(
-            AlquilerEsp32(
+        if activo is None:
+            activo = AlquilerEsp32(
                 dispositivo_id=dispositivo.id,
-                tokens_consumidos=0,
+                tokens_consumidos=int(item.get("tokens") or 0),
                 porcentaje_n=porcentaje_n,
                 **perfiles,
             )
-        )
-
-    if de_empresa.perfil_proveedor_id is not None:
-        await _alquiler_activo(de_empresa, perfil_proveedor_id=de_empresa.perfil_proveedor_id)
-    if de_cliente.perfil_cliente_id is not None:
-        await _alquiler_activo(de_cliente, perfil_cliente_id=de_cliente.perfil_cliente_id)
-    if de_negocio.perfil_proveedor_id is not None:
-        await _alquiler_activo(de_negocio, perfil_proveedor_id=de_negocio.perfil_proveedor_id)
-    _ = (pool_a, pool_b)
-    print("  · pool ESP32 (2 libres, 1 empresa, 1 cliente, 1 negocio)")
+            session.add(activo)
+        else:
+            activo.tokens_consumidos = int(item.get("tokens") or 0)
+            activo.porcentaje_n = porcentaje_n
+        asignados += 1
+    print(f"  · pool ESP32 ({libres} libres, {asignados} alquilados)")
 
 
-async def _casos_adicionales(
+async def _asegurar_casos_extra(
     session: AsyncSession,
-    *,
-    daniela: Usuario,
-    rodrigo: Usuario,
-    pacifico: Usuario,
-    nortec: Usuario,
-    cableado: Usuario,
-    bitacora: Usuario,
-    nora: Usuario,
-    omar: Usuario,
-    gerardo: Usuario,
-    diana: Usuario,
+    por_correo: dict[str, Usuario],
     categorias: dict[str, CategoriaServicio],
 ) -> None:
-    """Flujos extra: otros clientes, un negocio y una empresa de Ensenada."""
-    otay = _como_dict(_UBI["otay"])
-    mexicali = _como_dict(_UBI["mexicali"])
-    ensenada = _como_dict(_UBI["ensenada"])
-    mesa = _como_dict(_UBI["mesa"])
-    rosarito = _como_dict(_UBI["rosarito"])
+    for spec in CASOS_EXTRA:
+        cliente = por_correo[spec["cliente"]]
+        proveedor = por_correo[spec["proveedor"]]
+        proveedor_b = por_correo.get(spec["proveedor_b"]) if spec.get("proveedor_b") else None
+        tecnico = por_correo.get(spec["tecnico"]) if spec.get("tecnico") else None
+        lugar = LUGARES[spec["lugar"]]
+        datos = {clave: spec[clave] for clave in _CLAVES_CASO if clave in spec}
+        await armar_caso(
+            session,
+            cliente=cliente,
+            proveedor=proveedor,
+            proveedor_b=proveedor_b,
+            tecnico=tecnico,
+            categoria=categorias[spec["categoria"]],
+            ubicacion=_como_dict(lugar["ubi"]),
+            coords=lugar["coords"],
+            **datos,
+        )
+    print(f"  · {len(CASOS_EXTRA)} casos extra (expedientes de Baja California)")
 
-    await armar_caso(
-        session,
-        clave="El punto de venta de Otay se congela al cobrar",
-        cliente=rodrigo,
-        proveedor=nortec,
-        tecnico=gerardo,
-        categoria=categorias["Software"],
-        descripcion=(
-            "Tenemos SoftRestaurant en una Lenovo ThinkPad. Al meter un pedido de más de ocho "
-            "platillos se congela y hay que reiniciar. Pasa sobre todo en la hora de comida."
-        ),
-        estado_solicitud=EstadoSolicitud.abierta,
-        ubicacion=otay,
-        coords=_COORDS["otay"],
-    )
-    await armar_caso(
-        session,
-        clave="Instalar Windows y el sistema de almacén en Mexicali",
-        cliente=pacifico,
-        proveedor=nortec,
-        proveedor_b=cableado,
-        tecnico=gerardo,
-        categoria=categorias["Software"],
-        descripcion=(
-            "Son dos HP ProDesk de caja en el Centro Cívico. Pedimos formateo, Windows 11 y dejar "
-            "el sistema de almacén (Aspel SAE) con la impresora Brother del mostrador."
-        ),
-        estado_solicitud=EstadoSolicitud.abierta,
-        con_cotizacion=True,
-        segunda_cotizacion=True,
-        ubicacion=mexicali,
-        coords=_COORDS["mexicali"],
-        texto_cotizacion=(
-            "Formateo de las dos PCs, Windows 11 Pro, Aspel SAE 8.0 y prueba de tickets. "
-            "No incluye licencias."
-        ),
-        costo="4800.00",
-        condiciones="Dos días en sitio en Mexicali. Viáticos incluidos. Licencias las pone el cliente.",
-        texto_cotizacion_b="Solo cableado e impresión de red; el software lo deja otro proveedor.",
-        costo_b="2100.00",
-        condiciones_b="Un día. No incluye instalación de Aspel.",
-    )
-    await armar_caso(
-        session,
-        clave="Cambio de disco en la ThinkPad de Ensenada",
-        cliente=rodrigo,
-        proveedor=bitacora,
-        tecnico=diana,
-        categoria=categorias["Hardware"],
-        descripcion=(
-            "Lenovo ThinkPad E14 de un colaborador que trabaja entre Otay y Ensenada. El disco "
-            "está al 98 % y Windows ya avisa. Pedimos SSD de 1 TB y clonar lo que se pueda."
-        ),
-        estado_solicitud=EstadoSolicitud.asignada,
-        con_cotizacion=True,
-        estado_servicio=EstadoServicio.en_curso,
-        ubicacion=ensenada,
-        coords=_COORDS["ensenada"],
-        texto_cotizacion="Clonado a SSD NVMe 1 TB y reinstalación de apps de oficina.",
-        costo="3900.00",
-        condiciones="Incluye pieza Kingston NV2 1 TB. Entrega en 48 h.",
-    )
-    await armar_caso(
-        session,
-        clave="Reparar la laptop del café en Rosarito",
-        cliente=daniela,
-        proveedor=nora,
-        tecnico=nora,
-        categoria=categorias["Hardware"],
-        descripcion=(
-            "Es una HP Pavilion que usamos para el menú y Square. Se mojó un poco de café en el "
-            "teclado; ahora algunas teclas no responden y el click del trackpad está loco."
-        ),
-        estado_solicitud=EstadoSolicitud.cerrada,
-        con_cotizacion=True,
-        estado_servicio=EstadoServicio.cerrado,
-        con_informe=True,
-        calificacion="manual",
-        dirigida=True,
-        ubicacion=rosarito,
-        coords=_COORDS["rosarito"],
-        texto_cotizacion="Limpieza de teclado, cambio de membrana y prueba de Square.",
-        costo="1350.00",
-        condiciones="Recolección en el café. Entrega al día siguiente. No incluye pantalla.",
-        tipo_informe=TipoHistorial.cambio_de_pieza,
-        detalle_pieza="Membrana de teclado HP Pavilion 15-eh (español latinoamérica)",
-        texto_informe=(
-            "Se desarmó, se limpió el derrame y se cambió la membrana del teclado. Square abrió "
-            "sin problema. Las teclas A, S, D y espacio ya responden. Se recomendó no dejar el "
-            "vaso sobre el equipo."
-        ),
-        comentario_calificacion="Nora recogió a las 10 y al otro día ya estaba. El teclado quedó bien.",
-    )
-    await armar_caso(
-        session,
-        clave="Poner cámaras y Wi-Fi en el local de La Mesa",
-        cliente=pacifico,
-        proveedor=omar,
-        tecnico=omar,
-        categoria=categorias["Redes"],
-        descripcion=(
-            "Local chico en Díaz Ordaz. Queremos dos cámaras al frente y un Wi-Fi que alcance al "
-            "almacén de atrás. Hoy solo hay un módem Telmex en el mostrador."
-        ),
-        estado_solicitud=EstadoSolicitud.asignada,
-        con_cotizacion=True,
-        estado_servicio=EstadoServicio.pendiente,
-        ubicacion=mesa,
-        coords=_COORDS["mesa"],
-        texto_cotizacion=(
-            "Dos cámaras TP-Link Tapo C310, un repetidor RE315 y tendido de 25 m de cable. "
-            "Configuración en la app del dueño."
-        ),
-        costo="4200.00",
-        condiciones="Incluye aparatos. Cita de 4 horas un sábado por la mañana.",
-    )
-    print("  · casos extra (Otay, Mexicali, Ensenada, Rosarito, La Mesa)")
+
+async def _asegurar_participaciones_extra(
+    session: AsyncSession,
+    por_correo: dict[str, Usuario],
+) -> None:
+    nuevas = 0
+    for item in PARTICIPACIONES_EXTRA:
+        solicitud = await _solicitud_por_titulo(session, item["titulo"])
+        proveedor = por_correo.get(item["proveedor"])
+        if solicitud is None or proveedor is None or proveedor.perfil_proveedor_id is None:
+            continue
+        existente = (
+            await session.exec(
+                select(Participacion).where(
+                    Participacion.solicitud_id == solicitud.id,
+                    Participacion.perfil_proveedor_id == proveedor.perfil_proveedor_id,
+                )
+            )
+        ).first()
+        if existente is not None:
+            continue
+        estado = EstadoParticipacion(item["estado"])
+        session.add(
+            Participacion(
+                solicitud_id=solicitud.id,
+                perfil_proveedor_id=proveedor.perfil_proveedor_id,
+                estado=estado,
+                aceptada_en=datetime.now(UTC) if estado != EstadoParticipacion.rechazada else None,
+            )
+        )
+        nuevas += 1
+    if nuevas:
+        print(f"  · {nuevas} participaciones extra (pendiente / vencida / rechazada)")
+
+
+async def _asegurar_marcas(session: AsyncSession, por_correo: dict[str, Usuario]) -> None:
+    for bloque in MARCAS_PERFIL:
+        usuario = por_correo.get(bloque["correo"])
+        if usuario is None:
+            continue
+        if await marcas_del_usuario(session, usuario):
+            continue
+        for tipo, codigo, descripcion in bloque["items"]:
+            await aplicar_marca(
+                session,
+                usuario,
+                MarcaIn(tipo=tipo, codigo=codigo, descripcion=descripcion),
+            )
+        print(f"  · {len(bloque['items'])} marca(s) de {usuario.nombre}")
+
+
+async def _asegurar_bajas(session: AsyncSession, por_correo: dict[str, Usuario]) -> None:
+    ahora = datetime.now(UTC)
+    for correo in BAJAS_SOLICITADAS:
+        usuario = por_correo.get(correo)
+        if usuario is None or usuario.baja_solicitada_en is not None:
+            continue
+        usuario.baja_solicitada_en = ahora
+        print(f"  · baja de perfil solicitada ({correo})")
+
+
+async def _asegurar_cierres(session: AsyncSession) -> None:
+    """Los casos demo nacen cerrados sin pasar por el flujo; Ingresos lee la comisión de esos cierres."""
+    cerrados = (
+        await session.exec(select(Servicio).where(Servicio.estado == EstadoServicio.cerrado))
+    ).all()
+    for servicio in cerrados:
+        cotizacion = await session.get(Cotizacion, servicio.cotizacion_id)
+        if cotizacion is not None:
+            await aplicar_cierre(session, servicio, cotizacion)
+    await session.flush()
 
 
 def _imprimir_cuentas(cuentas: list[_Cuenta]) -> None:
@@ -586,273 +624,104 @@ def _imprimir_cuentas(cuentas: list[_Cuenta]) -> None:
         print(f"  {cuenta.lugar:<28} {cuenta.nombre:<22} {cuenta.correo:<34} {cuenta.contrasena}")
     print()
     print("El login en desarrollo abre con el administrador.")
-    print("El resto entra con la misma contraseña de demo, salvo el admin.")
-
-
-async def _asegurar_cierres(session: AsyncSession) -> None:
-    """Los casos demo nacen cerrados sin pasar por el flujo; Ingresos lee la comisión de esos cierres."""
-    cerrados = (
-        await session.exec(select(Servicio).where(Servicio.estado == EstadoServicio.cerrado))
-    ).all()
-    for servicio in cerrados:
-        cotizacion = await session.get(Cotizacion, servicio.cotizacion_id)
-        if cotizacion is not None:
-            await aplicar_cierre(session, servicio, cotizacion)
-    await session.flush()
+    print("El resto entra con la misma contraseña de demo.")
 
 
 async def sembrar() -> None:
     print("Sembrando datos locales…")
     cuentas: list[_Cuenta] = []
+    por_correo: dict[str, Usuario] = {}
     async with SessionLocal() as session:
-        admin, cuenta_admin = await _asegurar_admin(session)
-        cuentas.append(cuenta_admin)
+        admin = None
+        for item in ADMINS:
+            usuario, cuenta = await _asegurar_admin(session, **item)
+            cuentas.append(cuenta)
+            por_correo[item["correo"]] = usuario
+            if admin is None:
+                admin = usuario
+        assert admin is not None
 
-        daniela, cuenta = await _asegurar_cliente(
-            session,
-            admin,
-            nombre="Daniela Camacho",
-            correo=CLIENTE_CORREO,
-            telefono="6641854321",
-            tipo=TipoPerfilCliente.persona,
-            ubicacion=_UBI["playas"],
-        )
-        cuentas.append(cuenta)
-        rodrigo, cuenta = await _asegurar_cliente(
-            session,
-            admin,
-            nombre="Rodrigo Salinas",
-            correo="rodrigo.salinas@example.com",
-            telefono="6642781904",
-            tipo=TipoPerfilCliente.persona,
-            ubicacion=_UBI["otay"],
-        )
-        cuentas.append(cuenta)
-        pacifico, cuenta = await _asegurar_cliente(
-            session,
-            admin,
-            nombre="Patricia Núñez",
-            correo="patricia.nunez@example.com",
-            telefono="6865512098",
-            tipo=TipoPerfilCliente.empresa,
-            nombre_comercial="Distribuidora del Pacífico",
-            ubicacion=_UBI["mexicali"],
-        )
-        cuentas.append(cuenta)
+        for item in CLIENTES:
+            lugar = LUGARES[item["lugar"]]
+            usuario, cuenta = await _asegurar_cliente(
+                session,
+                admin,
+                nombre=item["nombre"],
+                correo=item["correo"],
+                telefono=item["telefono"],
+                tipo=item["tipo"],
+                ubicacion=lugar["ubi"],
+                nombre_comercial=item.get("nombre_comercial"),
+            )
+            cuentas.append(cuenta)
+            por_correo[item["correo"]] = usuario
+            await _asegurar_coords(
+                session, perfil_cliente_id=usuario.perfil_cliente_id, coords=lugar["coords"]
+            )
+            await _asegurar_equipos(session, usuario, EQUIPOS_POR_CORREO.get(item["correo"], []))
 
-        nortec, cuenta = await _asegurar_proveedor(
-            session,
-            admin,
-            nombre="Luis Armendáriz",
-            correo=PROVEEDOR_CORREO,
-            telefono="6642220188",
-            tipo=TipoPerfilProveedor.empresa,
-            nombre_comercial="Nortec Sistemas",
-            descripcion=(
-                "Soporte a PyMEs en Tijuana: redes de oficina, PCs de escritorio y servidores "
-                "chicos. Atención en sitio de lunes a sábado."
-            ),
-            categorias=["Soporte técnico", "Redes", "Hardware"],
-            ubicacion=_UBI["centro"],
-        )
-        cuentas.append(cuenta)
-        cableado, cuenta = await _asegurar_proveedor(
-            session,
-            admin,
-            nombre="Marta Villalobos",
-            correo=PROVEEDOR2_CORREO,
-            telefono="6642337741",
-            tipo=TipoPerfilProveedor.empresa,
-            nombre_comercial="Cableado del Valle",
-            descripcion=(
-                "Cableado estructurado, rack y Wi-Fi para oficinas y locales en zona este de Tijuana. "
-                "Trabajos de 8 a 32 puntos."
-            ),
-            categorias=["Redes", "Ciberseguridad"],
-            ubicacion=_UBI["rio"],
-        )
-        cuentas.append(cuenta)
-        bitacora, cuenta = await _asegurar_proveedor(
-            session,
-            admin,
-            nombre="Sergio Castañeda",
-            correo="sergio.castaneda@example.com",
-            telefono="6461783340",
-            tipo=TipoPerfilProveedor.empresa,
-            nombre_comercial="Bitácora Informática",
-            descripcion=(
-                "Mantenimiento de software de punto de venta, respaldos y formateo de equipos "
-                "en Ensenada y San Quintín."
-            ),
-            categorias=["Software", "Soporte técnico", "Hardware"],
-            ubicacion=_UBI["ensenada"],
-        )
-        cuentas.append(cuenta)
-        nora, cuenta = await _asegurar_proveedor(
-            session,
-            admin,
-            nombre="Nora Espinoza",
-            correo=NEGOCIO_CORREO,
-            telefono="6611042289",
-            tipo=TipoPerfilProveedor.persona,
-            nombre_comercial="Taller Espinoza",
-            descripcion=(
-                "Reparación de laptops y desktops a domicilio en Rosarito y sur de Tijuana. "
-                "Una sola persona; cita por la mañana o por la tarde."
-            ),
-            categorias=["Hardware", "Soporte técnico"],
-            tipo_cuenta="negocio",
-            ubicacion=_UBI["rosarito"],
-        )
-        cuentas.append(cuenta)
-        omar, cuenta = await _asegurar_proveedor(
-            session,
-            admin,
-            nombre="Omar Quiroz",
-            correo="omar.quiroz@example.com",
-            telefono="6648901123",
-            tipo=TipoPerfilProveedor.persona,
-            nombre_comercial="Omar Quiroz — Técnico",
-            descripcion=(
-                "Instalación de cámaras, repetidores Wi-Fi y cableado en casas y locales chicos "
-                "de La Mesa y Otay."
-            ),
-            categorias=["Redes", "Hardware"],
-            tipo_cuenta="negocio",
-            ubicacion=_UBI["mesa"],
-        )
-        cuentas.append(cuenta)
+        for item in PROVEEDORES:
+            lugar = LUGARES[item["lugar"]]
+            cobertura = None
+            spec = COBERTURA_PROVEEDOR.get(item["correo"])
+            if spec is not None:
+                cobertura = CoberturaProveedorIn(
+                    intenciones=list(spec["intenciones"]),
+                    razones=[
+                        ProveedorRazonIn(intencion=par[0], codigo=par[1]) for par in spec["razones"]
+                    ],
+                )
+            usuario, cuenta = await _asegurar_proveedor(
+                session,
+                admin,
+                nombre=item["nombre"],
+                correo=item["correo"],
+                telefono=item["telefono"],
+                tipo=item["tipo"],
+                nombre_comercial=item["nombre_comercial"],
+                descripcion=item["descripcion"],
+                categorias=item["categorias"],
+                ubicacion=lugar["ubi"],
+                tipo_cuenta=item["tipo_cuenta"],
+                cobertura=cobertura,
+            )
+            cuentas.append(cuenta)
+            por_correo[item["correo"]] = usuario
+            await _asegurar_coords(
+                session, perfil_proveedor_id=usuario.perfil_proveedor_id, coords=lugar["coords"]
+            )
 
-        karla, cuenta = await _asegurar_usuario_empresa(
-            session,
-            nortec,
-            nombre="Karla Méndez",
-            correo="karla.mendez@example.com",
-            telefono="6642220190",
-            funcion=FuncionProveedor.administrativo,
-        )
-        cuentas.append(cuenta)
-        gerardo, cuenta = await _asegurar_usuario_empresa(
-            session,
-            nortec,
-            nombre="Gerardo Núñez",
-            correo=TECNICO_CORREO,
-            telefono="6643334481",
-            funcion=FuncionProveedor.tecnico,
-        )
-        cuentas.append(cuenta)
-        _, cuenta = await _asegurar_usuario_empresa(
-            session,
-            nortec,
-            nombre="Iván Beltrán",
-            correo="ivan.beltran@example.com",
-            telefono="6643334482",
-            funcion=FuncionProveedor.tecnico,
-        )
-        cuentas.append(cuenta)
-        _, cuenta = await _asegurar_usuario_empresa(
-            session,
-            cableado,
-            nombre="Elena Ruiz",
-            correo="elena.ruiz@example.com",
-            telefono="6642337742",
-            funcion=FuncionProveedor.tecnico,
-        )
-        cuentas.append(cuenta)
-        diana, cuenta = await _asegurar_usuario_empresa(
-            session,
-            bitacora,
-            nombre="Diana Ortiz",
-            correo="diana.ortiz@example.com",
-            telefono="6461783341",
-            funcion=FuncionProveedor.tecnico,
-        )
-        cuentas.append(cuenta)
+        for item in STAFF:
+            empresa = por_correo[item["empresa"]]
+            usuario, cuenta = await _asegurar_usuario_empresa(
+                session,
+                empresa,
+                nombre=item["nombre"],
+                correo=item["correo"],
+                telefono=item["telefono"],
+                funcion=item["funcion"],
+            )
+            cuentas.append(cuenta)
+            por_correo[item["correo"]] = usuario
 
         categorias = await _asegurar_categorias(session)
-
-        await _asegurar_equipos(
-            session,
-            daniela,
-            [
-                'MacBook Air 13" M2',
-                "iPad de mostrador (9ª gen)",
-                "Impresora Brother HL-L2460DW",
-            ],
-        )
-        await _asegurar_equipos(
-            session,
-            rodrigo,
-            [
-                "Lenovo ThinkPad E14 Gen 5",
-                "Monitor Dell P2422H",
-                "NAS Synology DS223",
-            ],
-        )
-        await _asegurar_equipos(
-            session,
-            pacifico,
-            [
-                "HP ProDesk 400 G9 (caja 1)",
-                "HP ProDesk 400 G9 (caja 2)",
-                "Impresora Brother HL-L2460DW",
-                "Access Point Ubiquiti U6-Lite",
-            ],
-        )
-
-        await _asegurar_coords(
-            session, perfil_cliente_id=daniela.perfil_cliente_id, coords=_COORDS["playas"]
-        )
-        await _asegurar_coords(
-            session, perfil_cliente_id=rodrigo.perfil_cliente_id, coords=_COORDS["otay"]
-        )
-        await _asegurar_coords(
-            session, perfil_cliente_id=pacifico.perfil_cliente_id, coords=_COORDS["mexicali"]
-        )
-        await _asegurar_coords(
-            session, perfil_proveedor_id=nortec.perfil_proveedor_id, coords=_COORDS["centro"]
-        )
-        await _asegurar_coords(
-            session, perfil_proveedor_id=cableado.perfil_proveedor_id, coords=_COORDS["rio"]
-        )
-        await _asegurar_coords(
-            session, perfil_proveedor_id=bitacora.perfil_proveedor_id, coords=_COORDS["ensenada"]
-        )
-        await _asegurar_coords(
-            session, perfil_proveedor_id=nora.perfil_proveedor_id, coords=_COORDS["rosarito"]
-        )
-        await _asegurar_coords(
-            session, perfil_proveedor_id=omar.perfil_proveedor_id, coords=_COORDS["mesa"]
-        )
-
         porcentaje_n = await _asegurar_tarifas(session)
-        await _asegurar_esp32(
-            session, cliente=daniela, empresa=nortec, negocio=nora, porcentaje_n=porcentaje_n
-        )
+        await _asegurar_esp32(session, por_correo, porcentaje_n)
         await asegurar_casos_demo(
             session,
-            cliente=daniela,
-            proveedor=nortec,
-            proveedor_b=cableado,
-            tecnico=gerardo,
+            cliente=por_correo[CLIENTE_CORREO],
+            proveedor=por_correo[PROVEEDOR_CORREO],
+            proveedor_b=por_correo[PROVEEDOR2_CORREO],
+            tecnico=por_correo[TECNICO_CORREO],
             categoria=categorias["Soporte técnico"],
             categorias=categorias,
         )
         print("  · casos de Trabajos asegurados")
-        await _casos_adicionales(
-            session,
-            daniela=daniela,
-            rodrigo=rodrigo,
-            pacifico=pacifico,
-            nortec=nortec,
-            cableado=cableado,
-            bitacora=bitacora,
-            nora=nora,
-            omar=omar,
-            gerardo=gerardo,
-            diana=diana,
-            categorias=categorias,
-        )
+        await _asegurar_casos_extra(session, por_correo, categorias)
+        await _asegurar_participaciones_extra(session, por_correo)
+        await _asegurar_vinculos(session, por_correo)
+        await _asegurar_marcas(session, por_correo)
+        await _asegurar_bajas(session, por_correo)
         await _asegurar_cierres(session)
         await session.commit()
 

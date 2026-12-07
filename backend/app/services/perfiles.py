@@ -25,6 +25,10 @@ def es_lado_administrativo(usuario: Usuario) -> bool:
     return False
 
 
+def es_lado_campo(usuario: Usuario) -> bool:
+    return usuario.funcion in {FuncionProveedor.tecnico, FuncionProveedor.administrativo_campo}
+
+
 def puede_mover_servicio(usuario: Usuario) -> bool:
     if not es_proveedor(usuario):
         return False
@@ -48,6 +52,16 @@ def exigir_proveedor(usuario: Usuario) -> UUID:
             status_code=status.HTTP_403_FORBIDDEN,
             detail="Solo un proveedor puede realizar esta operación",
         )
+    return usuario.perfil_proveedor_id
+
+
+def exigir_lado_administrativo(usuario: Usuario) -> UUID:
+    if not es_lado_administrativo(usuario):
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Solo el administrativo del perfil puede realizar esta operación",
+        )
+    assert usuario.perfil_proveedor_id is not None
     return usuario.perfil_proveedor_id
 
 

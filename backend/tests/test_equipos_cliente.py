@@ -12,14 +12,20 @@ from tests.test_flujo_h3_h14 import _cliente, _empresa
 
 
 def test_cliente_alta_lista_y_baja_equipo() -> None:
+    from app.models.enums import EstadoEquipoComputo
+
     sesion = SesionMemoria()
     cliente = _cliente(sesion)
     creado = asyncio.run(crear_equipo(sesion, cliente, EquipoIn(nombre="Laptop oficina")))
     assert creado.nombre == "Laptop oficina"
+    assert creado.estado == EstadoEquipoComputo.activo
     lista = asyncio.run(listar_equipos(sesion, cliente))
     assert len(lista) == 1
     asyncio.run(borrar_equipo(sesion, cliente, creado.id))
-    assert asyncio.run(listar_equipos(sesion, cliente)) == []
+    restantes = asyncio.run(listar_equipos(sesion, cliente))
+    assert len(restantes) == 1
+    assert restantes[0].estado == EstadoEquipoComputo.inactivo
+    assert asyncio.run(listar_equipos(sesion, cliente, solo_activos=True)) == []
 
 
 def test_nombre_duplicado_409() -> None:

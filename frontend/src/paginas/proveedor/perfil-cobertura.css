@@ -1,0 +1,184 @@
+/* Perfil de cobertura · dos columnas continuas en vl-mesa */
+
+.vista-perfil-cobertura .vl-mesa {
+  min-height: 0;
+}
+
+.vista-perfil-cobertura .vl-cuerpo {
+  padding-top: 12px;
+}
+
+.perfil-cobertura-columnas {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: 0 32px;
+  align-items: start;
+  max-width: none;
+  width: 100%;
+}
+
+@media (max-width: 959px) {
+  .perfil-cobertura-columnas {
+    grid-template-columns: 1fr;
+    gap: 28px 0;
+  }
+}
+
+.perfil-cobertura-col {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.perfil-cobertura-bloque-cabecera {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.perfil-cobertura-bloque-titulo {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  color: var(--vl-ink);
+}
+
+.perfil-cobertura-bloque-desc {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--vl-muted);
+}
+
+.perfil-cobertura-campos {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.vista-perfil-cobertura .perfil-cobertura-campos [data-slot="field-set"] {
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.vista-perfil-cobertura .perfil-cobertura-campos [data-slot="field-legend"] {
+  margin-bottom: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--vl-ink);
+}
+
+.perfil-cobertura-vacio {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 0;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--vl-muted);
+}
+
+.perfil-cobertura-vacio svg {
+  flex: none;
+  margin-top: 2px;
+  width: 16px;
+  height: 16px;
+  color: var(--vl-accent);
+  opacity: 0.85;
+}
+
+.perfil-cobertura-lectura .vl-aviso {
+  margin-bottom: 0;
+}
+
+/* Opciones de cobertura: compactas, sin look de tarjeta pesada */
+
+.vista-perfil-cobertura .perfil-cobertura-grilla {
+  gap: 6px;
+}
+
+.vista-perfil-cobertura .perfil-cobertura-tipos .perfil-cobertura-grilla {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.vista-perfil-cobertura .perfil-cobertura-sintomas .perfil-cobertura-grilla {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media (max-width: 639px) {
+  .vista-perfil-cobertura .perfil-cobertura-grilla {
+    grid-template-columns: 1fr;
+  }
+}
+
+.vista-perfil-cobertura .perfil-cobertura-grilla .nx-sintoma {
+  position: relative;
+  gap: 0;
+  align-items: stretch;
+  min-height: 0;
+  padding: 8px 10px 8px 2.25rem;
+  border-radius: 8px;
+  background: transparent;
+  transition:
+    border-color 0.16s ease-out,
+    background-color 0.16s ease-out;
+}
+
+.vista-perfil-cobertura .perfil-cobertura-grilla .nx-sintoma:hover:not(:has(input:disabled)) {
+  border-color: color-mix(in srgb, var(--vl-accent) 40%, var(--vl-line));
+  background: color-mix(in srgb, var(--vl-accent-soft) 35%, transparent);
+}
+
+.vista-perfil-cobertura .perfil-cobertura-grilla .nx-sintoma:focus-within {
+  outline: 2px solid color-mix(in srgb, var(--vl-accent) 50%, transparent);
+  outline-offset: 1px;
+}
+
+.vista-perfil-cobertura .perfil-cobertura-grilla .nx-sintoma > input {
+  position: absolute;
+  left: 10px;
+  top: 10px;
+  margin: 0;
+  width: 1rem;
+  height: 1rem;
+  accent-color: var(--vl-accent);
+}
+
+.vista-perfil-cobertura .perfil-cobertura-grilla .nx-sintoma[data-on="true"] {
+  border-color: color-mix(in srgb, var(--vl-accent) 45%, var(--vl-line));
+  background: color-mix(in srgb, var(--vl-accent-soft) 70%, transparent);
+  box-shadow: none;
+}
+
+.vista-perfil-cobertura .perfil-cobertura-grilla .nx-sintoma strong {
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--vl-ink);
+}
+
+.vista-perfil-cobertura .perfil-cobertura-grilla .nx-sintoma span span {
+  margin-top: 2px;
+  font-size: 11px;
+  line-height: 1.35;
+  color: var(--vl-muted);
+}
+
+.vista-perfil-cobertura .perfil-cobertura-grilla .nx-sintoma[data-on="true"] strong {
+  color: var(--vl-accent-ink);
+}
+
+.vista-perfil-cobertura .perfil-cobertura-columnas[data-solo-lectura="true"] .perfil-cobertura-grilla .nx-sintoma {
+  cursor: default;
+  opacity: 0.92;
+}
+
+.vista-perfil-cobertura .perfil-cobertura-columnas[data-solo-lectura="true"] .perfil-cobertura-grilla .nx-sintoma > input {
+  pointer-events: none;
+}

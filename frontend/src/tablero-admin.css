@@ -1,7 +1,7 @@
 /* ═══════════════════════════════════════════════════════════════
    Panel de control del administrador — sistema de diseño propio
    Tokens semánticos (fondo / card / borde / acento / tonos).
-   Tipografía operativa: solo Manrope (--fuente-cuerpo).
+   Tipografía operativa: Manrope (--fuente-cuerpo).
    ═══════════════════════════════════════════════════════════════ */
 
 .marco-sesion main:has(.vista-inicio) {
@@ -9,11 +9,11 @@
   min-height: 0;
   overflow: hidden;
   padding: 1.1rem 1.5rem 1rem 5.9rem;
-  background: #f4f4f5;
+  background: var(--nx-paper);
 }
 
 [data-tema="oscuro"] .marco-sesion main:has(.vista-inicio) {
-  background: #09090b;
+  background: var(--nx-paper);
 }
 
 /* ── Tokens ───────────────────────────────────────────────
@@ -21,34 +21,34 @@
    El color solo entra en acento de marca y estados (ok / alerta). */
 
 .vista-inicio {
-  --dash-fondo: #f4f4f5;
-  --dash-card: #ffffff;
-  --dash-banda: #fafafa;
-  --dash-banda-alt: #f4f4f5;
-  --dash-inset: #f4f4f5;
-  --dash-borde: #e4e4e7;
-  --dash-borde-fuerte: #d4d4d8;
-  --dash-texto: #18181b;
-  --dash-suave: #52525b;
-  --dash-tenue: #71717a;
+  --dash-fondo: var(--nx-paper);
+  --dash-card: var(--nx-raised);
+  --dash-banda: var(--nx-surface);
+  --dash-banda-alt: var(--nx-paper);
+  --dash-inset: var(--nx-surface);
+  --dash-borde: var(--nx-line);
+  --dash-borde-fuerte: color-mix(in srgb, var(--nx-line) 70%, var(--nx-muted));
+  --dash-texto: var(--nx-ink);
+  --dash-suave: var(--nx-muted);
+  --dash-tenue: var(--nx-faint);
 
-  --dash-acento: #306998;
-  --dash-acento-suave: rgb(48 105 152 / 10%);
-  --dash-info: #306998;
-  --dash-info-suave: rgb(48 105 152 / 10%);
-  --dash-ok: #047857;
-  --dash-ok-suave: rgb(4 120 87 / 10%);
-  --dash-medio: #b45309;
-  --dash-medio-suave: rgb(180 83 9 / 10%);
-  --dash-alto: #c2410c;
-  --dash-alto-suave: rgb(194 65 12 / 10%);
-  --dash-critico: #b42318;
-  --dash-critico-suave: rgb(180 35 24 / 10%);
-  --dash-neutro: #71717a;
-  --dash-neutro-suave: rgb(113 113 122 / 10%);
+  --dash-acento: var(--nx-accent);
+  --dash-acento-suave: var(--nx-accent-soft);
+  --dash-info: var(--nx-accent);
+  --dash-info-suave: var(--nx-accent-soft);
+  --dash-ok: var(--nx-ok);
+  --dash-ok-suave: var(--nx-ok-bg);
+  --dash-medio: var(--nx-warn);
+  --dash-medio-suave: var(--nx-warn-bg);
+  --dash-alto: var(--nx-warn);
+  --dash-alto-suave: var(--nx-warn-bg);
+  --dash-critico: var(--nx-crit);
+  --dash-critico-suave: var(--nx-crit-bg);
+  --dash-neutro: var(--nx-faint);
+  --dash-neutro-suave: var(--nx-surface);
 
-  --dash-sombra: 0 1px 2px rgb(24 24 27 / 4%);
-  --dash-radio: 8px;
+  --dash-sombra: var(--nx-shadow);
+  --dash-radio: var(--nx-radius);
 
   flex: 1;
   display: flex;
@@ -61,33 +61,33 @@
 }
 
 [data-tema="oscuro"] .vista-inicio {
-  --dash-fondo: #09090b;
-  --dash-card: #18181b;
-  --dash-banda: #111113;
-  --dash-banda-alt: #0f0f10;
-  --dash-inset: #27272a;
-  --dash-borde: #27272a;
-  --dash-borde-fuerte: #3f3f46;
-  --dash-texto: #fafafa;
-  --dash-suave: #a1a1aa;
-  --dash-tenue: #71717a;
+  --dash-fondo: var(--nx-paper);
+  --dash-card: var(--nx-raised);
+  --dash-banda: var(--nx-surface);
+  --dash-banda-alt: var(--nx-paper);
+  --dash-inset: var(--nx-surface);
+  --dash-borde: var(--nx-line);
+  --dash-borde-fuerte: color-mix(in srgb, var(--nx-line) 70%, var(--nx-muted));
+  --dash-texto: var(--nx-ink);
+  --dash-suave: var(--nx-muted);
+  --dash-tenue: var(--nx-faint);
 
-  --dash-acento: #4b8bbe;
-  --dash-acento-suave: rgb(75 139 190 / 12%);
-  --dash-info: #4b8bbe;
-  --dash-info-suave: rgb(75 139 190 / 12%);
-  --dash-ok: #34d399;
-  --dash-ok-suave: rgb(52 211 153 / 12%);
-  --dash-medio: #fbbf24;
-  --dash-medio-suave: rgb(251 191 36 / 12%);
-  --dash-alto: #fb923c;
-  --dash-alto-suave: rgb(251 146 60 / 12%);
-  --dash-critico: #fb7185;
-  --dash-critico-suave: rgb(251 113 133 / 12%);
-  --dash-neutro: #a1a1aa;
-  --dash-neutro-suave: rgb(161 161 170 / 12%);
+  --dash-acento: var(--nx-accent);
+  --dash-acento-suave: var(--nx-accent-soft);
+  --dash-info: var(--nx-accent);
+  --dash-info-suave: var(--nx-accent-soft);
+  --dash-ok: var(--nx-ok);
+  --dash-ok-suave: var(--nx-ok-bg);
+  --dash-medio: var(--nx-warn);
+  --dash-medio-suave: var(--nx-warn-bg);
+  --dash-alto: var(--nx-warn);
+  --dash-alto-suave: var(--nx-warn-bg);
+  --dash-critico: var(--nx-crit);
+  --dash-critico-suave: var(--nx-crit-bg);
+  --dash-neutro: var(--nx-faint);
+  --dash-neutro-suave: var(--nx-surface);
 
-  --dash-sombra: 0 1px 2px rgb(0 0 0 / 35%);
+  --dash-sombra: var(--nx-shadow);
 }
 
 .vista-inicio .error {
@@ -452,7 +452,7 @@
   padding: 0;
   border: 0;
   background: none;
-  color: var(--dash-acento);
+  color: var(--nx-link, var(--dash-acento));
   font-size: 0.76rem;
   font-weight: 800;
   text-decoration: none;
@@ -503,6 +503,92 @@
 
 .columna-lado > .card:last-child {
   flex-shrink: 0;
+}
+
+/* Tres listas de pendientes (panel cliente) */
+.zona-pendientes {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: minmax(0, 1fr);
+  align-items: stretch;
+  gap: 0;
+  min-height: 0;
+  border-bottom: 1px solid var(--dash-borde);
+}
+
+.zona-pendientes > .card {
+  min-height: 0;
+  border-right: 1px solid var(--dash-borde);
+  background: var(--dash-card);
+}
+
+.zona-pendientes > .card:nth-child(2) {
+  background: var(--dash-banda);
+}
+
+.zona-pendientes > .card:last-child {
+  border-right: 0;
+  background: var(--dash-banda-alt);
+}
+
+.lista-pendientes {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.pendiente-fila {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: auto auto;
+  column-gap: 0.7rem;
+  row-gap: 0.12rem;
+  align-items: center;
+  padding: 0.62rem 0.45rem;
+  border-radius: 10px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.pendiente-fila:hover {
+  background: var(--dash-inset);
+}
+
+.pendiente-titulo {
+  grid-column: 1;
+  grid-row: 1;
+  min-width: 0;
+  overflow: hidden;
+  font-size: 0.84rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.pendiente-meta {
+  grid-column: 1;
+  grid-row: 2;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--dash-tenue);
+  font-size: 0.72rem;
+  font-weight: 600;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.pendiente-dato {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  color: var(--dash-acento);
+  font-size: 0.72rem;
+  font-weight: 800;
+  white-space: nowrap;
 }
 
 /* Hero (comisión / crecimiento) */
@@ -692,6 +778,7 @@
   color: inherit;
   font-size: 0.76rem;
   text-align: left;
+  text-decoration: none;
   cursor: pointer;
   transition:
     background 0.15s ease,
@@ -992,6 +1079,21 @@
   padding: 0.55rem 0.85rem;
 }
 
+/* Tonos de Ariel en gráficas de inicio: el tablero admin de David
+   dejó .mini-stat plano (sin recuadro ni border-left). El borde de color
+   solo aplica en .rol-graficas para no romper esa franja. */
+.rol-graficas .mini-stat {
+  border-left: 3px solid var(--dash-neutro);
+}
+
+.rol-graficas .mini-stat[data-tono="info"] { border-left-color: var(--dash-info); }
+.rol-graficas .mini-stat[data-tono="ok"] { border-left-color: var(--dash-ok); }
+.rol-graficas .mini-stat[data-tono="medio"] { border-left-color: var(--dash-medio); }
+.rol-graficas .mini-stat[data-tono="alto"] { border-left-color: var(--dash-alto); }
+.rol-graficas .mini-stat[data-tono="critico"] { border-left-color: var(--dash-critico); }
+.rol-graficas .mini-stat[data-tono="acento"] { border-left-color: var(--dash-acento); }
+.rol-graficas .mini-stat[data-tono="neutro"] { border-left-color: var(--dash-neutro); }
+
 .mini-stat span {
   color: var(--dash-suave);
   font-size: 0.66rem;
@@ -1245,6 +1347,22 @@
 
 /* Los botones nativos del tablero pierden contra `button:not([data-slot])` (index.css y admin-hub.css) */
 
+.marco-admin .vista-inicio a.pendiente-fila {
+  padding: 0.62rem 0.45rem;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  text-align: left;
+}
+
+.marco-admin .vista-inicio a.pendiente-fila:hover {
+  background: var(--dash-inset);
+}
+
+.marco-admin .vista-inicio a.barra-fila,
 .marco-admin .vista-inicio button.barra-fila {
   padding: 0.34rem 0.45rem;
   border: 1px solid transparent;
@@ -1269,7 +1387,7 @@
   border: 0;
   border-radius: 0;
   background: none;
-  color: var(--dash-acento);
+  color: var(--nx-link, var(--dash-acento));
   font-size: 0.76rem;
   font-weight: 800;
 }
@@ -1321,13 +1439,23 @@
     display: none;
   }
 
-  .zona-principal {
+  .zona-principal,
+  .zona-pendientes {
     grid-template-columns: 1fr;
   }
 
   .zona-principal > .card-hero {
     border-right: 0;
     border-bottom: 1px solid var(--dash-borde);
+  }
+
+  .zona-pendientes > .card {
+    border-right: 0;
+    border-bottom: 1px solid var(--dash-borde);
+  }
+
+  .zona-pendientes > .card:last-child {
+    border-bottom: 0;
   }
 
   .card-hero {

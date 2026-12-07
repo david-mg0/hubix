@@ -100,6 +100,44 @@ async def aviso_vencimiento_cotizacion(
     return enviar_correo(para=correo_cliente, asunto=asunto, cuerpo_texto=texto, cuerpo_html=html)
 
 
+async def aviso_solicitud_nueva(
+    *,
+    correo_proveedor: str,
+    titulo_solicitud: str,
+    pedido: str,
+) -> ResultadoExterno:
+    asunto = f"Nexora — nueva solicitud: {pedido}"
+    texto = (
+        f"Hay una solicitud abierta ({pedido}): «{titulo_solicitud}».\n"
+        "Entra al mercado de Nexora para aceptarla y cotizar.\n"
+    )
+    html = (
+        f"<p>Hay una solicitud abierta (<strong>{pedido}</strong>): "
+        f"<strong>{titulo_solicitud}</strong>.</p>"
+        "<p>Entra al mercado de Nexora para aceptarla y cotizar.</p>"
+    )
+    return enviar_correo(para=correo_proveedor, asunto=asunto, cuerpo_texto=texto, cuerpo_html=html)
+
+
+async def aviso_cotizacion_enviada(
+    *,
+    correo_cliente: str,
+    titulo_solicitud: str,
+    nombre_proveedor: str,
+) -> ResultadoExterno:
+    asunto = f"Nexora — llegó una cotización para {titulo_solicitud}"
+    texto = (
+        f"El proveedor «{nombre_proveedor}» envió una cotización para "
+        f"«{titulo_solicitud}». Entra a Nexora para compararla y elegir.\n"
+    )
+    html = (
+        f"<p>El proveedor <strong>{nombre_proveedor}</strong> envió una cotización para "
+        f"<strong>{titulo_solicitud}</strong>.</p>"
+        "<p>Entra a Nexora para compararla y elegir.</p>"
+    )
+    return enviar_correo(para=correo_cliente, asunto=asunto, cuerpo_texto=texto, cuerpo_html=html)
+
+
 async def aviso_cancelar_servicio(
     *,
     correo_contraparte: str,

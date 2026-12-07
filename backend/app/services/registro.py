@@ -10,13 +10,13 @@ from app.models.entities import (
     CategoriaServicio,
     PerfilCliente,
     PerfilProveedor,
-    PerfilProveedorCategoria,
     Ubicacion,
     Usuario,
 )
 from app.models.enums import FuncionProveedor, TipoCuenta
 from app.schemas.auth import RegistroCliente, RegistroProveedor, UbicacionIn
 from app.schemas.usuarios import RegistroAdministrador
+from app.services.cobertura_proveedor import guardar_cobertura_proveedor
 from app.services.osm_ubicacion import intentar_geocodificar
 
 _SOLO_ADMIN = "Solo el administrador de plataforma puede registrar clientes y proveedores"
@@ -73,11 +73,7 @@ async def registrar_proveedor(
         ubicacion = _ubicacion(datos.ubicacion, perfil_proveedor_id=perfil.id)
         session.add(ubicacion)
         await intentar_geocodificar(ubicacion)
-    for nombre in datos.categorias:
-        categoria = await _categoria(session, nombre)
-        session.add(
-            PerfilProveedorCategoria(perfil_proveedor_id=perfil.id, categoria_id=categoria.id)
-        )
+    await guardar_cobertura_proveedor(session, perfil.id, datos.cobertura)
     if datos.tipo_cuenta == "negocio":
         tipo = TipoCuenta.negocio
         funcion = FuncionProveedor.administrativo_campo

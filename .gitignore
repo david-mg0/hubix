@@ -6,6 +6,9 @@ dist/
 *.tsbuildinfo
 .pnpm-store/
 
+# Uploads locales (fallback sin Cloudinary)
+backend/var/
+
 # Python
 .venv/
 __pycache__/
@@ -29,17 +32,20 @@ Thumbs.db
 .idea/
 .vscode/
 *.log
-.impeccable/
-PRODUCT.md
+
 
 .cursor/
 **/.cursor/
 .cursorignore
 .cursorindexingignore
-AGENTS.md
+
 
 # Ignore Rama David
 .taste-skill/
 prototipos/
 skills-lock.json
 .agents/
+.impeccable/
+PRODUCT.md
+AGENTS.md
+skill-observations/

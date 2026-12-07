@@ -1,11 +1,10 @@
 :root,
 [data-tema="claro"] {
-  /* Tipografía: solo estas familias. No añadir otras. */
   --fuente-cuerpo: "Manrope", ui-sans-serif, system-ui, sans-serif;
   --fuente-mono: ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, monospace;
-  --acento-fuerte: #306998;
-  --acento-suave: #e4eef6;
-  --senal: #ffd43b;
+  --acento-fuerte: var(--cerulean);
+  --acento-suave: var(--nx-accent-soft);
+  --senal: var(--pollen);
   font-family: var(--fuente-cuerpo);
 }
 
@@ -15,9 +14,9 @@ body {
 }
 
 [data-tema="oscuro"] {
-  --acento-fuerte: #4b8bbe;
-  --acento-suave: #152231;
-  --senal: #ffd43b;
+  --acento-fuerte: var(--cerulean);
+  --acento-suave: var(--nx-accent-soft);
+  --senal: var(--pollen);
 }
 
 h1,
@@ -71,7 +70,7 @@ h2 {
   gap: 0.65rem;
   padding: 1rem 1.05rem;
   border: 1px solid var(--borde);
-  border-radius: 14px;
+  border-radius: var(--nx-radius);
   background: var(--superficie);
 }
 
@@ -105,7 +104,7 @@ h2 {
 .panel-superficie {
   padding: 1rem 1.05rem;
   border: 1px solid var(--borde);
-  border-radius: 14px;
+  border-radius: var(--nx-radius);
   background: var(--superficie-suave);
 }
 
@@ -119,7 +118,7 @@ h2 {
   gap: 0.25rem;
   padding: 0.85rem 1rem;
   border: 1px solid var(--borde);
-  border-radius: 12px;
+  border-radius: var(--nx-radius);
   background: var(--superficie);
   color: inherit;
   text-decoration: none;
@@ -163,7 +162,32 @@ h2 {
 .bloque-datos {
   padding: 0.9rem 1rem;
   border: 1px dashed var(--borde);
-  border-radius: 12px;
+  border-radius: var(--nx-radius);
+}
+
+.vacio {
+  margin: 0;
+  padding: 1.75rem 1rem;
+  color: var(--nx-muted);
+  font-size: 0.88rem;
+  text-align: center;
+}
+
+.hueso,
+.padron-esqueleto span {
+  background: linear-gradient(
+    100deg,
+    var(--nx-surface) 40%,
+    var(--nx-line) 50%,
+    var(--nx-surface) 60%
+  );
+  background-size: 200% 100%;
+  animation: nx-hueso 1.2s ease-in-out infinite;
+}
+
+@keyframes nx-hueso {
+  0% { background-position: 100% 0; }
+  100% { background-position: -100% 0; }
 }
 
 .login-split {
@@ -177,8 +201,8 @@ h2 {
   flex-direction: column;
   justify-content: center;
   padding: clamp(1.5rem, 5vw, 3.5rem);
-  background: linear-gradient(145deg, #0a0a0a 0%, #306998 55%, #4b8bbe 100%);
-  color: #fbfbfb;
+  background: var(--nx-sidebar);
+  color: var(--nx-sidebar-ink);
 }
 
 .login-marca p {

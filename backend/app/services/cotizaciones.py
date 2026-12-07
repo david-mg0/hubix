@@ -5,10 +5,13 @@ from fastapi import HTTPException, status
 from sqlmodel import select
 from sqlmodel.ext.asyncio.session import AsyncSession
 
-from app.models.entities import Cotizacion, Participacion, Servicio, Solicitud, Usuario
+from app.models.entities import Cotizacion, Participacion, PerfilProveedor, Servicio, Solicitud, Usuario
+from app.models.enums import ModalidadServicio
 from app.models.enums import EstadoCotizacion, EstadoParticipacion, EstadoServicio, EstadoSolicitud, TipoCuenta
 from app.schemas.flujo import CotizacionCrearIn, CotizacionOut, ServicioOut
-from app.services.perfiles import exigir_cliente, exigir_proveedor
+from app.services.avisos_negocio import avisar_cotizacion
+from app.services.confianza import ficha_oferente
+from app.services.perfiles import es_lado_campo, exigir_cliente, exigir_proveedor
 from app.services.reportes import registrar_reporte
 from app.services.vencimientos import PLAZO_COTIZAR, vencer_aceptadas
 from app.models.enums import estado_servicio_publico
@@ -20,8 +23,35 @@ def _utc(valor: datetime) -> datetime:
     return valor.astimezone(UTC)
 
 
-def _out(cotizacion: Cotizacion) -> CotizacionOut:
-    return CotizacionOut.model_validate(cotizacion, from_attributes=True)
+async def _out(session: AsyncSession, cotizacion: Cotizacion) -> CotizacionOut:
+    solicitud = await session.get(Solicitud, cotizacion.solicitud_id)
+    ficha = {}
+    if solicitud is not None:
+        ficha = await ficha_oferente(
+            session,
+            perfil_proveedor_id=cotizacion.perfil_proveedor_id,
+            perfil_cliente_id=solicitud.perfil_cliente_id,
+            solicitud=solicitud,
+        )
+    perfil = await session.get(PerfilProveedor, cotizacion.perfil_proveedor_id)
+    nombre = ficha.get("proveedor") or (
+        perfil.nombre_comercial.strip() if perfil and perfil.nombre_comercial else "Proveedor"
+    )
+    datos = CotizacionOut.model_validate(cotizacion, from_attributes=True)
+    return datos.model_copy(
+        update={
+            "proveedor": nombre or "Proveedor",
+            "plazo_inicio_horas": getattr(cotizacion, "plazo_inicio_horas", 24) or 24,
+            "modalidad": getattr(cotizacion, "modalidad", None) or ModalidadServicio.en_sitio,
+            "categorias": ficha.get("categorias") or [],
+            "intenciones": ficha.get("intenciones") or [],
+            "cobertura_etiquetas": ficha.get("cobertura_etiquetas") or [],
+            "promedio_manual": ficha.get("promedio_manual"),
+            "n_calificaciones_manuales": ficha.get("n_calificaciones_manuales") or 0,
+            "servicios_cerrados_con_cliente": ficha.get("servicios_cerrados_con_cliente") or 0,
+            "dirigida": bool(ficha.get("dirigida")),
+        }
+    )
 
 
 def _servicio_out(servicio: Servicio) -> ServicioOut:
@@ -81,6 +111,8 @@ async def cotizar(
         descripcion=datos.descripcion,
         costo_mxn=datos.costo_mxn,
         condiciones=datos.condiciones,
+        plazo_inicio_horas=datos.plazo_inicio_horas,
+        modalidad=datos.modalidad,
         estado=EstadoCotizacion.enviada,
     )
     session.add(cotizacion)
@@ -93,7 +125,8 @@ async def cotizar(
         valor=str(cotizacion.costo_mxn),
         perfil_proveedor_id=perfil_id,
     )
-    return _out(cotizacion)
+    await avisar_cotizacion(session, solicitud, perfil_id)
+    return await _out(session, cotizacion)
 
 
 async def listar_cotizaciones(session: AsyncSession, usuario: Usuario, solicitud_id: UUID) -> list[CotizacionOut]:
@@ -117,7 +150,10 @@ async def listar_cotizaciones(session: AsyncSession, usuario: Usuario, solicitud
             if item.solicitud_id == solicitud.id and item.perfil_proveedor_id == perfil_id
         ]
     filas.sort(key=lambda item: (item.creado_en is not None, str(item.creado_en or "")), reverse=True)
-    return [_out(item) for item in filas]
+    salida = [await _out(session, item) for item in filas]
+    if es_lado_campo(usuario):
+        salida = [item.model_copy(update={"costo_mxn": None}) for item in salida]
+    return salida
 
 
 async def rechazar_cotizacion(session: AsyncSession, usuario: Usuario, cotizacion_id: UUID) -> CotizacionOut:
@@ -130,7 +166,7 @@ async def rechazar_cotizacion(session: AsyncSession, usuario: Usuario, cotizacio
         raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="Esa cotización ya no se puede rechazar")
     cotizacion.estado = EstadoCotizacion.rechazada
     await session.flush()
-    return _out(cotizacion)
+    return await _out(session, cotizacion)
 
 
 async def elegir_cotizacion(session: AsyncSession, usuario: Usuario, cotizacion_id: UUID) -> ServicioOut:

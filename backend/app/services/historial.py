@@ -17,8 +17,9 @@ from app.models.entities import (
 from app.models.enums import EstadoServicio, TipoCuenta, estado_servicio_publico
 from app.schemas.flujo import HistorialItemOut, InformeOut
 from app.services.auditoria import registrar_evento
+from app.services.equipos import mapa_equipos_por_solicitud
 from app.services.flujo_servicios import ACTIVOS, nombre_cliente, nombre_proveedor
-from app.services.perfiles import es_lado_administrativo, es_proveedor
+from app.services.perfiles import es_lado_administrativo, es_lado_campo, es_proveedor
 
 
 def _item(
@@ -31,6 +32,7 @@ def _item(
     proveedor: str | None,
     tecnico: str | None,
     categoria: str | None,
+    equipos: list | None = None,
 ) -> HistorialItemOut:
     return HistorialItemOut(
         servicio_id=servicio.id,
@@ -45,6 +47,7 @@ def _item(
         proveedor=proveedor,
         tecnico=tecnico,
         categoria=categoria,
+        equipos=equipos or [],
     )
 
 
@@ -53,6 +56,7 @@ async def historial_propio(session: AsyncSession, usuario: Usuario) -> list[Hist
     cotizaciones = {item.id: item for item in (await session.exec(select(Cotizacion))).all()}
     informes = {item.servicio_id: item for item in (await session.exec(select(HistorialServicio))).all()}
     nombres = await _nombres(session)
+    equipos = await mapa_equipos_por_solicitud(session)
     salida: list[HistorialItemOut] = []
     for servicio in (await session.exec(select(Servicio))).all():
         solicitud = solicitudes.get(servicio.solicitud_id)
@@ -68,15 +72,17 @@ async def historial_propio(session: AsyncSession, usuario: Usuario) -> list[Hist
                 continue
         else:
             continue
-        salida.append(
-            _item(
-                servicio,
-                solicitud,
-                cotizaciones.get(servicio.cotizacion_id),
-                informes.get(servicio.id),
-                **nombres.para(servicio, solicitud),
-            )
+        fila = _item(
+            servicio,
+            solicitud,
+            cotizaciones.get(servicio.cotizacion_id),
+            informes.get(servicio.id),
+            **nombres.para(servicio, solicitud),
+            equipos=equipos.get(servicio.solicitud_id, []),
         )
+        if es_lado_campo(usuario):
+            fila = fila.model_copy(update={"costo_mxn": None})
+        salida.append(fila)
     salida.sort(key=lambda item: (item.creado_en is not None, str(item.creado_en or "")), reverse=True)
     return salida
 
@@ -108,6 +114,7 @@ async def historial_cliente_acotado(
     cotizaciones = {item.id: item for item in (await session.exec(select(Cotizacion))).all()}
     informes = {item.servicio_id: item for item in (await session.exec(select(HistorialServicio))).all()}
     nombres = await _nombres(session)
+    equipos = await mapa_equipos_por_solicitud(session)
     salida: list[HistorialItemOut] = []
     for servicio in (await session.exec(select(Servicio))).all():
         solicitud = solicitudes.get(servicio.solicitud_id)
@@ -122,6 +129,7 @@ async def historial_cliente_acotado(
                 cotizaciones.get(servicio.cotizacion_id),
                 informes.get(servicio.id),
                 **nombres.para(servicio, solicitud),
+                equipos=equipos.get(servicio.solicitud_id, []),
             )
         )
     await registrar_evento(

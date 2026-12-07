@@ -56,7 +56,7 @@ async def solicitar_recuperacion(session: AsyncSession, correo: str) -> Resultad
     session.add(fila)
     await session.flush()
 
-    enlace = f"{settings.app_public_url.rstrip('/')}/recuperar?token={token_plano}"
+    enlace = f"{settings.app_public_url.rstrip('/')}/recuperar#token={token_plano}"
     minutos = settings.recuperacion_token_minutos
     asunto = "Nexora — recupera tu contraseña"
     texto = (

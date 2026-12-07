@@ -96,6 +96,11 @@ def test_auditoria_y_reportes() -> None:
     )
     lista = asyncio.run(listar_auditoria(sesion))
     assert lista.total >= 1
+    evento = next(item for item in lista.eventos if item.accion == "alta_cuenta")
+    assert evento.actor_nombre == "Admin"
+    assert evento.actor_correo == "admin@example.com"
+    assert evento.actor_tipo == "administrador"
+    assert evento.entidad_nombre == "Admin"
     asyncio.run(
         registrar_reporte(
             sesion,

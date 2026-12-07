@@ -41,6 +41,7 @@ from app.schemas.usuarios import (
     UsuarioDetalleOut,
     UsuarioListaOut,
 )
+from app.services.equipos import liberar_de_solicitud
 from app.services.marcas import aplicar_marca, marcas_del_usuario, perfil_ligado
 
 INFORME_BAJA_PERFIL = (
@@ -209,6 +210,13 @@ async def _aplicar_efectos_al_procesar_baja(session: AsyncSession, usuario: Usua
             continue
         await cerrar_reclamacion(session, reclamacion, desenlace="sin_marca")
 
+    if usuario.tipo_cuenta == TipoCuenta.cliente and usuario.perfil_cliente_id is not None:
+        for solicitud in solicitudes:
+            if solicitud.perfil_cliente_id != usuario.perfil_cliente_id:
+                continue
+            if solicitud.estado in {EstadoSolicitud.cancelada, EstadoSolicitud.cerrada}:
+                await liberar_de_solicitud(session, solicitud.id)
+
 
 def _servicios_del_perfil(
     usuario: Usuario,
@@ -320,6 +328,7 @@ def _fila(
     conteo = 0
     advertencias_ciclo = 0
     perfil_nombre = "Plataforma"
+    perfil_tipo = None
     if usuario.perfil_cliente_id is not None:
         perfil = clientes.get(usuario.perfil_cliente_id)
         if perfil is not None:
@@ -327,6 +336,7 @@ def _fila(
             conteo = perfil.conteo_marcas
             advertencias_ciclo = perfil.advertencias_ciclo
             perfil_nombre = perfil.nombre_comercial or "Persona"
+            perfil_tipo = perfil.tipo.value
     elif usuario.perfil_proveedor_id is not None:
         perfil = proveedores.get(usuario.perfil_proveedor_id)
         if perfil is not None:
@@ -334,6 +344,7 @@ def _fila(
             conteo = perfil.conteo_marcas
             advertencias_ciclo = perfil.advertencias_ciclo
             perfil_nombre = perfil.nombre_comercial
+            perfil_tipo = perfil.tipo.value
     return UsuarioListaOut(
         id=usuario.id,
         nombre=usuario.nombre,
@@ -344,6 +355,7 @@ def _fila(
         perfil_cliente_id=usuario.perfil_cliente_id,
         perfil_proveedor_id=usuario.perfil_proveedor_id,
         perfil_nombre=perfil_nombre,
+        perfil_tipo=perfil_tipo,
         bloqueado=bloqueado,
         conteo_marcas=conteo,
         advertencias_ciclo=advertencias_ciclo,

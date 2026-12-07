@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { cn } from "cn";
+import { BarraScroll } from "../components/BarraScroll";
 
 type AdminPaginaProps = {
   titulo: string;
@@ -37,8 +38,12 @@ export function AdminPagina({
       {toolbar ? <div className="hub-toolbar">{toolbar}</div> : null}
       {kpis}
       <div className={cn("hub-body", rail && "hub-split")}>
-        <div className={cn("hub-scroll", tabla && "hub-tabla")}>{children}</div>
-        {rail ? <aside className="hub-rail">{rail}</aside> : null}
+        <BarraScroll className={cn("hub-scroll", tabla && "hub-tabla")}>{children}</BarraScroll>
+        {rail ? (
+          <aside className="hub-rail">
+            <BarraScroll>{rail}</BarraScroll>
+          </aside>
+        ) : null}
       </div>
     </section>
   );

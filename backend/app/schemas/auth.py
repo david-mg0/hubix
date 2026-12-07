@@ -5,10 +5,8 @@ from pydantic import BaseModel, EmailStr, Field, field_validator, model_validato
 
 from typing import Literal
 
-from app.models.categorias import CATEGORIAS_SERVICIO
 from app.models.enums import FuncionProveedor, TipoCuenta, TipoPerfilCliente, TipoPerfilProveedor
-
-_CATEGORIA_CANONICA = {nombre.casefold(): nombre for nombre in CATEGORIAS_SERVICIO}
+from app.services.cobertura_proveedor import CoberturaProveedorIn
 
 _DIGITOS = re.compile(r"\D+")
 
@@ -82,7 +80,7 @@ class RegistroProveedor(BaseModel):
     tipo: TipoPerfilProveedor
     nombre_comercial: str = Field(min_length=1)
     descripcion: str = Field(min_length=1)
-    categorias: list[str] = Field(min_length=1)
+    cobertura: CoberturaProveedorIn
     tipo_cuenta: Literal["empresa", "negocio"] = "empresa"
     ubicacion: UbicacionIn | None = Field(default=None)
 
@@ -106,26 +104,6 @@ class RegistroProveedor(BaseModel):
     @classmethod
     def _correo(cls, value: EmailStr) -> str:
         return value.lower()
-
-    @field_validator("categorias")
-    @classmethod
-    def _categorias(cls, value: list[str]) -> list[str]:
-        limpias: list[str] = []
-        vistas: set[str] = set()
-        for categoria in value:
-            nombre = categoria.strip()
-            canonica = _CATEGORIA_CANONICA.get(nombre.casefold())
-            if canonica is None:
-                raise ValueError("Elige una categoría del catálogo")
-            clave = canonica.casefold()
-            if clave in vistas:
-                continue
-            vistas.add(clave)
-            limpias.append(canonica)
-        if not limpias:
-            raise ValueError("Indica al menos una categoría")
-        return limpias
-
 
 class Login(BaseModel):
     correo: EmailStr

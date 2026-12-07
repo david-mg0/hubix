@@ -2,23 +2,23 @@
    Lienzo a viewport. El documento no hace scroll: lo hacen .hub-scroll, .hub-rail y las escenas. */
 
 .marco-admin {
-  --hub-ink: #18181b;
-  --hub-muted: #52525b;
-  --hub-faint: #71717a;
-  --hub-line: #e4e4e7;
-  --hub-canvas: #f4f4f5;
-  --hub-surface: #fafafa;
-  --hub-raised: #ffffff;
-  --hub-accent: #306998;
-  --hub-accent-soft: #f4f4f5;
-  --hub-accent-ink: #306998;
-  --hub-signal: #a1a1aa;
-  --hub-ok: #047857;
-  --hub-ok-bg: #f4f4f5;
-  --hub-warn: #b45309;
-  --hub-warn-bg: #f4f4f5;
-  --hub-crit: #b42318;
-  --hub-crit-bg: #f4f4f5;
+  --hub-ink: var(--nx-ink);
+  --hub-muted: var(--nx-muted);
+  --hub-faint: var(--nx-faint);
+  --hub-line: var(--nx-line);
+  --hub-canvas: var(--nx-paper);
+  --hub-surface: var(--nx-surface);
+  --hub-raised: var(--nx-raised);
+  --hub-accent: var(--nx-accent);
+  --hub-accent-soft: var(--nx-accent-soft);
+  --hub-accent-ink: var(--nx-accent);
+  --hub-signal: var(--nx-signal);
+  --hub-ok: var(--nx-ok);
+  --hub-ok-bg: var(--nx-ok-bg);
+  --hub-warn: var(--nx-warn);
+  --hub-warn-bg: var(--nx-warn-bg);
+  --hub-crit: var(--nx-crit);
+  --hub-crit-bg: var(--nx-crit-bg);
   height: 100%;
   min-height: 0;
   overflow: hidden;
@@ -35,23 +35,23 @@
 }
 
 [data-tema="oscuro"] .marco-admin {
-  --hub-ink: #fafafa;
-  --hub-muted: #a1a1aa;
-  --hub-faint: #71717a;
-  --hub-line: #27272a;
-  --hub-canvas: #09090b;
-  --hub-surface: #111113;
-  --hub-raised: #18181b;
-  --hub-accent: #4b8bbe;
-  --hub-accent-soft: #18181b;
-  --hub-accent-ink: #fafafa;
-  --hub-signal: #a1a1aa;
-  --hub-ok: #34d399;
-  --hub-ok-bg: #18181b;
-  --hub-warn: #fbbf24;
-  --hub-warn-bg: #18181b;
-  --hub-crit: #fb7185;
-  --hub-crit-bg: #18181b;
+  --hub-ink: var(--nx-ink);
+  --hub-muted: var(--nx-muted);
+  --hub-faint: var(--nx-faint);
+  --hub-line: var(--nx-line);
+  --hub-canvas: var(--nx-paper);
+  --hub-surface: var(--nx-surface);
+  --hub-raised: var(--nx-raised);
+  --hub-accent: var(--nx-accent);
+  --hub-accent-soft: var(--nx-accent-soft);
+  --hub-accent-ink: var(--nx-ink);
+  --hub-signal: var(--nx-signal);
+  --hub-ok: var(--nx-ok);
+  --hub-ok-bg: var(--nx-ok-bg);
+  --hub-warn: var(--nx-warn);
+  --hub-warn-bg: var(--nx-warn-bg);
+  --hub-crit: var(--nx-crit);
+  --hub-crit-bg: var(--nx-crit-bg);
 }
 
 .marco-admin [data-slot="sidebar-wrapper"] {
@@ -76,10 +76,11 @@
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  height: 52px;
-  padding: 0 16px 0 8px;
+  min-height: 52px;
+  height: auto;
+  padding: 6px 16px 6px 8px;
   border-bottom: 1px solid var(--hub-line);
-  background: var(--hub-surface);
+  background: var(--hub-raised);
 }
 
 .admin-topbar-izq,
@@ -93,6 +94,14 @@
   margin-left: auto;
 }
 
+.admin-topbar-centro {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  align-self: stretch;
+}
+
 .admin-topbar-volver {
   display: flex;
   align-items: center;
@@ -104,6 +113,32 @@
   margin-right: 8px;
   color: var(--hub-faint);
   font-weight: 400;
+}
+
+.marco-admin [data-slot="sidebar"] {
+  background: var(--nx-sidebar);
+  color: var(--nx-sidebar-ink);
+  border-color: var(--nx-sidebar-line);
+}
+
+.marco-admin [data-slot="sidebar-inner"] {
+  background: var(--nx-sidebar);
+}
+
+.marco-admin [data-slot="sidebar-group-label"] {
+  color: var(--nx-sidebar-muted);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-size: 10px;
+}
+
+.marco-admin [data-slot="sidebar-menu-button"] {
+  color: var(--nx-sidebar-ink);
+}
+
+.marco-admin [data-slot="sidebar-menu-button"][data-active="true"] {
+  background: var(--pollen);
+  color: #0a0a0a;
 }
 
 .marco-admin .admin-sidebar-pie {
@@ -164,9 +199,9 @@
   height: 2rem;
   place-items: center;
   flex-shrink: 0;
-  border-radius: var(--radius-md);
-  background: var(--primary);
-  color: var(--primary-foreground);
+  border-radius: 8px;
+  background: var(--cerulean);
+  color: #fbfbfb;
   font-size: 10px;
   font-weight: 700;
 }
@@ -178,14 +213,45 @@
   text-align: left;
   line-height: 1.25;
   font-size: 0.875rem;
+  color: var(--nx-sidebar-ink);
+}
+
+.marco-admin .admin-cuenta-texto .text-muted-foreground {
+  color: var(--nx-sidebar-muted);
+}
+
+.admin-topbar-lugar-bloque {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  gap: 1px;
 }
 
 .admin-topbar-lugar {
   margin: 0;
-  color: var(--hub-muted);
-  font-size: 13px;
-  font-weight: 600;
+  color: var(--hub-ink);
+  font-size: 14px;
+  font-weight: 700;
   font-family: var(--fuente-cuerpo);
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.admin-topbar [data-sidebar="trigger"] {
+  min-width: 44px;
+  min-height: 44px;
+}
+
+.admin-topbar-sub {
+  margin: 0;
+  max-width: 46rem;
+  color: var(--hub-muted);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.3;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -295,20 +361,21 @@
 }
 
 .admin-wordmark {
-  font-weight: 800;
-  letter-spacing: 0.16em;
+  font-weight: 700;
+  letter-spacing: 0.14em;
   font-size: 0.92rem;
   line-height: 1.1;
-  color: var(--hub-ink);
+  color: var(--nx-sidebar-ink);
 }
 
 .admin-wordmark-sub {
   padding-left: 38px;
-  color: var(--hub-muted);
+  color: var(--nx-sidebar-muted);
   font-size: 10px;
   font-weight: 600;
   line-height: 1.35;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
 }
 
 /* ── Página ─────────────────────────────────────────── */
@@ -392,19 +459,27 @@
   flex: 1;
   min-width: 0;
   min-height: 0;
-  overflow: auto;
+  overflow: hidden;
+}
+
+.hub-scroll .barra-scroll-vista {
   padding: 16px 24px 24px;
 }
 
-.hub-scroll.hub-tabla {
+.hub-scroll.hub-tabla .barra-scroll-vista {
   padding: 0;
 }
 
 .hub-rail {
   min-height: 0;
-  overflow: auto;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
   border-left: 1px solid var(--hub-line);
   background: var(--hub-surface);
+}
+
+.hub-rail .barra-scroll-vista {
   padding: 16px 18px 24px;
 }
 
@@ -627,9 +702,20 @@
 }
 
 .marco-admin .tablero {
+  padding: 0;
+  overflow: hidden;
+  gap: 0;
+}
+
+.marco-admin .tablero > .barra-scroll .barra-scroll-vista {
   padding: 16px 24px 24px;
-  overflow: auto;
+}
+
+.marco-admin .tablero > .barra-scroll .barra-scroll-vista > div {
+  display: flex !important;
+  flex-direction: column;
   gap: 16px;
+  min-height: 100%;
 }
 
 .marco-admin .tablero .metrica {
@@ -729,7 +815,7 @@
 
 /* Mismo borde que .btn-toolbar-icon en hover (hub-accent) */
 .marco-admin .vista-usuarios-v2 #controles-usuarios [data-slot="select-trigger"] {
-  border-color: var(--hub-accent) !important;
+  border-color: var(--hub-line) !important;
   background: var(--hub-surface) !important;
 }
 
@@ -741,7 +827,7 @@
 
 /* TooltipTrigger usa data-slot="tooltip-trigger"; estilos vía .btn-toolbar-icon */
 .marco-admin .vista-usuarios-v2 .pestanias-filtro .herramientas-iconos .btn-toolbar-icon {
-  border-color: var(--hub-accent) !important;
+  border-color: var(--hub-line) !important;
   background: var(--hub-surface) !important;
   color: var(--hub-muted) !important;
 }
@@ -769,7 +855,7 @@
 }
 
 .marco-admin .vista-usuarios-v2 #controles-usuarios .pestanias-filtro-buscar input {
-  border-color: var(--hub-accent) !important;
+  border-color: var(--hub-line) !important;
   background: var(--hub-surface) !important;
 }
 
@@ -1486,6 +1572,7 @@
 }
 
 .marco-admin .vista-detalle-caso .fila-arriba,
+.marco-admin .vista-detalle-caso .fila-media,
 .marco-admin .vista-detalle-caso .fila-abajo {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -1611,6 +1698,7 @@
 
 @media (max-width: 960px) {
   .marco-admin .vista-detalle-caso .fila-arriba,
+  .marco-admin .vista-detalle-caso .fila-media,
   .marco-admin .vista-detalle-caso .fila-abajo,
   .marco-admin .vista-detalle-caso .kpis,
   .marco-admin .vista-detalle-caso .riesgos-grid[data-cols="4"] {

@@ -47,3 +47,21 @@ No estaban dibujadas.
 - `PerfilProveedor N:M CategoriaServicio`.
 - `Solicitud 1:N Cotizacion`. El perfil proveedor propone esas cotizaciones (`1:N`).
 - Siguen `Usuario`, `PerfilCliente`, `PerfilProveedor`, `EquipoComputo`, `Ubicacion`, `CategoriaServicio`, `Solicitud`, `Cotizacion`, `Servicio`, `InformeServicio` (antes `HistorialServicio`) y `TokenRecuperacion`.
+
+## Taxonomía intención + síntoma (2026-12)
+
+Sin nueva migración de producto en este delta: las tablas y columnas ya existen en el modelo aplicado.
+
+| Cambio | Antes (eje visible) | Ahora | Notas |
+|--------|---------------------|--------|--------|
+| Alta de solicitud | Cliente elegía categoría (`Hardware`/`Software`/…) | Cliente elige `intencion` + `sintoma`; `categoria_id` se deriva | RN-004 |
+| Cobertura proveedor | Principalmente N:M `CategoriaServicio` | N:M `perfil_proveedor_intencion` + N:M `perfil_proveedor_razon` | Matching y avisos por par `(intencion, codigo)` |
+| `perfil_proveedor_categoria` | Eje de matching residual | Proyección derivada al guardar cobertura | Reportes admin |
+| Columnas `solicitud` | Solo `categoria_id` | `intencion`, `sintoma`, `clasificacion_pendiente` + `categoria_id` derivada | Ver [`atributos.md`](atributos.md) |
+
+Entidades de enlace nuevas en el contrato (no en el dibujo original del DER):
+
+| Tabla | Rol |
+|-------|-----|
+| `perfil_proveedor_intencion` | Tipos de trabajo cubiertos por el proveedor |
+| `perfil_proveedor_razon` | Síntomas/encargos cubiertos por intención |

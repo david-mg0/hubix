@@ -15,6 +15,7 @@ from app.models.entities import (
     PerfilCliente,
     PerfilProveedor,
     PerfilProveedorCategoria,
+    PerfilProveedorRazon,
     Sancion,
     Servicio,
     Solicitud,
@@ -32,6 +33,7 @@ from app.models.enums import (
 )
 from app.schemas.tablero import (
     CoberturaCategoriaItem,
+    CoberturaParItem,
     KpisTableroAdmin,
     PadronRecienteItem,
     ServicioActivoItem,
@@ -40,6 +42,7 @@ from app.schemas.tablero import (
     VigilanciaPerfilItem,
 )
 from app.services.tablero_inicio import asegurar_utc as _asegurar_utc
+from app.services.clasificacion import etiqueta_intencion, etiqueta_razon
 from app.services.tablero_inicio import construir_inicio_admin
 
 
@@ -83,6 +86,7 @@ async def obtener_tablero_admin(session: AsyncSession) -> TableroAdminOut:
     proveedor_por_id = {p.id: p for p in proveedores}
     categoria_por_id = {cat.id: cat for cat in categorias}
     solicitud_por_id = {s.id: s for s in solicitudes}
+    cotizacion_por_id = {c.id: c for c in cotizaciones}
 
     def nombre_cliente(c: PerfilCliente) -> str:
         if c.nombre_comercial:
@@ -226,6 +230,18 @@ async def obtener_tablero_admin(session: AsyncSession) -> TableroAdminOut:
         else:
             requisito = "No cancelable; falta registrar historial para cerrar (RN-007/008)"
 
+        cotizacion = cotizacion_por_id.get(srv.cotizacion_id)
+        plazo = getattr(cotizacion, "plazo_inicio_horas", None) if cotizacion else None
+        creado_srv = _asegurar_utc(srv.creado_en, ahora) if srv.creado_en else None
+        vencido_inicio = (
+            srv.estado == EstadoServicio.pendiente
+            and creado_srv is not None
+            and plazo is not None
+            and ahora > creado_srv + timedelta(hours=int(plazo))
+        )
+        if vencido_inicio:
+            requisito = f"Sin iniciar > {int(plazo)} h"
+
         servicios_items.append(
             ServicioActivoItem(
                 id=srv.id,
@@ -235,6 +251,7 @@ async def obtener_tablero_admin(session: AsyncSession) -> TableroAdminOut:
                 estado=srv.estado,
                 requisito_avance=requisito,
                 creado_en=srv.creado_en,
+                vencido_sin_iniciar=vencido_inicio,
             )
         )
 
@@ -346,9 +363,9 @@ async def obtener_tablero_admin(session: AsyncSession) -> TableroAdminOut:
     calificaciones_manuales = calificaciones_totales - calificaciones_automaticas_45
     calificaciones_bajas = sum(1 for cal in calificaciones if cal.valor <= Decimal("3.0"))
     promedio_calificacion: float | None = None
-    if calificaciones_totales > 0:
-        suma = sum((cal.valor for cal in calificaciones), Decimal("0"))
-        promedio_calificacion = round(float(suma / Decimal(calificaciones_totales)), 2)
+    if calificaciones_manuales > 0:
+        suma = sum((cal.valor for cal in calificaciones if not cal.es_automatica), Decimal("0"))
+        promedio_calificacion = round(float(suma / Decimal(calificaciones_manuales)), 2)
 
     # Padrón y usuarios
     clientes_activos = sum(1 for c in clientes if not c.bloqueado)
@@ -397,6 +414,46 @@ async def obtener_tablero_admin(session: AsyncSession) -> TableroAdminOut:
         )
     cobertura_categorias.sort(
         key=lambda c: (not c.sin_cobertura, -c.solicitudes_abiertas, c.nombre.casefold())
+    )
+
+    rel_razon = list((await session.exec(select(PerfilProveedorRazon))).all())
+    proveedores_activos_por_par: dict[tuple[str, str], int] = {}
+    for fila in rel_razon:
+        prov = proveedor_por_id.get(fila.perfil_proveedor_id)
+        if prov is None or prov.bloqueado:
+            continue
+        clave = (fila.intencion, fila.razon)
+        proveedores_activos_por_par[clave] = proveedores_activos_por_par.get(clave, 0) + 1
+
+    solicitudes_abiertas_por_par: dict[tuple[str, str], int] = {}
+    for sol in solicitudes_abiertas:
+        codigo = (sol.sintoma or "").strip()
+        if not codigo:
+            continue
+        intencion = (sol.intencion or "arreglar").strip()
+        clave = (intencion, codigo)
+        solicitudes_abiertas_por_par[clave] = solicitudes_abiertas_por_par.get(clave, 0) + 1
+
+    pares_vistos = set(proveedores_activos_por_par) | set(solicitudes_abiertas_por_par)
+    cobertura_pares: list[CoberturaParItem] = []
+    for intencion, codigo in pares_vistos:
+        prov_act = proveedores_activos_por_par.get((intencion, codigo), 0)
+        sol_ab = solicitudes_abiertas_por_par.get((intencion, codigo), 0)
+        etiqueta = (
+            f"{etiqueta_intencion(intencion) or intencion} · {etiqueta_razon(intencion, codigo) or codigo}"
+        )
+        cobertura_pares.append(
+            CoberturaParItem(
+                intencion=intencion,
+                codigo=codigo,
+                etiqueta=etiqueta,
+                proveedores_activos=prov_act,
+                solicitudes_abiertas=sol_ab,
+                sin_cobertura=sol_ab > 0 and prov_act == 0,
+            )
+        )
+    cobertura_pares.sort(
+        key=lambda p: (not p.sin_cobertura, -p.solicitudes_abiertas, p.etiqueta.casefold())
     )
 
     # Padrón reciente (últimos perfiles registrados)
@@ -480,6 +537,7 @@ async def obtener_tablero_admin(session: AsyncSession) -> TableroAdminOut:
         solicitudes_atencion=solicitudes_items[:8],
         servicios_activos=servicios_items[:8],
         cobertura_categorias=cobertura_categorias,
+        cobertura_pares=cobertura_pares,
         padron_reciente=padron[:8],
         inicio=construir_inicio_admin(
             ahora=ahora,

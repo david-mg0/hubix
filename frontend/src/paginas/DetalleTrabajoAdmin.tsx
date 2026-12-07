@@ -10,6 +10,8 @@ import {
   type CotizacionTrabajo,
   type ExpedienteTrabajo,
   type UsuarioLista,
+  etiquetaIntencion,
+  etiquetaRazon,
 } from "../api";
 import { dineroMxn, esPendienteInforme, tituloEstado, tituloTipoInforme } from "../utilidades/formato";
 import {
@@ -18,7 +20,14 @@ import {
   type FeedbackMarcaCasoModal,
 } from "../trabajos-expediente-formularios";
 import { BarraScroll } from "../components/BarraScroll";
+<<<<<<< HEAD
 import { MapaCaso } from "./MapaCaso";
+=======
+import { Pastilla, type TonoPastilla } from "../vista-lista/VistaLista";
+import { tonoEstadoServicio } from "./flujo/servicio-ui";
+import { MapaCaso } from "./MapaCaso";
+import { Badge } from "@/components/ui/badge";
+>>>>>>> 2292969e032026aaf1771a69c05b6b40329c1e8b
 import { Button } from "@/components/ui/button";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import {
@@ -29,6 +38,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { hueDeId, iniciales } from "./usuarios-tabla";
 import "../detalle-trabajo-admin.css";
 import "../usuarios-v2.css";
@@ -105,13 +115,6 @@ function cotizacionesOrdenadas(lista: CotizacionTrabajo[]): CotizacionTrabajo[] 
   });
 }
 
-function clasePastillaCotizacion(estado: string) {
-  if (estado === "aceptada") return "pastilla pastilla-positiva";
-  if (estado === "enviada") return "pastilla pastilla-acento";
-  if (estado === "rechazada") return "pastilla pastilla-bloqueada";
-  return "pastilla";
-}
-
 function cuentaIdDePerfil(
   cuentas: UsuarioLista[],
   perfilId: string,
@@ -170,13 +173,17 @@ export function DetalleTrabajoAdmin() {
   }, [solicitudId]);
 
   const titulo = expediente?.solicitud.titulo ?? (cargando ? "Cargando…" : "Caso");
+  const etapa = expediente ? inferirEtapa(expediente) : null;
   const volver = useMemo(
     () => (
-      <Link to="/admin/trabajos" className="hub-volver">
-        ← Trabajos
-      </Link>
+      <>
+        <Link to="/admin/trabajos" className="hub-volver">
+          ← Trabajos
+        </Link>
+        {etapa ? <Badge variant="secondary">{etapa}</Badge> : null}
+      </>
     ),
-    [],
+    [etapa],
   );
   useAdminTopbarContexto({ volver });
 
@@ -279,6 +286,9 @@ function FichaCaso({
           <h2>{solicitud.titulo}</h2>
           <p className="ficha-crm-identidad-sub">
             {solicitud.categoria} · {etapa}
+            {solicitud.intencion ? ` · ${etiquetaIntencion(solicitud.intencion)}` : ""}
+            {solicitud.sintoma ? ` · ${etiquetaRazon(solicitud.intencion, solicitud.sintoma)}` : ""}
+            {solicitud.clasificacion_pendiente ? " · clasificación pendiente" : ""}
           </p>
         </header>
 
@@ -313,11 +323,22 @@ function FichaCaso({
           }
         >
           {ubicacion.length > 0 ? (
-            <p className="ficha-caso-direccion">
-              {ubicacion.map((linea) => (
-                <span key={linea}>{linea}</span>
-              ))}
-            </p>
+            <>
+              <p className="ficha-caso-direccion">
+                {ubicacion.map((linea) => (
+                  <span key={linea}>{linea}</span>
+                ))}
+              </p>
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                className="ficha-caso-btn-mapa"
+                onClick={() => setMapaAbierto(true)}
+              >
+                Ver mapa
+              </Button>
+            </>
           ) : (
             <p className="ficha-crm-seccion-nota">Sin ubicación registrada.</p>
           )}
@@ -405,7 +426,15 @@ function FichaCaso({
               <DialogTitle>Ubicación del servicio</DialogTitle>
               <DialogDescription>{direccionMapa}</DialogDescription>
             </DialogHeader>
+<<<<<<< HEAD
             <MapaCaso direccion={direccionMapa} />
+=======
+            <MapaCaso
+              direccion={direccionMapa}
+              lat={solicitud.ubicacion?.latitud}
+              lng={solicitud.ubicacion?.longitud}
+            />
+>>>>>>> 2292969e032026aaf1771a69c05b6b40329c1e8b
           </DialogContent>
         </Dialog>
       ) : null}
@@ -588,7 +617,7 @@ function ModalMarcasCaso({
 
 function PestaniaCotizacion({ expediente }: { expediente: ExpedienteTrabajo }) {
   const lista = cotizacionesOrdenadas(expediente.cotizaciones);
-  const [abierta, setAbierta] = useState<CotizacionTrabajo | null>(null);
+  const [indice, setIndice] = useState<number | null>(null);
 
   return (
     <>
@@ -609,16 +638,16 @@ function PestaniaCotizacion({ expediente }: { expediente: ExpedienteTrabajo }) {
                 </td>
               </tr>
             ) : (
-              lista.map((cotizacion) => (
+              lista.map((cotizacion, i) => (
                 <tr
                   key={cotizacion.id}
                   tabIndex={0}
                   aria-label={`Ver cotización de ${cotizacion.proveedor}`}
-                  onClick={() => setAbierta(cotizacion)}
+                  onClick={() => setIndice(i)}
                   onKeyDown={(evento) => {
                     if (evento.key === "Enter" || evento.key === " ") {
                       evento.preventDefault();
-                      setAbierta(cotizacion);
+                      setIndice(i);
                     }
                   }}
                 >
@@ -633,18 +662,26 @@ function PestaniaCotizacion({ expediente }: { expediente: ExpedienteTrabajo }) {
           </tbody>
         </table>
       </div>
-      <ModalCotizacion cotizacion={abierta} onCerrar={() => setAbierta(null)} />
+      <ModalCotizacion lista={lista} indice={indice} onIndice={setIndice} onCerrar={() => setIndice(null)} />
     </>
   );
 }
 
 function ModalCotizacion({
-  cotizacion,
+  lista,
+  indice,
+  onIndice,
   onCerrar,
 }: {
-  cotizacion: CotizacionTrabajo | null;
+  lista: CotizacionTrabajo[];
+  indice: number | null;
+  onIndice: (indice: number) => void;
   onCerrar: () => void;
 }) {
+  const n = lista.length;
+  const indiceActual = indice === null || n === 0 ? 0 : Math.min(Math.max(indice, 0), n - 1);
+  const cotizacion = indice === null ? null : (lista[indiceActual] ?? null);
+
   return (
     <Dialog
       open={cotizacion !== null}
@@ -660,18 +697,54 @@ function ModalCotizacion({
             ) : null}
             <div className="modal-cotizacion-identidad-texto">
               <DialogTitle>{cotizacion?.proveedor ?? "Cotización"}</DialogTitle>
-              <DialogDescription>Detalle de la cotización</DialogDescription>
+              <DialogDescription>
+                {cotizacion && n > 0 ? `Cotización ${indiceActual + 1} de ${n}` : "Detalle de la cotización"}
+              </DialogDescription>
             </div>
             {cotizacion ? (
-              <span className={clasePastillaCotizacion(cotizacion.estado)}>
-                {etiquetaEstado(cotizacion.estado)}
-              </span>
+              <Pastilla tono={tonoCotizacion(cotizacion.estado)}>{etiquetaEstado(cotizacion.estado)}</Pastilla>
             ) : null}
           </div>
         </DialogHeader>
         {cotizacion ? (
           <>
             <div className="modal-cotizacion-cuerpo">
+              {n > 1 ? (
+                <div className="cotizacion-selector">
+                  <Button
+                    type="button"
+                    variant="outline"
+                    size="sm"
+                    disabled={indiceActual <= 0}
+                    onClick={() => onIndice(indiceActual - 1)}
+                  >
+                    Anterior
+                  </Button>
+                  <div className="cotizacion-selector-centro">
+                    <Select value={cotizacion.id} onValueChange={(id) => onIndice(lista.findIndex((c) => c.id === id))}>
+                      <SelectTrigger className="w-full">
+                        <SelectValue />
+                      </SelectTrigger>
+                      <SelectContent>
+                        {lista.map((c, i) => (
+                          <SelectItem key={c.id} value={c.id}>
+                            {`Cotización ${i + 1} · ${c.proveedor || "Proveedor"} · ${dineroMxn(c.costo_mxn)}`}
+                          </SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                  </div>
+                  <Button
+                    type="button"
+                    variant="outline"
+                    size="sm"
+                    disabled={indiceActual >= n - 1}
+                    onClick={() => onIndice(indiceActual + 1)}
+                  >
+                    Siguiente
+                  </Button>
+                </div>
+              ) : null}
               <div className="modal-cotizacion-hechos">
                 <div>
                   <span>Costo</span>
@@ -758,7 +831,12 @@ function PestaniaServicio({
               <EnlaceFichaPerfil cuentaId={cuentaProveedorId} etiqueta={servicio.proveedor} />
             </div>
             <span className="ficha-crm-caso-meta ficha-caso-proveedor-meta">
+<<<<<<< HEAD
               {servicio.tecnico ? `Técnico: ${servicio.tecnico}` : "Sin técnico asignado"}
+=======
+              <Pastilla tono={tonoEstadoServicio(servicio.estado)}>{etiquetaEstado(servicio.estado)}</Pastilla>
+              <span>{servicio.tecnico ? `Técnico: ${servicio.tecnico}` : "Sin técnico asignado"}</span>
+>>>>>>> 2292969e032026aaf1771a69c05b6b40329c1e8b
             </span>
           </div>
         </div>
@@ -1004,6 +1082,14 @@ function SeccionColapsable({
       {mostrarCuerpo ? <div className={cn("ficha-crm-seccion-cuerpo", cuerpoClassName)}>{children}</div> : null}
     </section>
   );
+}
+
+function tonoCotizacion(estado: string): TonoPastilla {
+  const k = estado.toLowerCase();
+  if (k === "aceptada" || k === "elegida") return "positiva";
+  if (k === "rechazada" || k === "vencida") return "negativa";
+  if (k === "enviada") return "acento";
+  return "neutra";
 }
 
 function EnlaceFichaPerfil({ cuentaId, etiqueta }: { cuentaId: string | null; etiqueta: string }) {

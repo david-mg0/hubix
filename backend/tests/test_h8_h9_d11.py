@@ -8,6 +8,23 @@ from app.core.config import settings
 from app.models.entities import PerfilProveedor, Usuario
 from app.models.enums import FuncionProveedor, TipoCuenta, TipoPerfilProveedor
 from app.schemas.flujo import BajaUsuarioIn, ConversionAutorizarIn, ConversionPedirIn, ExtraUsuarioIn
+from decimal import Decimal
+
+from app.models.entities import (
+    CategoriaServicio,
+    Cotizacion,
+    Participacion,
+    PerfilCliente,
+    Servicio,
+    Solicitud,
+)
+from app.models.enums import (
+    EstadoCotizacion,
+    EstadoParticipacion,
+    EstadoServicio,
+    EstadoSolicitud,
+    TipoPerfilCliente,
+)
 from app.services.conversion import autorizar_conversion, pedir_conversion, rechazar_conversion
 from app.services.empresa_usuarios import alta_extra, baja_usuario_extra, listar_usuarios_empresa
 from tests.sesion_memoria import SesionMemoria
@@ -133,6 +150,58 @@ def test_pedir_y_autorizar_conversion_a_negocio() -> None:
     assert ok.estado == "autorizada"
     assert admin.tipo_cuenta == TipoCuenta.negocio
     assert admin.funcion == FuncionProveedor.administrativo_campo
+
+
+def test_pedir_conversion_bloqueada_con_solicitud_activa() -> None:
+    sesion = SesionMemoria()
+    admin = _empresa(sesion)
+    assert admin.perfil_proveedor_id is not None
+    perfil_cliente = PerfilCliente(tipo=TipoPerfilCliente.persona)
+    categoria = CategoriaServicio(nombre="Redes")
+    solicitud = Solicitud(
+        perfil_cliente_id=perfil_cliente.id,
+        categoria_id=categoria.id,
+        titulo="Sin red",
+        descripcion="No conecta",
+        estado=EstadoSolicitud.asignada,
+    )
+    participacion = Participacion(
+        solicitud_id=solicitud.id,
+        perfil_proveedor_id=admin.perfil_proveedor_id,
+        estado=EstadoParticipacion.cotizada,
+    )
+    cotizacion = Cotizacion(
+        solicitud_id=solicitud.id,
+        perfil_proveedor_id=admin.perfil_proveedor_id,
+        participacion_id=participacion.id,
+        descripcion="Visita",
+        costo_mxn=Decimal("500"),
+        condiciones="En sitio",
+        estado=EstadoCotizacion.aceptada,
+    )
+    servicio = Servicio(
+        solicitud_id=solicitud.id,
+        cotizacion_id=cotizacion.id,
+        perfil_proveedor_id=admin.perfil_proveedor_id,
+        estado=EstadoServicio.en_curso,
+    )
+    sesion.add(perfil_cliente)
+    sesion.add(categoria)
+    sesion.add(solicitud)
+    sesion.add(participacion)
+    sesion.add(cotizacion)
+    sesion.add(servicio)
+    with pytest.raises(HTTPException) as error:
+        asyncio.run(pedir_conversion(sesion, admin, ConversionPedirIn(hacia="negocio")))
+    assert error.value.status_code == 409
+    assert "solicitudes de servicio activas" in error.value.detail.lower()
+
+
+def test_pedir_conversion_sin_solicitudes_activas() -> None:
+    sesion = SesionMemoria()
+    admin = _empresa(sesion)
+    pedido = asyncio.run(pedir_conversion(sesion, admin, ConversionPedirIn(hacia="negocio")))
+    assert pedido.estado == "solicitada"
 
 
 def test_rechazar_conversion_no_cambia_tipo() -> None:

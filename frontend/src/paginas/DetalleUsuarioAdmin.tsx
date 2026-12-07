@@ -15,6 +15,7 @@ import {
   type UsuarioLista,
 } from "../api";
 import { useAdminTopbarContexto } from "../admin/AdminTopbar";
+import { detalleLegible, nombreVisible } from "./admin/auditoria-texto";
 import {
   BloqueMarcas,
   FichaCuenta,
@@ -30,6 +31,7 @@ import { BarraScroll } from "../components/BarraScroll";
 import { hueDeId, iniciales } from "./usuarios-tabla";
 import { Button } from "@/components/ui/button";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
+import { AdminCoberturaProveedor } from "./admin/AdminCoberturaProveedor";
 import "../usuarios-admin.css";
 import "../usuarios-v2.css";
 
@@ -43,10 +45,12 @@ const fechaCorta = new Intl.DateTimeFormat("es-MX", {
 });
 
 function rutaListadoUsuarios(cuenta: UsuarioLista | null): string {
-  if (!cuenta) return "/admin/usuarios/clientes";
+  if (!cuenta || cuenta.tipo_cuenta === "negocio") return "/admin/usuarios/negocios";
   if (cuenta.tipo_cuenta === "administrador") return "/admin/usuarios/administradores";
+  if (cuenta.tipo_cuenta === "empresa" || cuenta.tipo_cuenta === "proveedor") return "/admin/usuarios/empresas";
+  if (cuenta.perfil_tipo === "empresa") return "/admin/usuarios/empresas";
   if (cuenta.tipo_cuenta === "cliente") return "/admin/usuarios/clientes";
-  return "/admin/usuarios/negocio";
+  return "/admin/usuarios/negocios";
 }
 
 function tipoVistaDe(cuenta: UsuarioLista): TipoVista {
@@ -412,6 +416,78 @@ export function DetalleUsuarioAdmin() {
               )}
             </SeccionColapsable>
 
+<<<<<<< HEAD
+=======
+            {perfilActivo.tipo === "proveedor" ? (
+              <SeccionColapsable titulo="Cobertura de trabajo" abierta>
+                <AdminCoberturaProveedor
+                  perfilProveedorId={perfilActivo.id}
+                  onAviso={setAviso}
+                  onError={setError}
+                />
+              </SeccionColapsable>
+            ) : null}
+
+            {tipoVista === "empresa" ? (
+              <SeccionColapsable
+                titulo={`Cuentas (${cuentasDelPerfil.length})`}
+                abierta
+                  extra={<span className="ficha-crm-seccion-nota">Elige una cuenta para ver y editar sus datos</span>}
+              >
+                <ul className="ficha-cuentas-asociadas">
+                  {cuentasDelPerfil.map((cuenta) => {
+                    const activa = cuenta.id === detalle.id;
+                    return (
+                      <li key={cuenta.id}>
+                        <button
+                          type="button"
+                          className={cn("ficha-cuenta-asociada", activa && "es-activa")}
+                          onClick={() => {
+                            if (!activa) navigate(`/admin/usuarios/${cuenta.id}`);
+                          }}
+                        >
+                          <span className="avatar" style={{ ["--h" as string]: hueDeId(cuenta.id) }}>
+                            {iniciales(cuenta.nombre)}
+                          </span>
+                          <span className="ficha-cuenta-asociada-texto">
+                            <span className="ficha-cuenta-asociada-nombre">
+                              {cuenta.nombre}
+                              {activa ? <span className="pastilla">Seleccionada</span> : null}
+                            </span>
+                            <span className="ficha-cuenta-asociada-meta">
+                              {rolDe(cuenta, perfilActivo)} · {cuenta.correo}
+                            </span>
+                          </span>
+                        </button>
+                      </li>
+                    );
+                  })}
+                </ul>
+
+                <div className="ficha-cuenta-seleccionada">
+                  <div className="ficha-crm-seccion-cab ficha-cuenta-seleccionada-cab">
+                    <h3>Cuenta seleccionada</h3>
+                    <BotonEditarCuenta
+                      editando={editandoCuenta}
+                      onAlternar={() => setEditandoCuenta((abierta) => !abierta)}
+                    />
+                  </div>
+                  <FichaCuenta
+                    detalle={detalle}
+                    perfil={perfilActivo}
+                    onVolver={() => navigate(rutaListado)}
+                    onActualizado={onActualizado}
+                    compacto
+                    editando={editandoCuenta}
+                    onCerrarEdicion={() => setEditandoCuenta(false)}
+                    ocultarMarcas
+                    ocultarAccionesPerfil
+                    ocultarCabecera
+                  />
+                </div>
+              </SeccionColapsable>
+            ) : null}
+>>>>>>> 2292969e032026aaf1771a69c05b6b40329c1e8b
             </BarraScroll>
           </aside>
 
@@ -754,7 +830,12 @@ function TablaAccionesAdmin({
                 <td>
                   <span className="ficha-crm-caso">{etiquetaAccion(ev.accion)}</span>
                   <span className="ficha-crm-caso-meta">
-                    {[ev.entidad, ev.detalle].filter(Boolean).join(" · ")}
+                    {[
+                      ev.entidad_nombre ? nombreVisible(ev.entidad_nombre, ev.entidad) : null,
+                      detalleLegible(ev.detalle, ev.accion),
+                    ]
+                      .filter(Boolean)
+                      .join(" · ")}
                   </span>
                 </td>
                 <td>{formatearFecha(ev.creado_en)}</td>

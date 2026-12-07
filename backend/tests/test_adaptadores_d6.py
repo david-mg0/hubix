@@ -140,6 +140,25 @@ def test_correo_fallido_con_error_smtp(monkeypatch: pytest.MonkeyPatch) -> None:
     assert r.estado == EstadoEnvio.fallido
 
 
+def test_enlace_recuperacion_usa_fragmento_no_query(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(config_mod.settings, "app_public_url", "http://localhost:5173")
+    capturado: dict[str, str] = {}
+
+    def _fake_correo(*, para, asunto, cuerpo_texto, cuerpo_html=None):
+        capturado["texto"] = cuerpo_texto
+        capturado["html"] = cuerpo_html or ""
+        return type("R", (), {"estado": EstadoEnvio.enviado, "detalle": "ok"})()
+
+    monkeypatch.setattr("app.adaptadores.recuperacion.enviar_correo", _fake_correo)
+    sesion = SesionMemoria()
+    usuario = _usuario(sesion)
+    asyncio.run(solicitar_recuperacion(sesion, usuario.correo))
+    assert "/recuperar#token=" in capturado["texto"]
+    assert "/recuperar?token=" not in capturado["texto"]
+    assert "/recuperar#token=" in capturado["html"]
+    assert "/recuperar?token=" not in capturado["html"]
+
+
 def test_solicitar_recuperacion_crea_token_y_omite_correo(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(config_mod.settings, "google_smtp_user", "")
     monkeypatch.setattr(config_mod.settings, "google_smtp_password", "")

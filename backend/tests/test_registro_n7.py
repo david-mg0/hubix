@@ -4,6 +4,7 @@ from app.core.config import settings
 from app.models.entities import PerfilProveedor, Ubicacion, Usuario
 from app.models.enums import FuncionProveedor, TipoCuenta, TipoPerfilProveedor
 from app.schemas.auth import RegistroProveedor
+from app.services.cobertura_proveedor import CoberturaProveedorIn, ProveedorRazonIn
 from app.services.registro import registrar_proveedor
 from tests.sesion_memoria import SesionMemoria
 
@@ -44,7 +45,10 @@ def test_alta_escribe_empresa_no_proveedor() -> None:
                 tipo=TipoPerfilProveedor.empresa,
                 nombre_comercial="Norte",
                 descripcion="Redes",
-                categorias=["Redes"],
+                cobertura=CoberturaProveedorIn(
+                    intenciones=["arreglar"],
+                    razones=[ProveedorRazonIn(intencion="arreglar", codigo="sin_internet")],
+                ),
                 ubicacion=_UBICACION,
             ),
             admin,
@@ -69,7 +73,10 @@ def test_alta_negocio_administrativo_campo() -> None:
                 tipo=TipoPerfilProveedor.persona,
                 nombre_comercial="Taller Uno",
                 descripcion="Campo",
-                categorias=["Soporte técnico"],
+                cobertura=CoberturaProveedorIn(
+                    intenciones=["arreglar"],
+                    razones=[ProveedorRazonIn(intencion="arreglar", codigo="no_seguro")],
+                ),
                 tipo_cuenta="negocio",
                 ubicacion=_UBICACION,
             ),
@@ -94,7 +101,10 @@ def test_alta_sin_ubicacion_no_crea_fila() -> None:
                 tipo=TipoPerfilProveedor.persona,
                 nombre_comercial="Taller Dos",
                 descripcion="Campo",
-                categorias=["Hardware"],
+                cobertura=CoberturaProveedorIn(
+                    intenciones=["arreglar"],
+                    razones=[ProveedorRazonIn(intencion="arreglar", codigo="no_enciende")],
+                ),
                 tipo_cuenta="negocio",
             ),
             admin,

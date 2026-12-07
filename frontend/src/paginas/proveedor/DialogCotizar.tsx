@@ -33,6 +33,8 @@ export function DialogCotizar({
     const descripcion = String(fd.get("descripcion") ?? "").trim();
     const costo_mxn = String(fd.get("costo") ?? "").trim();
     const condiciones = String(fd.get("condiciones") ?? "").trim();
+    const plazo_inicio_horas = Number(fd.get("plazo") ?? 24);
+    const modalidad = String(fd.get("modalidad") ?? "en_sitio") === "remoto" ? "remoto" : "en_sitio";
     if (!descripcion || !costo_mxn || !condiciones) {
       setError("Completa la descripción, el costo y las condiciones.");
       return;
@@ -45,7 +47,13 @@ export function DialogCotizar({
     setError("");
     setEnviando(true);
     try {
-      await cotizarSolicitud(solicitud.id, { descripcion, costo_mxn, condiciones });
+      await cotizarSolicitud(solicitud.id, {
+        descripcion,
+        costo_mxn,
+        condiciones,
+        plazo_inicio_horas,
+        modalidad,
+      });
       await onEnviada();
     } catch (causa) {
       setError(causa instanceof Error ? causa.message : "No se pudo cotizar");
@@ -80,7 +88,22 @@ export function DialogCotizar({
                 <Input id="cotizar-costo" name="costo" type="number" min="0.01" step="0.01" required />
               </Field>
               <Field>
-                <FieldLabel htmlFor="cotizar-condiciones">Condiciones</FieldLabel>
+                <FieldLabel htmlFor="cotizar-plazo">Plazo de inicio</FieldLabel>
+                <select id="cotizar-plazo" name="plazo" className="nx-select-nativo" defaultValue="24">
+                  <option value="24">24 horas</option>
+                  <option value="48">48 horas</option>
+                  <option value="72">72 horas</option>
+                </select>
+              </Field>
+              <Field>
+                <FieldLabel htmlFor="cotizar-modalidad">Modalidad</FieldLabel>
+                <select id="cotizar-modalidad" name="modalidad" className="nx-select-nativo" defaultValue="en_sitio">
+                  <option value="en_sitio">En sitio</option>
+                  <option value="remoto">Remoto</option>
+                </select>
+              </Field>
+              <Field>
+                <FieldLabel htmlFor="cotizar-condiciones">Alcance</FieldLabel>
                 <Textarea id="cotizar-condiciones" name="condiciones" rows={2} required />
               </Field>
             </FieldGroup>

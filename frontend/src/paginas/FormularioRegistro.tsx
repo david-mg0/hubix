@@ -46,13 +46,18 @@ export function FormularioRegistro({ titulo, texto, ruta, perfil, children, arma
       <p className="ayuda">{texto}</p>
       <form autoComplete="off" onSubmit={onSubmit}>
         {children}
-        <CamposCuenta />
+        <fieldset>
+          <legend>Cuenta de acceso</legend>
+          <CamposCuenta />
+        </fieldset>
         <CamposUbicacion />
-        {error ? <p className="error">{error}</p> : null}
-        {aviso ? <p className="aviso">{aviso}</p> : null}
-        <button type="submit" disabled={enviando}>
-          {enviando ? "Registrando…" : "Registrar"}
-        </button>
+        {error ? <p className="error" role="alert">{error}</p> : null}
+        {aviso ? <p className="aviso" role="status">{aviso}</p> : null}
+        <div className="fila-acciones">
+          <button type="submit" disabled={enviando}>
+            {enviando ? "Registrando…" : "Registrar"}
+          </button>
+        </div>
       </form>
       <p className="pie-form">
         <Link to="/inicio">Volver al inicio</Link>

@@ -10,8 +10,8 @@ import {
   SunIcon,
   Building2Icon,
   ShieldIcon,
+  StoreIcon,
   UserRoundIcon,
-  WalletIcon,
 } from "lucide-react";
 import { NavLink, useLocation } from "react-router-dom";
 import type { Usuario } from "../api";
@@ -44,7 +44,7 @@ import {
   SidebarTrigger,
 } from "@/components/ui/sidebar";
 import { TooltipProvider } from "@/components/ui/tooltip";
-import { AdminTopbarAcciones, AdminTopbarIzq, AdminTopbarProvider } from "./AdminTopbar";
+import { AdminTopbarAcciones, AdminTopbarCentro, AdminTopbarIzq, AdminTopbarProvider } from "./AdminTopbar";
 import "./admin-hub.css";
 
 type ItemNav = {
@@ -54,6 +54,20 @@ type ItemNav = {
   end?: boolean;
 };
 
+const RUTAS_OPERACION = new Set([
+  "/inicio",
+  "/cliente/trabajos",
+  "/proveedor/solicitudes",
+  "/proveedor/trabajos",
+  "/proveedor/metricas",
+]);
+const RUTAS_REGISTRO = new Set([
+  "/cliente/equipos",
+  "/proveedor/equipo",
+  "/proveedor/perfil",
+]);
+const RUTAS_CAMPO = new Set<string>([]);
+
 const OPERACION: ItemNav[] = [
   { to: "/inicio", etiqueta: "Inicio", icono: HouseIcon, end: true },
   { to: "/admin/trabajos", etiqueta: "Trabajos", icono: ClipboardListIcon },
@@ -61,19 +75,20 @@ const OPERACION: ItemNav[] = [
 
 const USUARIOS: ItemNav[] = [
   { to: "/admin/usuarios/clientes", etiqueta: "Clientes", icono: UserRoundIcon, end: true },
-  { to: "/admin/usuarios/negocio", etiqueta: "Negocios y Empresas", icono: Building2Icon, end: true },
+  { to: "/admin/usuarios/negocios", etiqueta: "Negocios", icono: StoreIcon, end: true },
+  { to: "/admin/usuarios/empresas", etiqueta: "Empresas", icono: Building2Icon, end: true },
   { to: "/admin/usuarios/administradores", etiqueta: "Administradores", icono: ShieldIcon, end: true },
 ];
 
 const RUTAS_LISTADO_USUARIOS = new Set([
   "/admin/usuarios/clientes",
-  "/admin/usuarios/negocio",
+  "/admin/usuarios/negocios",
+  "/admin/usuarios/empresas",
   "/admin/usuarios/administradores",
 ]);
 
 const NEGOCIO: ItemNav[] = [
-  { to: "/admin/ingresos", etiqueta: "Ingresos", icono: WalletIcon },
-  { to: "/admin/reportes", etiqueta: "Reportes", icono: ChartColumnIcon },
+  { to: "/admin/metricas", etiqueta: "Métricas", icono: ChartColumnIcon },
 ];
 
 const SISTEMA: ItemNav[] = [
@@ -123,31 +138,46 @@ function guardarBarraAbierta(usuarioId: string, abierta: boolean) {
 
 function tituloBarra(pathname: string): string {
   if (pathname === "/inicio" || pathname.startsWith("/inicio/")) return "Inicio";
+  if (pathname.startsWith("/cliente/trabajos")) return "Trabajos";
+  if (pathname.startsWith("/cliente/solicitudes/")) return "Solicitud";
   if (pathname.startsWith("/cliente/servicios/")) return "Servicio";
-  if (pathname.startsWith("/proveedor/servicios/")) return "Servicio";
-  if (pathname.startsWith("/cliente/solicitudes")) return "Solicitudes";
-  if (pathname.startsWith("/cliente/servicios")) return "Servicios";
   if (pathname.startsWith("/cliente/historial/")) return "Servicio";
-  if (pathname.startsWith("/cliente/historial")) return "Historial";
+  if (pathname.startsWith("/proveedor/trabajos/solicitudes/")) return "Trabajo";
+  if (pathname.startsWith("/proveedor/trabajos/")) return "Trabajo";
+  if (pathname.startsWith("/proveedor/servicios/")) return "Trabajo";
   if (pathname.startsWith("/cliente/equipos")) return "Equipos";
-  if (pathname.startsWith("/cliente/reportes")) return "Reportes";
   if (pathname.startsWith("/proveedor/solicitudes")) return "Solicitudes";
-  if (pathname.startsWith("/proveedor/servicios")) return "Servicios";
-  if (pathname.startsWith("/proveedor/historial/")) return "Servicio";
-  if (pathname.startsWith("/proveedor/historial")) return "Historial";
+  if (pathname.startsWith("/proveedor/metricas")) return "Métricas";
+  if (pathname.startsWith("/proveedor/trabajos")) return "Trabajos";
+  if (pathname.startsWith("/proveedor/servicios")) return "Trabajos";
+  if (pathname.startsWith("/proveedor/historial")) return "Trabajos";
   if (pathname.startsWith("/proveedor/equipo")) return "Equipo";
-  if (pathname.startsWith("/proveedor/mapa")) return "Mapa";
-  if (pathname.startsWith("/proveedor/reportes")) return "Reportes";
-  if (pathname.startsWith("/proveedor/captura")) return "Captura";
   if (pathname.startsWith("/admin/trabajos/")) return "Expediente";
   if (pathname.startsWith("/admin/trabajos")) return "Trabajos";
+  if (pathname.startsWith("/admin/usuarios/clientes")) return "Clientes";
+  if (pathname.startsWith("/admin/usuarios/negocios")) return "Negocios";
+  if (pathname.startsWith("/admin/usuarios/empresas")) return "Empresas";
+  if (pathname.startsWith("/admin/usuarios/administradores")) return "Administradores";
   if (pathname.startsWith("/admin/usuarios/") && !RUTAS_LISTADO_USUARIOS.has(pathname)) return "Ficha";
   if (pathname.startsWith("/admin/usuarios")) return "Usuarios";
-  if (pathname.startsWith("/admin/ingresos")) return "Ingresos";
-  if (pathname.startsWith("/admin/reportes")) return "Reportes";
+  if (pathname.startsWith("/admin/metricas")) return "Métricas";
+  if (pathname.startsWith("/admin/ingresos")) return "Métricas";
+  if (pathname.startsWith("/admin/reportes")) return "Métricas";
   if (pathname.startsWith("/admin/dispositivos")) return "Dispositivos";
   if (pathname.startsWith("/admin/auditoria")) return "Auditoría";
   return "Inicio";
+}
+
+function gruposRol(items: ItemNav[]): { titulo: string; items: ItemNav[] }[] {
+  const grupos = [
+    { titulo: "Operación", items: items.filter((item) => RUTAS_OPERACION.has(item.to)) },
+    { titulo: "Registro", items: items.filter((item) => RUTAS_REGISTRO.has(item.to)) },
+    { titulo: "Campo", items: items.filter((item) => RUTAS_CAMPO.has(item.to)) },
+  ];
+  const cubiertos = new Set(grupos.flatMap((g) => g.items.map((i) => i.to)));
+  const resto = items.filter((item) => !cubiertos.has(item.to));
+  if (resto.length > 0) grupos.unshift({ titulo: "Menú", items: resto });
+  return grupos.filter((grupo) => grupo.items.length > 0);
 }
 
 function GrupoNav({ titulo, items, pathname }: { titulo: string; items: ItemNav[]; pathname: string }) {
@@ -253,6 +283,7 @@ export function AdminShell({
               </div>
             </SidebarHeader>
             <SidebarContent>
+              <nav className="flex min-h-0 flex-1 flex-col" aria-label="Navegación principal">
               {esAdmin ? (
                 <>
                   <GrupoNav titulo="Operación" items={OPERACION} pathname={pathname} />
@@ -261,8 +292,11 @@ export function AdminShell({
                   <GrupoNav titulo="Sistema" items={SISTEMA} pathname={pathname} />
                 </>
               ) : (
-                <GrupoNav titulo="Menú" items={menuRol} pathname={pathname} />
+                gruposRol(menuRol).map((grupo) => (
+                  <GrupoNav key={grupo.titulo} titulo={grupo.titulo} items={grupo.items} pathname={pathname} />
+                ))
               )}
+              </nav>
             </SidebarContent>
             <SidebarFooter>
               <SidebarMenu>
@@ -323,6 +357,7 @@ export function AdminShell({
                 <SidebarTrigger />
                 <AdminTopbarIzq lugarPorDefecto={tituloBarra(pathname)} />
               </div>
+              <AdminTopbarCentro />
               <AdminTopbarAcciones />
             </header>
             <div className="admin-canvas">{children}</div>

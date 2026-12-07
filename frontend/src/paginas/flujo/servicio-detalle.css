@@ -35,7 +35,9 @@
 .ficha-avance {
   min-width: 0;
   min-height: 0;
-  overflow: auto;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
 }
 
 .ficha-avance {

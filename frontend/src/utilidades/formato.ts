@@ -51,6 +51,9 @@ const ETIQUETAS_ESTADO: Record<string, string> = {
   asignada: "Asignada",
   cerrada: "Cerrada",
   cancelada: "Cancelada",
+  activo: "Activo",
+  en_mantenimiento: "En mantenimiento",
+  inactivo: "Inactivo",
   enviada: "Enviada",
   aceptada: "Aceptada",
   rechazada: "Rechazada",
@@ -67,9 +70,18 @@ export function tituloEstado(estado: string): string {
   return texto.charAt(0).toUpperCase() + texto.slice(1);
 }
 
+/** Lectura del cliente: pendiente con técnico ya no se ve como “a la espera de alguien”. */
+export function tituloEstadoServicio(estado: string, tecnico?: string | null): string {
+  if (estado.toLowerCase() === "pendiente" && tecnico?.trim()) return "Por iniciar";
+  return tituloEstado(estado);
+}
+
 const ETIQUETAS_INFORME: Record<string, string> = {
+  diagnostico: "Diagnóstico",
   mantenimiento: "Mantenimiento",
   cambio_de_pieza: "Cambio de pieza",
+  instalacion: "Instalación",
+  asesoria: "Asesoría",
   otro_servicio: "Otro servicio",
 };
 

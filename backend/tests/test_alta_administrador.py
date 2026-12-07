@@ -12,6 +12,7 @@ from app.main import app
 from app.models.entities import Usuario
 from app.models.enums import FuncionProveedor, TipoCuenta, TipoPerfilCliente, TipoPerfilProveedor
 from app.schemas.auth import RegistroCliente, RegistroProveedor
+from app.services.cobertura_proveedor import CoberturaProveedorIn, ProveedorRazonIn
 from app.services.registro import registrar_cliente, registrar_proveedor
 
 UBICACION = {
@@ -43,7 +44,10 @@ def _proveedor_datos() -> RegistroProveedor:
         tipo=TipoPerfilProveedor.empresa,
         nombre_comercial="Soporte Norte",
         descripcion="Redes",
-        categorias=["Redes"],
+        cobertura=CoberturaProveedorIn(
+            intenciones=["arreglar"],
+            razones=[ProveedorRazonIn(intencion="arreglar", codigo="sin_internet")],
+        ),
         ubicacion=UBICACION,
     )
 

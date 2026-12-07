@@ -25,6 +25,9 @@ El DER (`bases/NEXORA_DR_ER-DER.jpg`) es la base. No está congelado: se agregan
 | Sanción | Aviso registrado contra un perfil cliente o proveedor. A la tercera marca, bloquea a todos los usuarios de ese perfil. |
 | Reclamación | Trámite sobre un servicio. La abre el cliente o un administrativo del proveedor. El administrador la cierra con o sin marca. Al procesar baja de perfil, las `abierta` de ese perfil pasan a `cerrada` sin marca. |
 | Soporte técnico | Identificar, solucionar, mantener o reparar equipos, dispositivos o software. |
+| Intención (tipo de trabajo) | Lo que el cliente pide: `arreglar`, `diagnosticar`, `instalar` o `asesoria`. Eje de matching con el proveedor. |
+| Síntoma o razón | Código del catálogo ligado a la intención (p. ej. `sin_internet`, `no_enciende`, `red`, `compras`). El cliente lo elige al publicar; el proveedor declara qué pares atiende. |
+| Categoría de servicio | Proyección derivada (`Hardware`, `Software`, `Redes`, …) a partir de intención+síntoma. Sirve para reportes; no es el eje de alta ni de matching. |
 
 ## Entidades
 
@@ -40,7 +43,8 @@ El DER (`bases/NEXORA_DR_ER-DER.jpg`) es la base. No está congelado: se agregan
 
 ### PerfilProveedor
 - Si `tipo_cuenta = empresa`: muchos usuarios (administrativos y técnicos). Si `tipo_cuenta = negocio`: un solo usuario (`administrativo_campo`) (ADR-044).
-- N:M con `CategoriaServicio`.
+- N:M con tipos de trabajo (`perfil_proveedor_intencion`) y con pares `(intencion, razon)` en `perfil_proveedor_razon`. Eso define matching y avisos.
+- N:M con `CategoriaServicio` (`perfil_proveedor_categoria`) como **proyección derivada** al guardar cobertura (reportes).
 - N:M `Notifica` con `Solicitud`. Cada participación tiene un estado: `pendiente`, `rechazada`, `aceptada`, `vencida`, `retirada` o `cotizada` (ADR-016).
 
 ### EquipoComputo
@@ -50,10 +54,10 @@ El DER (`bases/NEXORA_DR_ER-DER.jpg`) es la base. No está congelado: se agregan
 - Cada perfil cliente, perfil proveedor y solicitud tiene la suya. No es una fila compartida entre los tres.
 
 ### CategoriaServicio
-- Categorías que el proveedor declara atender.
+- Catálogo de nombres (`Hardware`, `Software`, `Redes`, …). Se **deriva** de intención+síntoma en solicitudes y de la cobertura del proveedor; no se elige como eje principal en el alta del cliente.
 
 ### Solicitud
-- La crea el perfil cliente.
+- La crea el perfil cliente con `intencion`, `sintoma` (o razón) y ubicación. `categoria_id` se persiste como categoría derivada para reportes.
 - 1:N cotizaciones. Varios proveedores pueden cotizar; el cliente elige una (ADR-006).
 
 ### Cotizacion
@@ -106,7 +110,9 @@ Usuario N──1 PerfilProveedor   (empresa: muchos; negocio: 1──1)
 Usuario 1──N TokenRecuperacion
 PerfilCliente 1──N EquipoComputo
 PerfilCliente 1──N Solicitud
-PerfilProveedor N──M CategoriaServicio
+PerfilProveedor N──M IntencionTrabajo   (perfil_proveedor_intencion)
+PerfilProveedor N──M RazonCobertura     (perfil_proveedor_razon: intencion + codigo)
+PerfilProveedor N──M CategoriaServicio  (derivada; perfil_proveedor_categoria)
 PerfilProveedor N──M Solicitud   (notificación / participación)
 Solicitud 1──N Cotizacion
 Cotizacion 1──0..1 Servicio

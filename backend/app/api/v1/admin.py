@@ -11,6 +11,7 @@ from app.adaptadores._resultado import EstadoEnvio
 from app.api.deps import AdministradorActual, SessionDep
 from app.schemas.auditoria import AuditoriaListaOut
 from app.schemas.auth import RegistroCliente, RegistroProveedor, UsuarioOut
+from app.schemas.proveedor import EditarPerfilProveedorIn, PerfilProveedorCoberturaOut
 from app.schemas.dispositivos import (
     DispositivoAltaIn,
     DispositivoAsignarIn,
@@ -39,6 +40,7 @@ from app.services.dispositivos import (
     listar_dispositivos,
 )
 from app.services.ingresos import consultar_ingresos
+from app.services.cobertura_proveedor import editar_perfil_proveedor, leer_cobertura_proveedor
 from app.services.registro import registrar_administrador, registrar_cliente, registrar_proveedor
 from app.services.reportes import listar_reportes
 from app.services.tablero import obtener_tablero_admin
@@ -127,6 +129,34 @@ async def alta_proveedor(
     )
     logger.info("administrador %s registró %s %s", administrador.id, usuario.tipo_cuenta.value, usuario.id)
     return UsuarioOut.model_validate(usuario, from_attributes=True)
+
+
+@router.get("/perfiles-proveedor/{perfil_proveedor_id}", response_model=PerfilProveedorCoberturaOut)
+async def consultar_perfil_proveedor(
+    perfil_proveedor_id: UUID,
+    session: SessionDep,
+    administrador: AdministradorActual,
+) -> PerfilProveedorCoberturaOut:
+    return await leer_cobertura_proveedor(session, perfil_proveedor_id)
+
+
+@router.patch("/perfiles-proveedor/{perfil_proveedor_id}", response_model=PerfilProveedorCoberturaOut)
+async def actualizar_perfil_proveedor(
+    perfil_proveedor_id: UUID,
+    datos: EditarPerfilProveedorIn,
+    session: SessionDep,
+    administrador: AdministradorActual,
+) -> PerfilProveedorCoberturaOut:
+    salida = await editar_perfil_proveedor(session, perfil_proveedor_id, datos)
+    await registrar_evento(
+        session,
+        actor_usuario_id=administrador.id,
+        accion="edicion_perfil_proveedor",
+        entidad="perfil_proveedor",
+        entidad_id=perfil_proveedor_id,
+        detalle=datos.nombre_comercial or "cobertura",
+    )
+    return salida
 
 
 @router.post("/administradores", response_model=UsuarioOut, status_code=status.HTTP_201_CREATED)
@@ -453,9 +483,17 @@ async def consultar_auditoria(
     session: SessionDep,
     administrador: AdministradorActual,
     accion: str | None = None,
+    entidad: str | None = None,
     limite: int = 200,
+    desde: int = 0,
 ) -> AuditoriaListaOut:
-    return await listar_auditoria(session, accion=accion, limite=limite)
+    return await listar_auditoria(
+        session,
+        accion=accion,
+        entidad=entidad,
+        limite=limite,
+        desde=desde,
+    )
 
 
 @router.get("/reportes", response_model=list[ReporteOut])

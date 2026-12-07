@@ -1,0 +1,137 @@
+/* Chrome Leaflet: mismo vocabulario que el resto del producto. */
+
+.leaflet-container {
+  font-family: var(--fuente-cuerpo);
+  background: color-mix(in srgb, var(--nx-surface) 70%, #c5d4e0);
+  color: var(--nx-ink);
+}
+
+.leaflet-control-zoom a,
+.leaflet-bar a {
+  width: 30px;
+  height: 30px;
+  line-height: 30px;
+  border: 1px solid var(--nx-line) !important;
+  background: var(--nx-raised) !important;
+  color: var(--nx-ink) !important;
+  border-radius: var(--nx-radius) !important;
+}
+
+.leaflet-control-zoom a:hover,
+.leaflet-bar a:hover {
+  background: var(--nx-surface) !important;
+  color: var(--nx-accent) !important;
+}
+
+.leaflet-bar {
+  border: 0 !important;
+  box-shadow: var(--nx-shadow) !important;
+  border-radius: var(--nx-radius) !important;
+  overflow: hidden;
+}
+
+.leaflet-control-attribution {
+  background: color-mix(in srgb, var(--nx-raised) 92%, transparent) !important;
+  color: var(--nx-muted);
+  font-size: 11px;
+}
+
+.leaflet-control-attribution a {
+  color: var(--nx-accent);
+}
+
+.leaflet-popup-content-wrapper,
+.leaflet-tooltip {
+  border-radius: var(--nx-radius);
+  background: var(--nx-raised);
+  color: var(--nx-ink);
+  border: 1px solid var(--nx-line);
+  box-shadow: var(--nx-shadow);
+  font-family: var(--fuente-cuerpo);
+  font-size: 13px;
+}
+
+.leaflet-popup-tip {
+  background: var(--nx-raised);
+}
+
+.nx-pin-wrap {
+  background: none;
+  border: 0;
+}
+
+.nx-pin {
+  display: block;
+  width: 22px;
+  height: 22px;
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg);
+  background: var(--cerulean);
+  border: 2px solid var(--nx-raised);
+  box-shadow: 0 2px 8px rgb(10 10 10 / 35%);
+}
+
+.mapa-caso-envoltura,
+.mapa-ubicacion-envoltura {
+  position: relative;
+}
+
+.mapa-caso,
+.mapa-ubicacion {
+  height: 260px;
+  border: 1px solid var(--nx-line);
+  border-radius: var(--nx-radius);
+  overflow: hidden;
+}
+
+.mapa-caso .leaflet-container,
+.mapa-ubicacion .leaflet-container {
+  height: 100%;
+  width: 100%;
+}
+
+.mapa-caso-nota,
+.mapa-ubicacion-pie {
+  margin: 6px 0 0;
+  font-size: 12px;
+  color: var(--nx-muted);
+}
+
+.mapa-ubicacion-acciones button,
+.mapa-ubicacion-acciones button:not([data-slot]) {
+  background: var(--nx-raised);
+  color: var(--nx-ink);
+  border: 1px solid var(--nx-line);
+  border-radius: var(--nx-radius);
+}
+
+.mapa-ubicacion-acciones button:hover {
+  border-color: var(--nx-accent);
+  color: var(--nx-accent);
+}
+
+.sol-pin svg path {
+  fill: var(--cerulean);
+}
+
+.sol-pin-activa svg path {
+  fill: var(--pollen);
+}
+
+.sol-pin span {
+  color: #fff;
+}
+
+.sol-pin-activa span {
+  color: #0a0a0a;
+}
+
+.sol-mapa-card-activa {
+  border-color: var(--cerulean) !important;
+  background: var(--nx-accent-soft) !important;
+}
+
+.sol-mapa-card-activa .sol-mapa-num {
+  background: var(--pollen) !important;
+  color: #0a0a0a !important;
+}

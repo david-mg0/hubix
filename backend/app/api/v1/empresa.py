@@ -6,11 +6,12 @@ from app.api.deps import SessionDep, UsuarioActual
 from app.schemas.flujo import (
     BajaUsuarioIn,
     ConversionOut,
+    ConversionPedirEstadoOut,
     ConversionPedirIn,
     EmpresaUsuarioOut,
     ExtraUsuarioIn,
 )
-from app.services.conversion import pedir_conversion
+from app.services.conversion import estado_pedido_conversion, pedir_conversion
 from app.services.empresa_usuarios import alta_extra, baja_usuario_extra, listar_usuarios_empresa
 
 router = APIRouter(prefix="/empresa", tags=["empresa"])
@@ -33,6 +34,11 @@ async def baja_extra(
     usuario_id: UUID, datos: BajaUsuarioIn, session: SessionDep, usuario: UsuarioActual
 ) -> EmpresaUsuarioOut:
     return await baja_usuario_extra(session, usuario, usuario_id, datos)
+
+
+@router.get("/conversion/estado", response_model=ConversionPedirEstadoOut)
+async def consultar_estado_conversion(session: SessionDep, usuario: UsuarioActual) -> ConversionPedirEstadoOut:
+    return await estado_pedido_conversion(session, usuario)
 
 
 @router.post("/conversion", response_model=ConversionOut, status_code=status.HTTP_201_CREATED)

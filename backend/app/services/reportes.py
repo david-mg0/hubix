@@ -64,9 +64,7 @@ async def listar_reportes(
 async def listar_reportes_perfil(session: AsyncSession, usuario: Usuario) -> list[ReporteOut]:
     if usuario.perfil_cliente_id is not None:
         return await listar_reportes(session, perfil_cliente_id=usuario.perfil_cliente_id)
-    if usuario.perfil_proveedor_id is not None:
-        return await listar_reportes(session, perfil_proveedor_id=usuario.perfil_proveedor_id)
     raise HTTPException(
         status_code=status.HTTP_403_FORBIDDEN,
-        detail="Solo un perfil cliente o proveedor consulta sus reportes",
+        detail="Solo un perfil cliente consulta sus reportes",
     )

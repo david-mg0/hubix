@@ -54,11 +54,11 @@ python -m app.seed
 
 Se puede correr otra vez: no duplica cuentas, equipos ni trabajos. Al terminar imprime correo y contraseña de cada usuario.
 
-El login en desarrollo abre con el administrador. El resto usa la misma contraseña de demo.
+El login en desarrollo abre con el administrador. Todas las cuentas de prueba usan la misma contraseña: `demo12345`.
 
 | Lugar | Nombre | Correo | Contraseña |
 |-------|--------|--------|------------|
-| administrador | Héctor Rivas | `admin@example.com` | `admin123` |
+| administrador | Héctor Rivas | `admin@example.com` | `demo12345` |
 | cliente | Daniela Camacho | `cliente@example.com` | `demo12345` |
 | empresa | Luis Armendáriz (Nortec) | `proveedor@example.com` | `demo12345` |
 | técnico | Gerardo Núñez | `tecnico@example.com` | `demo12345` |

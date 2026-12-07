@@ -22,14 +22,15 @@ def responder_agente(transcripcion: str, dispositivo: DispositivoEsp32) -> tuple
     _ = transcripcion
     if dispositivo.perfil_cliente_id is not None:
         return (
-            "Puedes publicar una solicitud con título, descripción, categoría y ubicación. "
+            "Puedes publicar una solicitud con título, descripción, qué necesitas "
+            "(arreglar, diagnosticar, instalar o asesoría), el síntoma o encargo, y la ubicación. "
             "La web también sirve sin el aparato.",
             "mock_cliente",
         )
     if dispositivo.perfil_proveedor_id is not None:
         return (
             "Dicta el informe de servicio: qué se hizo y el tipo "
-            "(mantenimiento, cambio de pieza u otro servicio).",
+            "(diagnóstico, mantenimiento, cambio de pieza, instalación, asesoría u otro).",
             "mock_proveedor",
         )
     return ("El aparato está en el pool. El administrador debe asignarlo a un perfil.", "mock_pool")

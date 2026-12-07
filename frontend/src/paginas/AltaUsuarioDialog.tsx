@@ -2,14 +2,13 @@ import { type FormEvent, type ReactNode, useMemo, useState } from "react";
 import { Building2Icon, ShieldIcon, StoreIcon, UserRoundIcon, XIcon } from "lucide-react";
 import {
   api,
-  CATEGORIAS_SERVICIO,
   registrarAdministrador,
   registrarEmpresaAdmin,
   registrarNegocioAdmin,
 } from "../api";
+import { CoberturaProveedorCampos, validarCobertura, type CoberturaEstado } from "../components/CoberturaProveedorCampos";
 import { digitos, texto, validarAlta } from "../validarAlta";
 import { Alert, AlertDescription } from "@/components/ui/alert";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -26,6 +25,7 @@ import { Desplegable } from "../components/Desplegable";
 import { cn } from "cn";
 
 export type FamiliaAlta = "cliente" | "proveedor" | "administrador";
+export type DestinoAlta = "clientes" | "negocios" | "empresas" | "administradores";
 
 type PasoDef = { id: string; etiqueta: string };
 type FormaCliente = "persona" | "empresa";
@@ -59,7 +59,7 @@ export function AltaUsuarioDialog({
 }: {
   abierto: boolean;
   onCerrar: () => void;
-  onCreado: (familia: FamiliaAlta) => Promise<void>;
+  onCreado: (destino: DestinoAlta) => Promise<void>;
 }) {
   if (!abierto) return null;
   return <AltaUsuarioCuerpo onCerrar={onCerrar} onCreado={onCreado} />;
@@ -70,7 +70,7 @@ function AltaUsuarioCuerpo({
   onCreado,
 }: {
   onCerrar: () => void;
-  onCreado: (familia: FamiliaAlta) => Promise<void>;
+  onCreado: (destino: DestinoAlta) => Promise<void>;
 }) {
   const [paso, setPaso] = useState(0);
   const [familia, setFamilia] = useState<FamiliaAlta | null>(null);
@@ -79,6 +79,10 @@ function AltaUsuarioCuerpo({
   const [error, setError] = useState("");
   const [enviando, setEnviando] = useState(false);
   const [confirmCierre, setConfirmCierre] = useState(false);
+  const [coberturaProveedor, setCoberturaProveedor] = useState<CoberturaEstado>({
+    intenciones: [],
+    razones: [],
+  });
 
   const pasos = useMemo(() => [PASO_TIPO, ...pasosTrasTipo(familia)], [familia]);
   const actual = pasos[Math.min(paso, pasos.length - 1)];
@@ -100,6 +104,7 @@ function AltaUsuarioCuerpo({
       familia,
       formaCliente,
       formaProveedor,
+      cobertura: coberturaProveedor,
     });
     if (fallo) {
       setError(fallo);
@@ -130,6 +135,7 @@ function AltaUsuarioCuerpo({
       familia,
       formaCliente,
       formaProveedor,
+      cobertura: coberturaProveedor,
     });
     if (falloPaso) {
       setError(falloPaso);
@@ -142,8 +148,8 @@ function AltaUsuarioCuerpo({
     setError("");
     setEnviando(true);
     try {
-      await enviarAlta(new FormData(formulario), familia, formaCliente, formaProveedor);
-      await onCreado(familia);
+      await enviarAlta(new FormData(formulario), familia, formaCliente, formaProveedor, coberturaProveedor);
+      await onCreado(destinoAlta(familia, formaCliente, formaProveedor));
     } catch (causa) {
       setError(causa instanceof Error ? causa.message : "No se pudo registrar");
     } finally {
@@ -216,7 +222,7 @@ function AltaUsuarioCuerpo({
           ) : null}
           {familia === "proveedor" ? (
             <Seccion visible={actual.id === "perfil"}>
-              <CamposPerfilProveedor />
+              <CamposPerfilProveedor cobertura={coberturaProveedor} onCobertura={setCoberturaProveedor} />
             </Seccion>
           ) : null}
           {familia === "cliente" || familia === "proveedor" ? (
@@ -465,18 +471,13 @@ function etiquetaObligatoria(texto: string) {
   );
 }
 
-function CamposPerfilProveedor() {
-  const [categorias, setCategorias] = useState<string[]>([]);
-  const disponibles = CATEGORIAS_SERVICIO.filter((nombre) => !categorias.includes(nombre));
-
-  function agregarCategoria(nombre: string) {
-    setCategorias((prev) => (prev.includes(nombre) ? prev : [...prev, nombre]));
-  }
-
-  function quitarCategoria(nombre: string) {
-    setCategorias((prev) => prev.filter((item) => item !== nombre));
-  }
-
+function CamposPerfilProveedor({
+  cobertura,
+  onCobertura,
+}: {
+  cobertura: CoberturaEstado;
+  onCobertura: (valor: CoberturaEstado) => void;
+}) {
   return (
     <FieldGroup>
       <Field>
@@ -487,42 +488,7 @@ function CamposPerfilProveedor() {
         <FieldLabel htmlFor="alta-descripcion">{etiquetaObligatoria("Presentación de la empresa")}</FieldLabel>
         <Textarea id="alta-descripcion" name="descripcion" rows={3} aria-required="true" />
       </Field>
-      <Field>
-        <FieldLabel htmlFor="alta-categorias">{etiquetaObligatoria("Categorías")}</FieldLabel>
-        {categorias.map((nombre) => (
-          <input key={nombre} type="hidden" name="categorias" value={nombre} />
-        ))}
-        {disponibles.length > 0 ? (
-          <Desplegable
-            key={categorias.join("|")}
-            id="alta-categorias"
-            className="w-full"
-            placeholder="Elige una categoría"
-            onChange={agregarCategoria}
-            opciones={disponibles.map((nombre) => ({ valor: nombre, etiqueta: nombre }))}
-          />
-        ) : (
-          <p className="text-sm text-muted-foreground">Ya están las categorías disponibles.</p>
-        )}
-        {categorias.length > 0 ? (
-          <div className="flex flex-wrap gap-1.5">
-            {categorias.map((nombre) => (
-              <Badge key={nombre} variant="secondary" className="h-7 gap-1 pr-1">
-                {nombre}
-                <button
-                  type="button"
-                  className="rounded-full p-0.5 hover:bg-muted"
-                  onClick={() => quitarCategoria(nombre)}
-                  aria-label={`Quitar ${nombre}`}
-                >
-                  <XIcon className="size-3" />
-                </button>
-              </Badge>
-            ))}
-          </div>
-        ) : null}
-        <FieldDescription>Elige al menos una del catálogo. Puedes agregar varias.</FieldDescription>
-      </Field>
+      <CoberturaProveedorCampos valor={cobertura} onChange={onCobertura} idPrefijo="alta" />
     </FieldGroup>
   );
 }
@@ -616,23 +582,15 @@ function CamposCuentaAlta({ empresaCliente = false }: { empresaCliente?: boolean
   );
 }
 
-function categoriasDe(formulario: FormData): string[] {
-  const permitidas = new Set<string>(CATEGORIAS_SERVICIO);
-  const vistas = new Set<string>();
-  const limpias: string[] = [];
-  for (const valor of formulario.getAll("categorias")) {
-    const nombre = String(valor ?? "").trim();
-    if (!nombre || !permitidas.has(nombre) || vistas.has(nombre)) continue;
-    vistas.add(nombre);
-    limpias.push(nombre);
-  }
-  return limpias;
-}
-
 function validarPasoAlta(
   pasoId: string,
   formulario: FormData,
-  ctx: { familia: FamiliaAlta | null; formaCliente: FormaCliente; formaProveedor: FormaProveedor },
+  ctx: {
+    familia: FamiliaAlta | null;
+    formaCliente: FormaCliente;
+    formaProveedor: FormaProveedor;
+    cobertura?: CoberturaEstado;
+  },
 ): string | null {
   if (pasoId === "tipo") {
     if (!ctx.familia) return "Elige un tipo de usuario";
@@ -641,9 +599,7 @@ function validarPasoAlta(
   if (pasoId === "perfil") {
     if (!texto(formulario.get("nombre_comercial"))) return "El nombre comercial es obligatorio";
     if (!texto(formulario.get("descripcion"))) return "La presentación de la empresa es obligatoria";
-    const categorias = categoriasDe(formulario);
-    if (categorias.length === 0) return "Indica al menos una categoría";
-    return null;
+    return validarCobertura(ctx.cobertura ?? { intenciones: [], razones: [] });
   }
   if (pasoId === "identidad") {
     if (!texto(formulario.get("nombre"))) return "El nombre es obligatorio";
@@ -676,11 +632,22 @@ function validarPasoAlta(
   return null;
 }
 
+function destinoAlta(
+  familia: FamiliaAlta,
+  formaCliente: FormaCliente,
+  formaProveedor: FormaProveedor,
+): DestinoAlta {
+  if (familia === "administrador") return "administradores";
+  if (familia === "proveedor") return formaProveedor === "negocio" ? "negocios" : "empresas";
+  return formaCliente === "empresa" ? "empresas" : "clientes";
+}
+
 async function enviarAlta(
   formulario: FormData,
   familia: FamiliaAlta,
   formaCliente: FormaCliente,
   formaProveedor: FormaProveedor,
+  cobertura: CoberturaEstado,
 ) {
   if (familia === "administrador") {
     await registrarAdministrador({
@@ -713,7 +680,7 @@ async function enviarAlta(
     tipo: "empresa",
     nombre_comercial: texto(formulario.get("nombre_comercial")),
     descripcion: texto(formulario.get("descripcion")),
-    categorias: categoriasDe(formulario),
+    cobertura,
     tipo_cuenta: formaProveedor,
   };
   const fallo = validarAlta(datosProveedor, "proveedor");

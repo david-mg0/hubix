@@ -1,12 +1,23 @@
+import asyncio
 from uuid import uuid4
 
 import pytest
 from fastapi import HTTPException
 
-from app.models.entities import Usuario
-from app.models.enums import FuncionProveedor, TipoCuenta
+from app.models.entities import CategoriaServicio, Usuario
+from app.models.enums import FuncionProveedor, IntencionSolicitud, SintomaSolicitud, TipoCuenta
 from app.schemas.solicitudes import SolicitudCrearIn
-from app.services.solicitudes import _exigir_cliente, _exigir_proveedor
+from app.services.solicitudes import _exigir_cliente, _exigir_proveedor, publicar
+from tests.sesion_memoria import SesionMemoria
+from tests.test_flujo_h3_h14 import _cliente, _categoria
+
+_UBICACION = {
+    "calle_numero": "Calle 1",
+    "colonia": "Centro",
+    "ciudad": "Tijuana",
+    "estado": "Baja California",
+    "codigo_postal": "22000",
+}
 
 
 def _usuario(tipo: TipoCuenta) -> Usuario:
@@ -30,6 +41,8 @@ def _datos() -> SolicitudCrearIn:
         titulo="Equipo sin red",
         descripcion="El equipo no logra conectarse.",
         categoria="Redes",
+        intencion=IntencionSolicitud.arreglar,
+        sintoma=SintomaSolicitud.sin_internet,
         ubicacion={
             "calle_numero": "Calle 1",
             "colonia": "Centro",
@@ -70,13 +83,38 @@ def test_solicitud_acepta_categoria_por_nombre_y_ubicacion() -> None:
     assert datos.ubicacion.codigo_postal == "22000"
 
 
-def test_solicitud_rechaza_publicacion_sin_categoria() -> None:
+def test_solicitud_rechaza_publicacion_sin_razon() -> None:
     with pytest.raises(ValueError):
         SolicitudCrearIn(
             titulo="Equipo sin red",
             descripcion="El equipo no logra conectarse.",
+            intencion=IntencionSolicitud.arreglar,
             ubicacion=_datos().ubicacion,
         )
+
+
+def test_publicar_sin_categoria_deriva_por_sintoma() -> None:
+    sesion = SesionMemoria()
+    cliente = _cliente(sesion)
+    _categoria(sesion)
+    hardware = CategoriaServicio(nombre="Hardware")
+    sesion.add(hardware)
+    salida = asyncio.run(
+        publicar(
+            sesion,
+            cliente,
+            SolicitudCrearIn(
+                titulo="No enciende",
+                descripcion="Dell del almacén",
+                intencion=IntencionSolicitud.arreglar,
+                sintoma=SintomaSolicitud.no_enciende,
+                ubicacion=_UBICACION,
+            ),
+        )
+    )
+    assert salida.intencion == "arreglar"
+    assert salida.sintoma == "no_enciende"
+    assert salida.categoria == "Hardware"
 
 
 def test_ubicacion_solicitud_expone_coords() -> None:

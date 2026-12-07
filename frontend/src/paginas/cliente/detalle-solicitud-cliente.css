@@ -1,0 +1,800 @@
+/* Detalle de solicitud — propuesta B: trayecto, identidad y cotizaciones desplegables. */
+
+.hub-page.vista-detalle-caso.vista-detalle-solicitud {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  padding: 0;
+  font-family: var(--fuente-cuerpo);
+}
+
+.vista-detalle-solicitud ::selection {
+  background: color-mix(in srgb, var(--cerulean) 28%, transparent);
+  color: var(--texto);
+}
+
+.vista-detalle-solicitud .dsc-error {
+  margin: 0;
+  flex-shrink: 0;
+}
+
+.vista-detalle-solicitud .dsc-vacio-pagina {
+  margin: auto;
+}
+
+.vista-detalle-solicitud .dsc-caso {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  grid-template-columns: minmax(16rem, 0.86fr) minmax(0, 1.72fr);
+  background: var(--superficie-suave);
+  overflow: hidden;
+}
+
+.vista-detalle-solicitud .dsc-error {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+
+.admin-topbar-izq:has(.dsc-barra),
+.admin-topbar-volver:has(.dsc-barra) {
+  flex: 1;
+  min-width: 0;
+}
+
+.admin-topbar .dsc-volver-icon {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  border-radius: 0.85rem;
+  color: var(--hub-ink);
+  gap: 0;
+}
+
+.admin-topbar .dsc-volver-icon:hover {
+  background: color-mix(in srgb, var(--cerulean) 14%, transparent);
+  text-decoration: none;
+}
+
+.admin-topbar .dsc-barra {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  background: transparent;
+  color: var(--hub-ink);
+}
+
+.admin-topbar .dsc-pasos {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-width: 0;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.admin-topbar .dsc-pasos li {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  position: relative;
+  min-width: 4.5rem;
+  padding: 0 0.3rem;
+}
+
+.admin-topbar .dsc-pasos li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 0.28rem;
+  left: calc(50% + 0.45rem);
+  right: calc(-50% + 0.45rem);
+  height: 1px;
+  background: var(--hub-line);
+}
+
+.admin-topbar .dsc-punto {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: var(--hub-faint, var(--texto-suave));
+  z-index: 1;
+}
+
+.admin-topbar .dsc-pasos [aria-current="step"] .dsc-punto {
+  background: var(--pollen);
+}
+
+.admin-topbar .dsc-paso-nom {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--hub-muted);
+  white-space: nowrap;
+}
+
+.admin-topbar .dsc-pasos [aria-current="step"] .dsc-paso-nom {
+  color: #0a0a0a;
+  background: var(--pollen);
+  border-radius: 999px;
+  padding: 0.1rem 0.45rem;
+}
+
+.vista-detalle-solicitud .dsc-cot summary:focus-visible,
+.vista-detalle-solicitud a:focus-visible,
+.admin-topbar .dsc-volver-icon:focus-visible {
+  outline: 2px solid var(--pollen);
+  outline-offset: 2px;
+}
+
+.vista-detalle-solicitud .dsc-identidad {
+  grid-column: 1 / -1;
+  grid-row: 1;
+  display: grid;
+  grid-template-columns: 1fr 1px 1fr;
+  min-height: 0;
+  border-bottom: 1px solid var(--borde);
+  background: var(--superficie);
+}
+
+.vista-detalle-solicitud .dsc-meta,
+.vista-detalle-solicitud .dsc-foto-zona {
+  min-width: 0;
+  padding: 1rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.vista-detalle-solicitud .dsc-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.55rem;
+}
+
+.vista-detalle-solicitud .dsc-foto-zona {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.vista-detalle-solicitud .dsc-meta-titulo {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.vista-detalle-solicitud .dsc-meta h2 {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
+.vista-detalle-solicitud .dsc-pedido-titulo {
+  margin: 0.35rem 0 0;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.vista-detalle-solicitud .dsc-prosa {
+  margin: 0;
+  max-width: 62ch;
+  font-size: 1rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.vista-detalle-solicitud .dsc-ayuda {
+  margin: 0;
+  color: var(--texto-suave);
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+.vista-detalle-solicitud .dsc-divisa {
+  background: var(--onyx);
+  opacity: 0.35;
+}
+
+.vista-detalle-solicitud .dsc-foto-zona {
+  align-items: center;
+}
+
+.vista-detalle-solicitud .dsc-foto {
+  width: 8.1rem;
+  height: 8.1rem;
+  flex-shrink: 0;
+  margin: 0;
+  border-radius: 28px;
+  border: 1.5px solid var(--powder, #4584b6);
+  overflow: hidden;
+  background: color-mix(in srgb, var(--cerulean) 12%, var(--superficie));
+}
+
+.vista-detalle-solicitud .dsc-foto svg,
+.vista-detalle-solicitud .dsc-foto .mapa-caso-envoltura,
+.vista-detalle-solicitud .dsc-foto .mapa-caso {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.vista-detalle-solicitud .dsc-foto .mapa-caso {
+  height: 8.1rem;
+  border: 0;
+  border-radius: 0;
+}
+
+.vista-detalle-solicitud .dsc-foto .mapa-caso-nota,
+.vista-detalle-solicitud .dsc-foto .leaflet-control-container,
+.vista-detalle-solicitud .dsc-foto .leaflet-popup {
+  display: none;
+}
+
+.vista-detalle-solicitud .dsc-foto .leaflet-container {
+  pointer-events: none;
+}
+
+.vista-detalle-solicitud .dsc-calle {
+  margin: 0;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.vista-detalle-solicitud .dsc-pagina-scroll {
+  flex: 1;
+  min-height: 0;
+}
+
+.vista-detalle-solicitud .dsc-pagina-scroll > .barra-scroll-vista > div {
+  display: flex !important;
+  flex-direction: column;
+  height: 100%;
+  min-height: 100%;
+}
+
+.vista-detalle-solicitud .dsc-cuerpo,
+.vista-detalle-solicitud .dsc-lateral {
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.vista-detalle-solicitud .dsc-cuerpo .barra-scroll-vista,
+.vista-detalle-solicitud .dsc-lateral .barra-scroll-vista {
+  padding: 1rem;
+}
+
+.vista-detalle-solicitud .dsc-cuerpo .barra-scroll-vista > div,
+.vista-detalle-solicitud .dsc-lateral .barra-scroll-vista > div {
+  min-height: 100%;
+}
+
+.vista-detalle-solicitud .dsc-lateral-cinta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  min-height: 100%;
+}
+
+.vista-detalle-solicitud .dsc-cuerpo {
+  grid-row: 2;
+  grid-column: 1;
+  background: var(--superficie);
+  border-right: 1px solid var(--borde);
+}
+
+.vista-detalle-solicitud .dsc-cuerpo h2,
+.vista-detalle-solicitud .dsc-lateral h2 {
+  margin: 0 0 0.55rem;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.vista-detalle-solicitud .dsc-cots-titulo {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.vista-detalle-solicitud .dsc-cots-titulo .dsc-ayuda {
+  font-weight: 400;
+  text-align: right;
+}
+
+.vista-detalle-solicitud .dsc-cots-vacio {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  text-align: center;
+}
+
+.vista-detalle-solicitud .dsc-lateral {
+  grid-row: 2;
+  grid-column: 2;
+  background: var(--superficie-suave);
+}
+
+.vista-detalle-solicitud .dsc-lista {
+  display: grid;
+  gap: 0.55rem;
+}
+
+.vista-detalle-solicitud .dsc-fila-equipo {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.75rem;
+  align-items: center;
+  padding: 0.85rem 0.95rem;
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: 14px;
+}
+
+.vista-detalle-solicitud .dsc-fila-equipo .dsc-ayuda {
+  display: block;
+  font-size: 0.85rem;
+}
+
+.vista-detalle-solicitud .dsc-lista-cots {
+  display: grid;
+  gap: 0.55rem;
+  align-content: start;
+}
+
+.vista-detalle-solicitud .dsc-cot {
+  border: 1px solid var(--borde);
+  border-radius: 14px;
+  background: var(--superficie);
+  overflow: hidden;
+  align-self: start;
+  height: max-content;
+}
+
+.vista-detalle-solicitud .dsc-cot[open] {
+  border-color: var(--cerulean);
+  background: color-mix(in srgb, var(--cerulean) 12%, var(--superficie));
+}
+
+.vista-detalle-solicitud .dsc-cot summary {
+  list-style: none;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.55rem 0.75rem;
+  align-items: center;
+  padding: 0.85rem 0.95rem;
+  cursor: pointer;
+}
+
+.vista-detalle-solicitud .dsc-cot summary::-webkit-details-marker {
+  display: none;
+}
+
+.vista-detalle-solicitud .dsc-cot-quien {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-width: 0;
+}
+
+.vista-detalle-solicitud .dsc-cot-quien strong {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.vista-detalle-solicitud .dsc-precio {
+  font-family: ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, monospace;
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+.vista-detalle-solicitud .dsc-cot-cuerpo {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0 0.95rem 0.9rem;
+  font-size: 0.92rem;
+  line-height: 1.45;
+}
+
+.vista-detalle-solicitud .dsc-cot-cuerpo p {
+  margin: 0;
+}
+
+.vista-detalle-solicitud .dsc-cot-prosa {
+  max-width: 62ch;
+}
+
+.vista-detalle-solicitud .dsc-cot-hechos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.7rem 1.15rem;
+  margin: 0.8rem 0 0;
+}
+
+.vista-detalle-solicitud .dsc-cot-hechos dt {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--texto-suave);
+}
+
+.vista-detalle-solicitud .dsc-cot-hechos dd {
+  margin: 0.12rem 0 0;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.vista-detalle-solicitud .dsc-cot-hecho-ancho {
+  grid-column: 1 / -1;
+}
+
+.vista-detalle-solicitud .dsc-cot-fecha {
+  margin-top: 0.75rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid color-mix(in srgb, var(--borde) 80%, transparent);
+  text-align: right;
+  color: var(--texto-suave);
+  font-size: 0.82rem;
+}
+
+.vista-detalle-solicitud .dsc-cot-informe {
+  margin-top: 0.85rem;
+}
+
+.vista-detalle-solicitud .dsc-cot-informe h3 {
+  margin: 0 0 0.3rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--texto-suave);
+}
+
+.vista-detalle-solicitud .dsc-cot-informe .dsc-ayuda {
+  margin-top: 0.35rem;
+}
+
+.vista-detalle-solicitud .dsc-cot-cuerpo .dsc-cot-acciones {
+  display: grid;
+  gap: 8px;
+  margin-top: 0.7rem;
+}
+
+.vista-detalle-solicitud .dsc-cot-cuerpo .dsc-acciones {
+  margin-top: 0;
+}
+
+.vista-detalle-solicitud .dsc-acciones {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.vista-detalle-solicitud .dsc-acciones > button {
+  flex: 1;
+}
+
+/* Panel de campo (técnico) — avance e informe */
+.vista-detalle-solicitud .dsc-campo-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  flex: 1;
+  min-height: 0;
+}
+
+.vista-detalle-solicitud .dsc-campo-pasos {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.35rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--texto-suave);
+}
+
+.vista-detalle-solicitud .dsc-campo-pasos li {
+  text-align: center;
+  padding: 0.45rem 0.35rem;
+  border-radius: 10px;
+  border: 1px solid var(--borde);
+  background: var(--superficie);
+}
+
+.vista-detalle-solicitud .dsc-campo-pasos [data-estado="hecho"] {
+  border-color: color-mix(in srgb, var(--cerulean) 35%, var(--borde));
+  color: var(--cerulean);
+  background: color-mix(in srgb, var(--cerulean) 8%, var(--superficie));
+}
+
+.vista-detalle-solicitud .dsc-campo-pasos [data-estado="actual"] {
+  border-color: var(--pollen);
+  color: var(--texto);
+  background: color-mix(in srgb, var(--pollen) 22%, var(--superficie));
+}
+
+.vista-detalle-solicitud .dsc-campo-tarjeta {
+  border: 1px solid var(--borde);
+  border-radius: 14px;
+  background: var(--superficie);
+  padding: 0.95rem 1rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.vista-detalle-solicitud .dsc-campo-tarjeta h3 {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.vista-detalle-solicitud .dsc-campo-tarjeta-accion {
+  border-color: color-mix(in srgb, var(--cerulean) 28%, var(--borde));
+}
+
+.vista-detalle-solicitud .dsc-campo-acciones-fila {
+  display: flex;
+  margin-top: 0.25rem;
+}
+
+.vista-detalle-solicitud .dsc-campo-acciones-fila > button {
+  flex: 1;
+}
+
+.vista-detalle-solicitud .dsc-informe-campo {
+  gap: 0;
+  padding: 0;
+  overflow: hidden;
+  flex: 1;
+  min-height: 0;
+}
+
+.vista-detalle-solicitud .dsc-informe-campo-cab {
+  padding: 0.95rem 1rem 0.75rem;
+  border-bottom: 1px solid var(--borde);
+  background: color-mix(in srgb, var(--cerulean) 6%, var(--superficie));
+}
+
+.vista-detalle-solicitud .dsc-informe-campo-cab h3 {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.vista-detalle-solicitud .dsc-informe-campo-cab .dsc-ayuda {
+  margin: 0.35rem 0 0;
+}
+
+.vista-detalle-solicitud .dsc-informe-aviso {
+  margin: 0.65rem 1rem 0;
+}
+
+.vista-detalle-solicitud .dsc-informe-bloque {
+  padding: 0.85rem 1rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--borde) 85%, transparent);
+}
+
+.vista-detalle-solicitud .dsc-informe-bloque h4 {
+  margin: 0 0 0.55rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--texto-suave);
+}
+
+.vista-detalle-solicitud .dsc-informe-campos {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.vista-detalle-solicitud .dsc-informe-select {
+  width: 100%;
+}
+
+.vista-detalle-solicitud .dsc-informe-hint {
+  margin: 0.35rem 0 0;
+  font-size: 0.82rem;
+}
+
+.vista-detalle-solicitud .dsc-informe-desc textarea {
+  min-height: 6.5rem;
+  resize: vertical;
+}
+
+.vista-detalle-solicitud .dsc-informe-fotos {
+  margin-top: 0.45rem;
+}
+
+.vista-detalle-solicitud .dsc-informe-pie {
+  padding: 0.85rem 1rem 1rem;
+  margin-top: auto;
+  background: var(--superficie-suave);
+  border-top: 1px solid var(--borde);
+}
+
+.vista-detalle-solicitud .dsc-informe-enviar {
+  width: 100%;
+}
+
+.vista-detalle-solicitud .dsc-campo-estado {
+  margin: 0;
+}
+
+.vista-detalle-solicitud .dsc-hechos {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem 1.1rem;
+  margin: 0;
+}
+
+.vista-detalle-solicitud .dsc-hechos dt {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--texto-suave);
+}
+
+.vista-detalle-solicitud .dsc-hechos dd {
+  margin: 0.15rem 0 0;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.vista-detalle-solicitud .dsc-hecho-ancho {
+  grid-column: 1 / -1;
+}
+
+.vista-detalle-solicitud .dsc-enlace {
+  margin: 0;
+}
+
+.vista-detalle-solicitud .dsc-enlace a {
+  color: var(--cerulean);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.vista-detalle-solicitud .dsc-enlace a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.vista-detalle-solicitud .dsc-herramientas {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.vista-detalle-solicitud .dsc-herramienta {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.vista-detalle-solicitud .dsc-herramienta input,
+.vista-detalle-solicitud .dsc-herramienta textarea,
+.vista-detalle-solicitud .dsc-herramienta select {
+  width: 100%;
+  min-height: 2.4rem;
+  padding: 0.45rem 0.65rem;
+  border: 1px solid var(--borde);
+  border-radius: 10px;
+  background: var(--superficie);
+  color: inherit;
+  font: inherit;
+}
+
+.vista-detalle-solicitud .dsc-herramienta textarea {
+  min-height: 4.5rem;
+  resize: vertical;
+}
+
+@media (max-width: 920px) {
+  .vista-detalle-solicitud .dsc-pagina-scroll > .barra-scroll-vista > div {
+    height: auto;
+  }
+
+  .vista-detalle-solicitud .dsc-caso {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto auto;
+    overflow: visible;
+    height: auto;
+    min-height: 100%;
+  }
+
+  .vista-detalle-solicitud .dsc-cuerpo .barra-scroll,
+  .vista-detalle-solicitud .dsc-lateral .barra-scroll {
+    height: auto;
+  }
+
+  .vista-detalle-solicitud .dsc-identidad {
+    grid-template-columns: 1fr;
+    min-height: auto;
+  }
+
+  .vista-detalle-solicitud .dsc-divisa {
+    display: none;
+  }
+
+  .vista-detalle-solicitud .dsc-cuerpo {
+    grid-row: 2;
+    grid-column: 1;
+    border-right: 0;
+    border-bottom: 1px solid var(--borde);
+  }
+
+  .vista-detalle-solicitud .dsc-lateral {
+    grid-row: 3;
+    grid-column: 1;
+  }
+
+  .vista-detalle-solicitud .dsc-cuerpo,
+  .vista-detalle-solicitud .dsc-lateral {
+    overflow: visible;
+  }
+
+  .vista-detalle-solicitud .dsc-foto {
+    width: 6.6rem;
+    height: 6.6rem;
+  }
+
+  .vista-detalle-solicitud .dsc-foto .mapa-caso {
+    height: 6.6rem;
+  }
+
+  .admin-topbar .dsc-pasos .dsc-paso-nom {
+    display: none;
+  }
+
+  .admin-topbar .dsc-pasos [aria-current="step"] .dsc-paso-nom {
+    display: block;
+  }
+}
+
+@media (max-width: 640px) {
+  .vista-detalle-solicitud .dsc-hechos,
+  .vista-detalle-solicitud .dsc-cot-hechos {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vista-detalle-solicitud * {
+    scroll-behavior: auto !important;
+    transition: none !important;
+  }
+}

@@ -25,6 +25,114 @@ class TipoPerfilProveedor(str, Enum):
     empresa = "empresa"
 
 
+class EstadoEquipoComputo(str, Enum):
+    activo = "activo"
+    en_mantenimiento = "en_mantenimiento"
+    inactivo = "inactivo"
+
+
+class TipoEquipoComputo(str, Enum):
+    laptop = "laptop"
+    desktop = "desktop"
+    impresora = "impresora"
+    red = "red"
+    otro = "otro"
+
+
+class ModalidadServicio(str, Enum):
+    en_sitio = "en_sitio"
+    remoto = "remoto"
+
+
+class SintomaSolicitud(str, Enum):
+    no_enciende = "no_enciende"
+    lento = "lento"
+    sin_internet = "sin_internet"
+    error_pantalla = "error_pantalla"
+    virus = "virus"
+    no_seguro = "no_seguro"
+
+
+class IntencionSolicitud(str, Enum):
+    arreglar = "arreglar"
+    diagnosticar = "diagnosticar"
+    instalar = "instalar"
+    asesoria = "asesoria"
+
+
+class RazonInstalar(str, Enum):
+    red = "red"
+    camaras = "camaras"
+    software = "software"
+    pos = "pos"
+    otro = "otro"
+
+
+class RazonAsesoria(str, Enum):
+    compras = "compras"
+    seguridad = "seguridad"
+    respaldos = "respaldos"
+    red = "red"
+    otro = "otro"
+
+
+ETIQUETAS_TIPO_EQUIPO: dict[TipoEquipoComputo, str] = {
+    TipoEquipoComputo.laptop: "Laptop",
+    TipoEquipoComputo.desktop: "Escritorio",
+    TipoEquipoComputo.impresora: "Impresora",
+    TipoEquipoComputo.red: "Red",
+    TipoEquipoComputo.otro: "Otro",
+}
+
+
+ETIQUETAS_MODALIDAD: dict[ModalidadServicio, str] = {
+    ModalidadServicio.en_sitio: "En sitio",
+    ModalidadServicio.remoto: "Remoto",
+}
+
+
+ETIQUETAS_SINTOMA: dict[SintomaSolicitud, str] = {
+    SintomaSolicitud.no_enciende: "No enciende",
+    SintomaSolicitud.lento: "Va lento",
+    SintomaSolicitud.sin_internet: "No hay internet",
+    SintomaSolicitud.error_pantalla: "Error en pantalla",
+    SintomaSolicitud.virus: "Virus o amenaza",
+    SintomaSolicitud.no_seguro: "No estoy seguro",
+}
+
+ETIQUETAS_INTENCION: dict[IntencionSolicitud, str] = {
+    IntencionSolicitud.arreglar: "Que lo revisen y lo dejen funcionando",
+    IntencionSolicitud.diagnosticar: "Solo diagnóstico",
+    IntencionSolicitud.instalar: "Instalar o configurar algo nuevo",
+    IntencionSolicitud.asesoria: "Asesoría",
+}
+
+TEXTOS_INTENCION: dict[IntencionSolicitud, str] = {
+    IntencionSolicitud.arreglar: "Hay un equipo o un sistema que ya no trabaja bien.",
+    IntencionSolicitud.diagnosticar: "Que me digan qué tiene, sin compromiso de reparación.",
+    IntencionSolicitud.instalar: "Aún no está; red, cámaras, Windows, punto de venta, etc.",
+    IntencionSolicitud.asesoria: "Orientación (qué comprar, cómo dejar la red o los respaldos). Sin visita de reparación.",
+}
+
+ETIQUETAS_RAZON_INSTALAR: dict[RazonInstalar, str] = {
+    RazonInstalar.red: "Red",
+    RazonInstalar.camaras: "Cámaras",
+    RazonInstalar.software: "Software",
+    RazonInstalar.pos: "Punto de venta",
+    RazonInstalar.otro: "Otra instalación",
+}
+
+ETIQUETAS_RAZON_ASESORIA: dict[RazonAsesoria, str] = {
+    RazonAsesoria.compras: "Compras",
+    RazonAsesoria.seguridad: "Seguridad",
+    RazonAsesoria.respaldos: "Respaldos",
+    RazonAsesoria.red: "Red",
+    RazonAsesoria.otro: "Otra asesoría",
+}
+
+PLAZOS_INICIO_HORAS = (24, 48, 72)
+
+
 class EstadoSolicitud(str, Enum):
     abierta = "abierta"
     asignada = "asignada"
@@ -57,9 +165,37 @@ class EstadoServicio(str, Enum):
 
 
 class TipoHistorial(str, Enum):
+    diagnostico = "diagnostico"
     mantenimiento = "mantenimiento"
     cambio_de_pieza = "cambio_de_pieza"
+    instalacion = "instalacion"
+    asesoria = "asesoria"
     otro_servicio = "otro_servicio"
+
+
+ETIQUETAS_TIPO_HISTORIAL: dict[TipoHistorial, str] = {
+    TipoHistorial.diagnostico: "Diagnóstico",
+    TipoHistorial.mantenimiento: "Mantenimiento",
+    TipoHistorial.cambio_de_pieza: "Cambio de pieza",
+    TipoHistorial.instalacion: "Instalación",
+    TipoHistorial.asesoria: "Asesoría",
+    TipoHistorial.otro_servicio: "Otro servicio",
+}
+
+
+def etiqueta_tipo_historial(tipo: TipoHistorial | str) -> str:
+    clave = TipoHistorial(tipo) if not isinstance(tipo, TipoHistorial) else tipo
+    return ETIQUETAS_TIPO_HISTORIAL[clave]
+
+
+def tipo_informe_sugerido(intencion: str | None) -> TipoHistorial:
+    if intencion == IntencionSolicitud.diagnosticar.value or intencion == IntencionSolicitud.diagnosticar:
+        return TipoHistorial.diagnostico
+    if intencion == IntencionSolicitud.instalar.value or intencion == IntencionSolicitud.instalar:
+        return TipoHistorial.instalacion
+    if intencion == IntencionSolicitud.asesoria.value or intencion == IntencionSolicitud.asesoria:
+        return TipoHistorial.asesoria
+    return TipoHistorial.mantenimiento
 
 
 class LadoCalificacion(str, Enum):
