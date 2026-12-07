@@ -1,0 +1,52 @@
+{
+  "rol": "proveedor",
+  "path": "/api/v1/proveedor/perfil",
+  "status": 200,
+  "body": {
+    "perfil_proveedor_id": "62672179-fefd-41a6-859c-0b11ed55a6f2",
+    "nombre_comercial": "Nortec Sistemas",
+    "descripcion": "Soporte a PyMEs en Tijuana: redes de oficina, PCs de escritorio y servidores chicos. Atención en sitio de lunes a sábado.",
+    "intenciones": [
+      "arreglar",
+      "diagnosticar",
+      "instalar"
+    ],
+    "razones": [
+      {
+        "intencion": "arreglar",
+        "codigo": "no_enciende",
+        "etiqueta_intencion": "Que lo revisen y lo dejen funcionando",
+        "etiqueta_razon": "No enciende"
+      },
+      {
+        "intencion": "arreglar",
+        "codigo": "no_seguro",
+        "etiqueta_intencion": "Que lo revisen y lo dejen funcionando",
+        "etiqueta_razon": "No estoy seguro"
+      },
+      {
+        "intencion": "arreglar",
+        "codigo": "sin_internet",
+        "etiqueta_intencion": "Que lo revisen y lo dejen funcionando",
+        "etiqueta_razon": "No hay internet"
+      },
+      {
+        "intencion": "diagnosticar",
+        "codigo": "sin_internet",
+        "etiqueta_intencion": "Solo diagnóstico",
+        "etiqueta_razon": "No hay internet"
+      },
+      {
+        "intencion": "instalar",
+        "codigo": "red",
+        "etiqueta_intencion": "Instalar o configurar algo nuevo",
+        "etiqueta_razon": "Red"
+      }
+    ],
+    "categorias_derivadas": [
+      "Hardware",
+      "Redes",
+      "Soporte técnico"
+    ]
+  }
+}

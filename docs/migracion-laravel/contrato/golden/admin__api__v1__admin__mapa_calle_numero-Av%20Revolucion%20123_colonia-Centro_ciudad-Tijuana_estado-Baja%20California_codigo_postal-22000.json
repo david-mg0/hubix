@@ -1,0 +1,15 @@
+{
+  "rol": "admin",
+  "path": "/api/v1/admin/mapa?calle_numero=Av%20Revolucion%20123&colonia=Centro&ciudad=Tijuana&estado=Baja%20California&codigo_postal=22000",
+  "status": 200,
+  "body": {
+    "latitud": 32.5286812,
+    "longitud": -117.0362841,
+    "etiqueta": "Avenida Revolución, Zona Centro, Del. Centro, Tijuana, Municipio de Tijuana, Baja California, 22000, México",
+    "mapa_url": "https://www.openstreetmap.org/?mlat=32.5286812&mlon=-117.0362841#map=17/32.5286812/-117.0362841",
+    "tesela_url": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "atribucion": "© OpenStreetMap contributors",
+    "estado": "enviado",
+    "detalle": "geocodificado"
+  }
+}

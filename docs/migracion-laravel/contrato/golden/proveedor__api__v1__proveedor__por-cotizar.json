@@ -1,0 +1,145 @@
+{
+  "rol": "proveedor",
+  "path": "/api/v1/proveedor/por-cotizar",
+  "status": 200,
+  "body": [
+    {
+      "id": "717894b0-f2c2-4cf3-b634-5195c71a61fc",
+      "titulo": "Formatear las PCs del aula de cómputo",
+      "descripcion": "Son doce HP ProDesk del aula. Pedimos Windows 11 Education, Office y el software de Cisco Packet Tracer. Quisiéramos dejar dos de muestra primero (aula 01 y 02).",
+      "categoria_id": "3cb1f55e-fe07-4be2-b804-b4fc5487cab8",
+      "categoria": "Software",
+      "estado": "abierta",
+      "datos_cerrados": true,
+      "creado_en": "2026-12-07T00:18:36.041449Z",
+      "ubicacion": {
+        "id": "dc3bb16c-4d6b-487a-a85d-78f7bfb05c33",
+        "calle_numero": "Blvd. Díaz Ordaz 15400 local 12",
+        "colonia": "La Mesa",
+        "ciudad": "Tijuana",
+        "estado": "Baja California",
+        "codigo_postal": "22650",
+        "latitud": 32.5024,
+        "longitud": -116.9782
+      },
+      "equipos": [
+        {
+          "id": "d957857b-e55b-4492-bbf5-43fcc1f450e1",
+          "perfil_cliente_id": "54ed1acb-85fb-4ce2-8db9-4cceb7831325",
+          "nombre": "PC aula 01",
+          "tipo": "desktop",
+          "marca": "HP",
+          "modelo": "ProDesk 400 G9",
+          "estado": "en_mantenimiento"
+        },
+        {
+          "id": "712d1567-e9f5-447b-8a1a-8b91cffbe1dd",
+          "perfil_cliente_id": "54ed1acb-85fb-4ce2-8db9-4cceb7831325",
+          "nombre": "PC aula 02",
+          "tipo": "desktop",
+          "marca": "HP",
+          "modelo": "ProDesk 400 G9",
+          "estado": "en_mantenimiento"
+        }
+      ],
+      "clasificacion_pendiente": false,
+      "intencion": "instalar",
+      "sintoma": "software",
+      "fotos": [],
+      "sin_cobertura": false,
+      "participacion_estado": "cotizada",
+      "aceptada_en": "2026-12-07T00:19:01.537252Z",
+      "costo_mxn": "9200.00",
+      "cubre": false
+    },
+    {
+      "id": "36b67fbf-af53-4036-8fca-c5717b47d740",
+      "titulo": "Instalar Windows y el sistema de almacén en Mexicali",
+      "descripcion": "Son dos HP ProDesk de caja en el Centro Cívico. Pedimos formateo, Windows 11 y dejar el sistema de almacén (Aspel SAE) con la impresora Brother del mostrador.",
+      "categoria_id": "3cb1f55e-fe07-4be2-b804-b4fc5487cab8",
+      "categoria": "Software",
+      "estado": "abierta",
+      "datos_cerrados": true,
+      "creado_en": "2026-12-07T00:18:36.041449Z",
+      "ubicacion": {
+        "id": "06473a86-99b0-4273-83c4-67dc231a35b8",
+        "calle_numero": "Av. Francisco L. Montejano 1080",
+        "colonia": "Centro Cívico",
+        "ciudad": "Mexicali",
+        "estado": "Baja California",
+        "codigo_postal": "21000",
+        "latitud": 32.6245,
+        "longitud": -115.4523
+      },
+      "equipos": [
+        {
+          "id": "ee9a22db-e69f-4b43-b7ea-fa872fb71b33",
+          "perfil_cliente_id": "27be085b-39b8-439a-9563-a3e5ef0ad907",
+          "nombre": "HP ProDesk 400 G9 (caja 1)",
+          "tipo": "desktop",
+          "marca": "HP",
+          "modelo": "ProDesk 400 G9",
+          "estado": "en_mantenimiento"
+        },
+        {
+          "id": "5fd73584-10f6-4df5-80ce-7ff5a9914de7",
+          "perfil_cliente_id": "27be085b-39b8-439a-9563-a3e5ef0ad907",
+          "nombre": "HP ProDesk 400 G9 (caja 2)",
+          "tipo": "desktop",
+          "marca": "HP",
+          "modelo": "ProDesk 400 G9",
+          "estado": "en_mantenimiento"
+        }
+      ],
+      "clasificacion_pendiente": false,
+      "intencion": "instalar",
+      "sintoma": "software",
+      "fotos": [],
+      "sin_cobertura": false,
+      "participacion_estado": "cotizada",
+      "aceptada_en": "2026-12-07T00:19:01.490729Z",
+      "costo_mxn": "4800.00",
+      "cubre": false
+    },
+    {
+      "id": "9113beaa-fad1-43da-8c67-ffd56c198d64",
+      "titulo": "Laptop del almacén no enciende",
+      "descripcion": "Es una Dell Latitude 5540. El viernes hubo un corte de luz y desde entonces no da señal, ni siquiera el LED de carga. La necesitamos para el inventario del lunes.",
+      "categoria_id": "0812bbe1-bacb-4fd6-84e2-995ff0005a61",
+      "categoria": "Hardware",
+      "estado": "abierta",
+      "datos_cerrados": true,
+      "creado_en": "2026-12-07T00:18:36.041449Z",
+      "ubicacion": {
+        "id": "7bb051eb-e432-4d8d-a028-320524e09e66",
+        "calle_numero": "Paseo Pedregal 220-B",
+        "colonia": "Playas de Tijuana",
+        "ciudad": "Tijuana",
+        "estado": "Baja California",
+        "codigo_postal": "22504",
+        "latitud": 32.5305,
+        "longitud": -117.1173
+      },
+      "equipos": [
+        {
+          "id": "47250849-200c-4d97-8cb0-d8f770b54cf1",
+          "perfil_cliente_id": "22ed7119-c30c-4e0b-842a-704d0ce763cb",
+          "nombre": "Dell Latitude 5540 (almacén)",
+          "tipo": "laptop",
+          "marca": "Dell",
+          "modelo": "Latitude 5540",
+          "estado": "en_mantenimiento"
+        }
+      ],
+      "clasificacion_pendiente": false,
+      "intencion": "arreglar",
+      "sintoma": "no_enciende",
+      "fotos": [],
+      "sin_cobertura": false,
+      "participacion_estado": "cotizada",
+      "aceptada_en": "2026-12-07T00:18:54.395549Z",
+      "costo_mxn": "1850.00",
+      "cubre": true
+    }
+  ]
+}

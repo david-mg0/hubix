@@ -1,0 +1,88 @@
+{
+  "rol": "cliente",
+  "path": "/api/v1/equipos",
+  "status": 200,
+  "body": [
+    {
+      "id": "47250849-200c-4d97-8cb0-d8f770b54cf1",
+      "perfil_cliente_id": "22ed7119-c30c-4e0b-842a-704d0ce763cb",
+      "nombre": "Dell Latitude 5540 (almacén)",
+      "tipo": "laptop",
+      "marca": "Dell",
+      "modelo": "Latitude 5540",
+      "estado": "en_mantenimiento"
+    },
+    {
+      "id": "ec7be703-03b3-4d3d-8371-e5b3243062c0",
+      "perfil_cliente_id": "22ed7119-c30c-4e0b-842a-704d0ce763cb",
+      "nombre": "Dell OptiPlex (diseño de menú)",
+      "tipo": "desktop",
+      "marca": "Dell",
+      "modelo": "OptiPlex 3090",
+      "estado": "activo"
+    },
+    {
+      "id": "b8b641d6-9dfe-4d20-a947-d2aff70f374a",
+      "perfil_cliente_id": "22ed7119-c30c-4e0b-842a-704d0ce763cb",
+      "nombre": "HP Pavilion 15-eh (café Rosarito)",
+      "tipo": "laptop",
+      "marca": "HP",
+      "modelo": "Pavilion 15-eh",
+      "estado": "en_mantenimiento"
+    },
+    {
+      "id": "36d05c47-ef5f-414f-8fc8-12c7a67d1c2a",
+      "perfil_cliente_id": "22ed7119-c30c-4e0b-842a-704d0ce763cb",
+      "nombre": "HP ProDesk caja 2 (Playas)",
+      "tipo": "desktop",
+      "marca": "HP",
+      "modelo": "ProDesk 400 G9",
+      "estado": "en_mantenimiento"
+    },
+    {
+      "id": "37e15811-c43d-466c-bed1-6d8d7c04e381",
+      "perfil_cliente_id": "22ed7119-c30c-4e0b-842a-704d0ce763cb",
+      "nombre": "Impresora Brother HL-L2460DW",
+      "tipo": "impresora",
+      "marca": "Brother",
+      "modelo": "HL-L2460DW",
+      "estado": "en_mantenimiento"
+    },
+    {
+      "id": "db13ed6c-9618-499e-a444-1443113f90f8",
+      "perfil_cliente_id": "22ed7119-c30c-4e0b-842a-704d0ce763cb",
+      "nombre": "iPad de mostrador (9ª gen)",
+      "tipo": "otro",
+      "marca": "Apple",
+      "modelo": "iPad 9ª gen",
+      "estado": "en_mantenimiento"
+    },
+    {
+      "id": "6e1a61ff-c95d-4b63-812c-ce4089902b12",
+      "perfil_cliente_id": "22ed7119-c30c-4e0b-842a-704d0ce763cb",
+      "nombre": "MacBook Air 13\" M2",
+      "tipo": "laptop",
+      "marca": "Apple",
+      "modelo": "MacBook Air 13\" M2",
+      "estado": "activo"
+    },
+    {
+      "id": "a0915e5b-b687-46b9-92db-53dc00f1503f",
+      "perfil_cliente_id": "22ed7119-c30c-4e0b-842a-704d0ce763cb",
+      "nombre": "NAS Synology DS223 (café)",
+      "tipo": "red",
+      "marca": "Synology",
+      "modelo": "DS223",
+      "estado": "activo"
+    },
+    {
+      "id": "92c833af-f5d5-40e8-97c3-a1d6bd5d37b5",
+      "perfil_cliente_id": "22ed7119-c30c-4e0b-842a-704d0ce763cb",
+      "nombre": "Switch TP-Link 8 puertos (recepción)",
+      "tipo": "red",
+      "marca": "TP-Link",
+      "modelo": "TL-SG108",
+      "estado": "en_mantenimiento"
+    }
+  ]
+}

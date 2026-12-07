@@ -1,0 +1,10 @@
+{
+  "rol": "proveedor",
+  "path": "/api/v1/proveedor/categorias",
+  "status": 200,
+  "body": [
+    "Hardware",
+    "Redes",
+    "Soporte técnico"
+  ]
+}

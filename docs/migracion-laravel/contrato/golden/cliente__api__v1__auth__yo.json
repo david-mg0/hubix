@@ -1,0 +1,15 @@
+{
+  "rol": "cliente",
+  "path": "/api/v1/auth/yo",
+  "status": 200,
+  "body": {
+    "id": "aeaf0529-6834-4fa0-8634-5bc10823e7ce",
+    "nombre": "Daniela Camacho",
+    "correo": "cliente@example.com",
+    "telefono": "6641854321",
+    "tipo_cuenta": "cliente",
+    "funcion": null,
+    "perfil_cliente_id": "22ed7119-c30c-4e0b-842a-704d0ce763cb",
+    "perfil_proveedor_id": null
+  }
+}

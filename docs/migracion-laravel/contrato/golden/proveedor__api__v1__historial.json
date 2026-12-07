@@ -1,0 +1,251 @@
+{
+  "rol": "proveedor",
+  "path": "/api/v1/historial",
+  "status": 200,
+  "body": [
+    {
+      "servicio_id": "8d84f1ae-b8c9-4551-ad4b-d3873177dca2",
+      "solicitud_id": "c52e2f44-0b60-45f7-b5dd-7a32b22ecb99",
+      "titulo": "Formatear e instalar Windows 11 en caja 2",
+      "estado": "en_curso",
+      "perfil_proveedor_id": "62672179-fefd-41a6-859c-0b11ed55a6f2",
+      "costo_mxn": "2200.00",
+      "creado_en": "2026-12-07T00:18:36.041449Z",
+      "informe": null,
+      "cliente": "Daniela Camacho",
+      "proveedor": "Nortec Sistemas",
+      "tecnico": "Gerardo Núñez",
+      "categoria": "Software",
+      "equipos": [
+        {
+          "id": "36d05c47-ef5f-414f-8fc8-12c7a67d1c2a",
+          "perfil_cliente_id": "22ed7119-c30c-4e0b-842a-704d0ce763cb",
+          "nombre": "HP ProDesk caja 2 (Playas)",
+          "tipo": "desktop",
+          "marca": "HP",
+          "modelo": "ProDesk 400 G9",
+          "estado": "en_mantenimiento"
+        }
+      ]
+    },
+    {
+      "servicio_id": "a774ef15-c63d-46f6-8ac7-030b75b5171d",
+      "solicitud_id": "8272e5a6-7df7-4bb3-86b3-a831259b23c0",
+      "titulo": "Limpieza y respaldo del NAS de la oficina",
+      "estado": "cerrado",
+      "perfil_proveedor_id": "62672179-fefd-41a6-859c-0b11ed55a6f2",
+      "costo_mxn": "1600.00",
+      "creado_en": "2026-12-07T00:18:36.041449Z",
+      "informe": {
+        "id": "1fc052ff-9431-40fb-8d15-af96cb5c29ca",
+        "servicio_id": "a774ef15-c63d-46f6-8ac7-030b75b5171d",
+        "tecnico_usuario_id": "d4ee2857-4232-42b3-8733-aefe7adc5aac",
+        "descripcion": "Se reparó el volumen 1 (se había desmontado tras un apagón). SMART de ambos Seagate IronWolf: saludable. Respaldo de 412 GB a disco WD 2 TB. Se dejó el NAS accesible por SMB y se explicó el apagado correcto.",
+        "tipo": "mantenimiento",
+        "detalle_pieza": null,
+        "fecha": "2026-12-07T00:18:54.437884Z",
+        "fotos": [],
+        "equipos": []
+      },
+      "cliente": "Daniela Camacho",
+      "proveedor": "Nortec Sistemas",
+      "tecnico": "Gerardo Núñez",
+      "categoria": "Soporte técnico",
+      "equipos": [
+        {
+          "id": "a0915e5b-b687-46b9-92db-53dc00f1503f",
+          "perfil_cliente_id": "22ed7119-c30c-4e0b-842a-704d0ce763cb",
+          "nombre": "NAS Synology DS223 (café)",
+          "tipo": "red",
+          "marca": "Synology",
+          "modelo": "DS223",
+          "estado": "activo"
+        }
+      ]
+    },
+    {
+      "servicio_id": "f958c04d-5d79-48c5-a3d6-a135d6f533e8",
+      "solicitud_id": "397bad69-db31-4705-a778-25d28576b840",
+      "titulo": "Cambio de fuente en la PC de diseño",
+      "estado": "cerrado",
+      "perfil_proveedor_id": "62672179-fefd-41a6-859c-0b11ed55a6f2",
+      "costo_mxn": "2450.00",
+      "creado_en": "2026-12-07T00:18:36.041449Z",
+      "informe": {
+        "id": "79377251-537a-4bb1-8716-22288fd6eb40",
+        "servicio_id": "f958c04d-5d79-48c5-a3d6-a135d6f533e8",
+        "tecnico_usuario_id": "d4ee2857-4232-42b3-8733-aefe7adc5aac",
+        "descripcion": "Se sustituyó la fuente original (capacitores hinchados). El equipo encendió a la primera. Prueba de 40 minutos con Photoshop y Chrome: temperaturas normales, no se apagó. Se dejó el empaque de la pieza por si hay garantía.",
+        "tipo": "cambio_de_pieza",
+        "detalle_pieza": "Fuente EVGA 500 W 80 Plus White, P/N 100-W1-0500-KR",
+        "fecha": "2026-12-07T00:18:54.456887Z",
+        "fotos": [],
+        "equipos": []
+      },
+      "cliente": "Daniela Camacho",
+      "proveedor": "Nortec Sistemas",
+      "tecnico": "Gerardo Núñez",
+      "categoria": "Hardware",
+      "equipos": [
+        {
+          "id": "ec7be703-03b3-4d3d-8371-e5b3243062c0",
+          "perfil_cliente_id": "22ed7119-c30c-4e0b-842a-704d0ce763cb",
+          "nombre": "Dell OptiPlex (diseño de menú)",
+          "tipo": "desktop",
+          "marca": "Dell",
+          "modelo": "OptiPlex 3090",
+          "estado": "activo"
+        }
+      ]
+    },
+    {
+      "servicio_id": "6cb88532-ff12-4cdf-9599-808ca8c6f6f1",
+      "solicitud_id": "e7dffc04-557e-4a97-b8a8-56564e393e83",
+      "titulo": "Instalar repetidor Wi-Fi en la bodega de Otay",
+      "estado": "cancelado",
+      "perfil_proveedor_id": "62672179-fefd-41a6-859c-0b11ed55a6f2",
+      "costo_mxn": "3100.00",
+      "creado_en": "2026-12-07T00:18:36.041449Z",
+      "informe": null,
+      "cliente": "Daniela Camacho",
+      "proveedor": "Nortec Sistemas",
+      "tecnico": "Gerardo Núñez",
+      "categoria": "Redes",
+      "equipos": []
+    },
+    {
+      "servicio_id": "10bf4478-8966-4f9a-99aa-8ab8b96e6335",
+      "solicitud_id": "f7e15894-4606-4feb-8a86-ce77640cce47",
+      "titulo": "La impresora del mostrador sigue sacando hojas en blanco",
+      "estado": "pendiente",
+      "perfil_proveedor_id": "62672179-fefd-41a6-859c-0b11ed55a6f2",
+      "costo_mxn": "950.00",
+      "creado_en": "2026-12-07T00:18:36.041449Z",
+      "informe": null,
+      "cliente": "Daniela Camacho",
+      "proveedor": "Nortec Sistemas",
+      "tecnico": "Gerardo Núñez",
+      "categoria": "Soporte técnico",
+      "equipos": [
+        {
+          "id": "37e15811-c43d-466c-bed1-6d8d7c04e381",
+          "perfil_cliente_id": "22ed7119-c30c-4e0b-842a-704d0ce763cb",
+          "nombre": "Impresora Brother HL-L2460DW",
+          "tipo": "impresora",
+          "marca": "Brother",
+          "modelo": "HL-L2460DW",
+          "estado": "en_mantenimiento"
+        }
+      ]
+    },
+    {
+      "servicio_id": "e8054295-a08e-4796-9a7b-1457a21689e1",
+      "solicitud_id": "601b4eae-7fef-41e7-83e1-936a2d6ad544",
+      "titulo": "No se presentó el técnico el martes en Playas",
+      "estado": "pendiente",
+      "perfil_proveedor_id": "62672179-fefd-41a6-859c-0b11ed55a6f2",
+      "costo_mxn": "1400.00",
+      "creado_en": "2026-12-07T00:18:36.041449Z",
+      "informe": null,
+      "cliente": "Daniela Camacho",
+      "proveedor": "Nortec Sistemas",
+      "tecnico": "Gerardo Núñez",
+      "categoria": "Redes",
+      "equipos": [
+        {
+          "id": "92c833af-f5d5-40e8-97c3-a1d6bd5d37b5",
+          "perfil_cliente_id": "22ed7119-c30c-4e0b-842a-704d0ce763cb",
+          "nombre": "Switch TP-Link 8 puertos (recepción)",
+          "tipo": "red",
+          "marca": "TP-Link",
+          "modelo": "TL-SG108",
+          "estado": "en_mantenimiento"
+        }
+      ]
+    },
+    {
+      "servicio_id": "6eecbd91-8d0c-4be1-8aac-e9ec1b7b1cd2",
+      "solicitud_id": "ae5a796b-0dfc-4ed3-98a7-761fb931924b",
+      "titulo": "Revisión de cámaras en el estacionamiento",
+      "estado": "pendiente_informe",
+      "perfil_proveedor_id": "62672179-fefd-41a6-859c-0b11ed55a6f2",
+      "costo_mxn": "1800.00",
+      "creado_en": "2026-12-07T00:18:36.041449Z",
+      "informe": null,
+      "cliente": "Daniela Camacho",
+      "proveedor": "Nortec Sistemas",
+      "tecnico": "Gerardo Núñez",
+      "categoria": "Ciberseguridad",
+      "equipos": []
+    },
+    {
+      "servicio_id": "80ac906e-039f-45be-be84-98572f57cac0",
+      "solicitud_id": "48cf86d4-9bf2-4e93-956f-b1fbb4b3fd1a",
+      "titulo": "Montaje de rack y UPS en Distribuidora del Pacífico",
+      "estado": "cerrado",
+      "perfil_proveedor_id": "62672179-fefd-41a6-859c-0b11ed55a6f2",
+      "costo_mxn": "28600.00",
+      "creado_en": "2026-12-07T00:18:36.041449Z",
+      "informe": {
+        "id": "af26d82f-f629-4f20-926d-3a0d067e8b6f",
+        "servicio_id": "80ac906e-039f-45be-be84-98572f57cac0",
+        "tecnico_usuario_id": "d4ee2857-4232-42b3-8733-aefe7adc5aac",
+        "descripcion": "Se ancló el rack, se subió el T150 y el switch. El UPS sostuvo 18 minutos en prueba. Etiquetado de 12 puntos. El AP U6-Lite quedó a 2.4 m del techo de almacén.",
+        "tipo": "instalacion",
+        "detalle_pieza": null,
+        "fecha": "2026-12-07T00:19:01.581773Z",
+        "fotos": [],
+        "equipos": []
+      },
+      "cliente": "Distribuidora del Pacífico",
+      "proveedor": "Nortec Sistemas",
+      "tecnico": "Gerardo Núñez",
+      "categoria": "Redes",
+      "equipos": [
+        {
+          "id": "7b6da2bc-5a43-4fe0-ba9f-c9b188290163",
+          "perfil_cliente_id": "27be085b-39b8-439a-9563-a3e5ef0ad907",
+          "nombre": "Access Point Ubiquiti U6-Lite",
+          "tipo": "red",
+          "marca": "Ubiquiti",
+          "modelo": "U6-Lite",
+          "estado": "en_mantenimiento"
+        },
+        {
+          "id": "fdf31b97-ad9b-48cb-bad9-520bf1cede63",
+          "perfil_cliente_id": "27be085b-39b8-439a-9563-a3e5ef0ad907",
+          "nombre": "Servidor Dell PowerEdge T150",
+          "tipo": "desktop",
+          "marca": "Dell",
+          "modelo": "PowerEdge T150",
+          "estado": "activo"
+        }
+      ]
+    },
+    {
+      "servicio_id": "f1786f49-d896-4752-8fcb-0bf59891c796",
+      "solicitud_id": "4e5d58a8-de88-435f-9dd1-fe2a4601c9e0",
+      "titulo": "El NAS del cuarto frío da alarma SMART",
+      "estado": "en_curso",
+      "perfil_proveedor_id": "62672179-fefd-41a6-859c-0b11ed55a6f2",
+      "costo_mxn": "4700.00",
+      "creado_en": "2026-12-07T00:18:36.041449Z",
+      "informe": null,
+      "cliente": "Bodega Fría del Este",
+      "proveedor": "Nortec Sistemas",
+      "tecnico": "Gerardo Núñez",
+      "categoria": "Hardware",
+      "equipos": [
+        {
+          "id": "89ccf310-bb47-4098-94f2-7d5180b78aba",
+          "perfil_cliente_id": "f7aac65d-f15c-49d9-80b2-578ae5eda8c7",
+          "nombre": "NAS Synology DS423 (cuarto frío)",
+          "tipo": "red",
+          "marca": "Synology",
+          "modelo": "DS423",
+          "estado": "en_mantenimiento"
+        }
+      ]
+    }
+  ]
+}

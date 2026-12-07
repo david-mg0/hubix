@@ -1,0 +1,209 @@
+{
+  "rol": "admin",
+  "path": "/api/v1/sintomas",
+  "status": 200,
+  "body": {
+    "intenciones": [
+      {
+        "valor": "arreglar",
+        "etiqueta": "Que lo revisen y lo dejen funcionando",
+        "texto": "Hay un equipo o un sistema que ya no trabaja bien."
+      },
+      {
+        "valor": "diagnosticar",
+        "etiqueta": "Solo diagnóstico",
+        "texto": "Que me digan qué tiene, sin compromiso de reparación."
+      },
+      {
+        "valor": "instalar",
+        "etiqueta": "Instalar o configurar algo nuevo",
+        "texto": "Aún no está; red, cámaras, Windows, punto de venta, etc."
+      },
+      {
+        "valor": "asesoria",
+        "etiqueta": "Asesoría",
+        "texto": "Orientación (qué comprar, cómo dejar la red o los respaldos). Sin visita de reparación."
+      }
+    ],
+    "sintomas": [
+      {
+        "valor": "no_enciende",
+        "etiqueta": "No enciende",
+        "categoria": "Hardware",
+        "ejemplo": "No da imagen, no responde el botón o se apaga solo."
+      },
+      {
+        "valor": "lento",
+        "etiqueta": "Va lento",
+        "categoria": "Software",
+        "ejemplo": "Tarda en abrir programas o se congela."
+      },
+      {
+        "valor": "sin_internet",
+        "etiqueta": "No hay internet",
+        "categoria": "Redes",
+        "ejemplo": "No carga páginas, el Wi-Fi no aparece o el cable no da red."
+      },
+      {
+        "valor": "error_pantalla",
+        "etiqueta": "Error en pantalla",
+        "categoria": "Software",
+        "ejemplo": "Un recuadro de error, pantalla azul o la app no abre."
+      },
+      {
+        "valor": "virus",
+        "etiqueta": "Virus o amenaza",
+        "categoria": "Ciberseguridad",
+        "ejemplo": "Aviso de amenaza, anuncios raros o archivos cifrados."
+      },
+      {
+        "valor": "no_seguro",
+        "etiqueta": "No estoy seguro",
+        "categoria": "Soporte técnico",
+        "ejemplo": "Publicamos en soporte técnico y el proveedor ve que falta clasificar."
+      }
+    ],
+    "razones": {
+      "arreglar": [
+        {
+          "valor": "no_enciende",
+          "etiqueta": "No enciende",
+          "categoria": "Hardware",
+          "ejemplo": "No da imagen, no responde el botón o se apaga solo."
+        },
+        {
+          "valor": "lento",
+          "etiqueta": "Va lento",
+          "categoria": "Software",
+          "ejemplo": "Tarda en abrir programas o se congela."
+        },
+        {
+          "valor": "sin_internet",
+          "etiqueta": "No hay internet",
+          "categoria": "Redes",
+          "ejemplo": "No carga páginas, el Wi-Fi no aparece o el cable no da red."
+        },
+        {
+          "valor": "error_pantalla",
+          "etiqueta": "Error en pantalla",
+          "categoria": "Software",
+          "ejemplo": "Un recuadro de error, pantalla azul o la app no abre."
+        },
+        {
+          "valor": "virus",
+          "etiqueta": "Virus o amenaza",
+          "categoria": "Ciberseguridad",
+          "ejemplo": "Aviso de amenaza, anuncios raros o archivos cifrados."
+        },
+        {
+          "valor": "no_seguro",
+          "etiqueta": "No estoy seguro",
+          "categoria": "Soporte técnico",
+          "ejemplo": "Publicamos en soporte técnico y el proveedor ve que falta clasificar."
+        }
+      ],
+      "diagnosticar": [
+        {
+          "valor": "no_enciende",
+          "etiqueta": "No enciende",
+          "categoria": "Hardware",
+          "ejemplo": "No da imagen, no responde el botón o se apaga solo."
+        },
+        {
+          "valor": "lento",
+          "etiqueta": "Va lento",
+          "categoria": "Software",
+          "ejemplo": "Tarda en abrir programas o se congela."
+        },
+        {
+          "valor": "sin_internet",
+          "etiqueta": "No hay internet",
+          "categoria": "Redes",
+          "ejemplo": "No carga páginas, el Wi-Fi no aparece o el cable no da red."
+        },
+        {
+          "valor": "error_pantalla",
+          "etiqueta": "Error en pantalla",
+          "categoria": "Software",
+          "ejemplo": "Un recuadro de error, pantalla azul o la app no abre."
+        },
+        {
+          "valor": "virus",
+          "etiqueta": "Virus o amenaza",
+          "categoria": "Ciberseguridad",
+          "ejemplo": "Aviso de amenaza, anuncios raros o archivos cifrados."
+        },
+        {
+          "valor": "no_seguro",
+          "etiqueta": "No estoy seguro",
+          "categoria": "Soporte técnico",
+          "ejemplo": "Publicamos en soporte técnico y el proveedor ve que falta clasificar."
+        }
+      ],
+      "instalar": [
+        {
+          "valor": "red",
+          "etiqueta": "Red",
+          "categoria": "Redes",
+          "ejemplo": "Cableado, Wi-Fi, puntos de red."
+        },
+        {
+          "valor": "camaras",
+          "etiqueta": "Cámaras",
+          "categoria": "Redes",
+          "ejemplo": "Cámaras y grabación."
+        },
+        {
+          "valor": "software",
+          "etiqueta": "Software",
+          "categoria": "Software",
+          "ejemplo": "Windows, Office, sistema de oficina."
+        },
+        {
+          "valor": "pos",
+          "etiqueta": "Punto de venta",
+          "categoria": "Software",
+          "ejemplo": "Punto de venta o caja."
+        },
+        {
+          "valor": "otro",
+          "etiqueta": "Otra instalación",
+          "categoria": "Soporte técnico",
+          "ejemplo": "Otra instalación; el proveedor ve clasificación pendiente."
+        }
+      ],
+      "asesoria": [
+        {
+          "valor": "compras",
+          "etiqueta": "Compras",
+          "categoria": "Soporte técnico",
+          "ejemplo": "Qué equipo o licencia conviene."
+        },
+        {
+          "valor": "seguridad",
+          "etiqueta": "Seguridad",
+          "categoria": "Ciberseguridad",
+          "ejemplo": "Contraseñas, amenazas, endurecer."
+        },
+        {
+          "valor": "respaldos",
+          "etiqueta": "Respaldos",
+          "categoria": "Soporte técnico",
+          "ejemplo": "Copias y recuperación."
+        },
+        {
+          "valor": "red",
+          "etiqueta": "Red",
+          "categoria": "Redes",
+          "ejemplo": "Cómo dejar internet o Wi-Fi."
+        },
+        {
+          "valor": "otro",
+          "etiqueta": "Otra asesoría",
+          "categoria": "Soporte técnico",
+          "ejemplo": "Otra asesoría; el proveedor ve clasificación pendiente."
+        }
+      ]
+    }
+  }
+}

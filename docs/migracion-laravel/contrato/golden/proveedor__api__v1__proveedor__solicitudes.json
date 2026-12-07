@@ -1,0 +1,617 @@
+{
+  "rol": "proveedor",
+  "path": "/api/v1/proveedor/solicitudes",
+  "status": 200,
+  "body": {
+    "solicitudes": [
+      {
+        "id": "ee1ad3d9-fc8a-413e-95d9-fdda04cc7e4b",
+        "titulo": "Asesoría para comprar laptops del despacho",
+        "descripcion": "Queremos cambiar tres equipos del despacho. Pedimos orientación de qué laptop o licencia conviene; no hay visita de reparación ni aparato vinculado.",
+        "categoria_id": "a4bea911-0935-4402-b971-0fcaa1048801",
+        "categoria": "Soporte técnico",
+        "estado": "abierta",
+        "datos_cerrados": false,
+        "creado_en": "2026-12-07T00:18:36.041449Z",
+        "ubicacion": {
+          "id": "6c453022-4863-4a90-a812-15ca9b467b9e",
+          "calle_numero": "Paseo de los Héroes 9350 int. 4",
+          "colonia": "Zona Río",
+          "ciudad": "Tijuana",
+          "estado": "Baja California",
+          "codigo_postal": "22010",
+          "latitud": 32.5301,
+          "longitud": -117.0198
+        },
+        "equipos": [],
+        "clasificacion_pendiente": false,
+        "intencion": "asesoria",
+        "sintoma": "compras",
+        "fotos": [],
+        "sin_cobertura": false,
+        "participacion_estado": null,
+        "aceptada_en": null,
+        "costo_mxn": null,
+        "cubre": false
+      },
+      {
+        "id": "dc08b9de-329f-4de0-835a-5f9b5d2dcc83",
+        "titulo": "Instalar cableado de datos en el lobby del Hotel Mar",
+        "descripcion": "El lobby no tiene puntos de red para el check-in ni para el Wi-Fi de huéspedes. Pedimos tendido y configuración; aún no hay aparato vinculado.",
+        "categoria_id": "8bf9f085-59c7-4c6d-9975-20ddf69501dc",
+        "categoria": "Redes",
+        "estado": "abierta",
+        "datos_cerrados": false,
+        "creado_en": "2026-12-07T00:18:36.041449Z",
+        "ubicacion": {
+          "id": "2dbf3962-8d4b-45e9-938b-5466592090a6",
+          "calle_numero": "Blvd. Costero 1780",
+          "colonia": "Playitas",
+          "ciudad": "Ensenada",
+          "estado": "Baja California",
+          "codigo_postal": "22800",
+          "latitud": 31.8554,
+          "longitud": -116.6079
+        },
+        "equipos": [],
+        "clasificacion_pendiente": false,
+        "intencion": "instalar",
+        "sintoma": "red",
+        "fotos": [],
+        "sin_cobertura": false,
+        "participacion_estado": null,
+        "aceptada_en": null,
+        "costo_mxn": null,
+        "cubre": true
+      },
+      {
+        "id": "d3d4df2f-9636-4bdc-b816-94808a7429a0",
+        "titulo": "Instalar un repetidor en casa de Playas",
+        "descripcion": "En el cuarto de atrás no pega el Wi-Fi. Es una casa, no un negocio. Quiero un repetidor o un mesh barato.",
+        "categoria_id": "8bf9f085-59c7-4c6d-9975-20ddf69501dc",
+        "categoria": "Redes",
+        "estado": "abierta",
+        "datos_cerrados": true,
+        "creado_en": "2026-12-07T00:18:36.041449Z",
+        "ubicacion": {
+          "id": "727cedfd-da8e-4cfc-aeea-8519b8638c17",
+          "calle_numero": "Paseo Pedregal 220-B",
+          "colonia": "Playas de Tijuana",
+          "ciudad": "Tijuana",
+          "estado": "Baja California",
+          "codigo_postal": "22504",
+          "latitud": 32.5305,
+          "longitud": -117.1173
+        },
+        "equipos": [
+          {
+            "id": "4bf3eeb7-cae3-45ef-910c-933b57698ffd",
+            "perfil_cliente_id": "75ad0609-94bc-4baf-9d81-321f449fa713",
+            "nombre": "PC casa Miguel",
+            "tipo": "desktop",
+            "marca": "Dell",
+            "modelo": "Inspiron 3880",
+            "estado": "en_mantenimiento"
+          }
+        ],
+        "clasificacion_pendiente": false,
+        "intencion": "arreglar",
+        "sintoma": "sin_internet",
+        "fotos": [],
+        "sin_cobertura": false,
+        "participacion_estado": null,
+        "aceptada_en": null,
+        "costo_mxn": null,
+        "cubre": true
+      },
+      {
+        "id": "ce9a7b21-447d-4508-8a9e-d14a8c911476",
+        "titulo": "No estoy seguro qué le pasa a la laptop del consultorio",
+        "descripcion": "La ThinkBook del consultorio 1 a veces no enciende, a veces entra y se pone lenta. No sabemos si es hardware o Windows. Publicamos en soporte para que lo clasifiquen.",
+        "categoria_id": "a4bea911-0935-4402-b971-0fcaa1048801",
+        "categoria": "Soporte técnico",
+        "estado": "abierta",
+        "datos_cerrados": false,
+        "creado_en": "2026-12-07T00:18:36.041449Z",
+        "ubicacion": {
+          "id": "4ab74f6a-1201-4461-bcde-257b3942e1b2",
+          "calle_numero": "Blvd. Agua Caliente 10450",
+          "colonia": "Hipódromo",
+          "ciudad": "Tijuana",
+          "estado": "Baja California",
+          "codigo_postal": "22020",
+          "latitud": 32.5098,
+          "longitud": -117.0094
+        },
+        "equipos": [
+          {
+            "id": "5b631a9c-9b14-499e-9c21-abd381ebbfc1",
+            "perfil_cliente_id": "e49c35c1-6154-41fc-8513-567e97fc1f14",
+            "nombre": "Laptop consultorio 1",
+            "tipo": "laptop",
+            "marca": "Lenovo",
+            "modelo": "ThinkBook 15",
+            "estado": "en_mantenimiento"
+          }
+        ],
+        "clasificacion_pendiente": true,
+        "intencion": "arreglar",
+        "sintoma": "no_seguro",
+        "fotos": [],
+        "sin_cobertura": false,
+        "participacion_estado": null,
+        "aceptada_en": null,
+        "costo_mxn": null,
+        "cubre": true
+      },
+      {
+        "id": "ce678fe4-b325-46af-98b9-a11003ae59fc",
+        "titulo": "El escáner de refacciones tira error en pantalla",
+        "descripcion": "El Honeywell pita y en la PC sale un recuadro de 'dispositivo USB no reconocido'. Probamos en otra USB y igual. El catálogo no se puede buscar por código.",
+        "categoria_id": "0812bbe1-bacb-4fd6-84e2-995ff0005a61",
+        "categoria": "Hardware",
+        "estado": "abierta",
+        "datos_cerrados": false,
+        "creado_en": "2026-12-07T00:18:36.041449Z",
+        "ubicacion": {
+          "id": "4b42c2bc-d3bd-4132-90d5-19506227a997",
+          "calle_numero": "Blvd. Héctor Terán Terán 2100",
+          "colonia": "Industrial",
+          "ciudad": "Mexicali",
+          "estado": "Baja California",
+          "codigo_postal": "21090",
+          "latitud": 32.6402,
+          "longitud": -115.4678
+        },
+        "equipos": [
+          {
+            "id": "50d1e1d6-b27b-4038-ae22-1432101baea4",
+            "perfil_cliente_id": "5c16c110-7e3c-4818-af7c-5b6b2c406e42",
+            "nombre": "Escáner de códigos Honeywell",
+            "tipo": "otro",
+            "marca": "Honeywell",
+            "modelo": "Voyager 1250g",
+            "estado": "en_mantenimiento"
+          },
+          {
+            "id": "c794fab7-4a68-4039-89bb-80ef698089a9",
+            "perfil_cliente_id": "5c16c110-7e3c-4818-af7c-5b6b2c406e42",
+            "nombre": "PC refacciones (caja)",
+            "tipo": "desktop",
+            "marca": "Lenovo",
+            "modelo": "ThinkCentre M70s",
+            "estado": "en_mantenimiento"
+          }
+        ],
+        "clasificacion_pendiente": false,
+        "intencion": "arreglar",
+        "sintoma": "error_pantalla",
+        "fotos": [],
+        "sin_cobertura": false,
+        "participacion_estado": null,
+        "aceptada_en": null,
+        "costo_mxn": null,
+        "cubre": false
+      },
+      {
+        "id": "cbdeba64-2be8-491f-80ca-74d5de3f2a86",
+        "titulo": "El punto de venta de Otay se congela al cobrar",
+        "descripcion": "Tenemos SoftRestaurant en una Lenovo ThinkPad. Al meter un pedido de más de ocho platillos se congela y hay que reiniciar. Pasa sobre todo en la hora de comida.",
+        "categoria_id": "3cb1f55e-fe07-4be2-b804-b4fc5487cab8",
+        "categoria": "Software",
+        "estado": "abierta",
+        "datos_cerrados": false,
+        "creado_en": "2026-12-07T00:18:36.041449Z",
+        "ubicacion": {
+          "id": "4fcf1982-9fe8-4739-9c12-ae509379237c",
+          "calle_numero": "Blvd. Lázaro Cárdenas 1850",
+          "colonia": "Otay Constituyentes",
+          "ciudad": "Tijuana",
+          "estado": "Baja California",
+          "codigo_postal": "22457",
+          "latitud": 32.5476,
+          "longitud": -116.938
+        },
+        "equipos": [
+          {
+            "id": "6dbce2be-18cd-4333-a750-ba6045f68ce7",
+            "perfil_cliente_id": "9e907b2f-d6f3-4979-8282-b5cb8a68900c",
+            "nombre": "ThinkPad de caja (SoftRestaurant)",
+            "tipo": "laptop",
+            "marca": "Lenovo",
+            "modelo": "ThinkPad E14",
+            "estado": "en_mantenimiento"
+          }
+        ],
+        "clasificacion_pendiente": false,
+        "intencion": "arreglar",
+        "sintoma": "lento",
+        "fotos": [],
+        "sin_cobertura": false,
+        "participacion_estado": null,
+        "aceptada_en": null,
+        "costo_mxn": null,
+        "cubre": false
+      },
+      {
+        "id": "c0b25186-5754-4675-80fa-d6e0673cdb69",
+        "titulo": "Impresora de recetas en la farmacia",
+        "descripcion": "La Brother deja de verse en la red a media tarde. Reiniciar el AP la revive. Pasa desde que pusimos el inventario nuevo.",
+        "categoria_id": "a4bea911-0935-4402-b971-0fcaa1048801",
+        "categoria": "Soporte técnico",
+        "estado": "abierta",
+        "datos_cerrados": true,
+        "creado_en": "2026-12-07T00:18:36.041449Z",
+        "ubicacion": {
+          "id": "35704ee9-0659-45fa-91db-9e234c9fad89",
+          "calle_numero": "Av. Ruiz 345",
+          "colonia": "Centro",
+          "ciudad": "Ensenada",
+          "estado": "Baja California",
+          "codigo_postal": "22800",
+          "latitud": 31.8667,
+          "longitud": -116.5964
+        },
+        "equipos": [
+          {
+            "id": "0e4aab63-6665-4f63-a2a8-946025a5afb4",
+            "perfil_cliente_id": "67d9f182-5739-4782-a97a-bf3dc8aa5049",
+            "nombre": "Impresora Brother HL-L2460DW",
+            "tipo": "impresora",
+            "marca": "Brother",
+            "modelo": "HL-L2460DW",
+            "estado": "en_mantenimiento"
+          }
+        ],
+        "clasificacion_pendiente": false,
+        "intencion": "arreglar",
+        "sintoma": "sin_internet",
+        "fotos": [],
+        "sin_cobertura": false,
+        "participacion_estado": null,
+        "aceptada_en": null,
+        "costo_mxn": null,
+        "cubre": true
+      },
+      {
+        "id": "bc453a62-ce41-445e-93e3-2fc0f67a7274",
+        "titulo": "Red de cámaras del cuarto frío",
+        "descripcion": "Las dos cámaras se congelan cuando el condensador arranca. Sospechamos caída de voltaje o PoE corto. Queremos que no se pierda el video de la rampa.",
+        "categoria_id": "8bf9f085-59c7-4c6d-9975-20ddf69501dc",
+        "categoria": "Redes",
+        "estado": "abierta",
+        "datos_cerrados": true,
+        "creado_en": "2026-12-07T00:18:36.041449Z",
+        "ubicacion": {
+          "id": "bb451268-36cd-4171-aada-b270a0ddff23",
+          "calle_numero": "Blvd. Lázaro Cárdenas 1850",
+          "colonia": "Otay Constituyentes",
+          "ciudad": "Tijuana",
+          "estado": "Baja California",
+          "codigo_postal": "22457",
+          "latitud": 32.5476,
+          "longitud": -116.938
+        },
+        "equipos": [
+          {
+            "id": "4745e491-826d-4cea-b8bb-5de5274ef3a6",
+            "perfil_cliente_id": "f7aac65d-f15c-49d9-80b2-578ae5eda8c7",
+            "nombre": "Cámara cuarto frío 1",
+            "tipo": "otro",
+            "marca": "Hikvision",
+            "modelo": "DS-2CD2343",
+            "estado": "en_mantenimiento"
+          },
+          {
+            "id": "5c02e72e-e863-4ca0-a07b-7d27771ebbf6",
+            "perfil_cliente_id": "f7aac65d-f15c-49d9-80b2-578ae5eda8c7",
+            "nombre": "Cámara cuarto frío 2",
+            "tipo": "otro",
+            "marca": "Hikvision",
+            "modelo": "DS-2CD2343",
+            "estado": "en_mantenimiento"
+          }
+        ],
+        "clasificacion_pendiente": false,
+        "intencion": "instalar",
+        "sintoma": "camaras",
+        "fotos": [],
+        "sin_cobertura": false,
+        "participacion_estado": null,
+        "aceptada_en": null,
+        "costo_mxn": null,
+        "cubre": false
+      },
+      {
+        "id": "9f247fd5-818a-4984-8a9e-52dccb09d6d0",
+        "titulo": "El Wi-Fi del taller no llega al patio",
+        "descripcion": "En el patio de servicio no pega la red. Los mecánicos no pueden consultar el catálogo en la tablet. El repetidor que compramos en el centro comercial no hizo nada.",
+        "categoria_id": "8bf9f085-59c7-4c6d-9975-20ddf69501dc",
+        "categoria": "Redes",
+        "estado": "abierta",
+        "datos_cerrados": true,
+        "creado_en": "2026-12-07T00:18:36.041449Z",
+        "ubicacion": {
+          "id": "e7eda098-75d4-43a8-ab7e-a797d83a8cdb",
+          "calle_numero": "Blvd. Héctor Terán Terán 2100",
+          "colonia": "Industrial",
+          "ciudad": "Mexicali",
+          "estado": "Baja California",
+          "codigo_postal": "21090",
+          "latitud": 32.6402,
+          "longitud": -115.4678
+        },
+        "equipos": [
+          {
+            "id": "0cb6b1ba-929d-4fe8-8a0b-b167a0cfa038",
+            "perfil_cliente_id": "5c16c110-7e3c-4818-af7c-5b6b2c406e42",
+            "nombre": "Repetidor patio del taller",
+            "tipo": "red",
+            "marca": "TP-Link",
+            "modelo": "RE315",
+            "estado": "en_mantenimiento"
+          }
+        ],
+        "clasificacion_pendiente": false,
+        "intencion": "arreglar",
+        "sintoma": "sin_internet",
+        "fotos": [],
+        "sin_cobertura": false,
+        "participacion_estado": null,
+        "aceptada_en": null,
+        "costo_mxn": null,
+        "cubre": true
+      },
+      {
+        "id": "9a212c3c-4eda-425d-a589-777401e835b4",
+        "titulo": "Auditoría de red en Clínica Santa Fe",
+        "descripcion": "Queremos un informe de la red de consultorios: VLANs, Wi-Fi de pacientes y el NVR. Hace un mes un consultorio se conectó a la red de expediente por error.",
+        "categoria_id": "31a3ebdb-e492-4022-a424-cf404b54713b",
+        "categoria": "Ciberseguridad",
+        "estado": "abierta",
+        "datos_cerrados": true,
+        "creado_en": "2026-12-07T00:18:36.041449Z",
+        "ubicacion": {
+          "id": "a090665a-e62a-48da-b481-c4a880b3b8d8",
+          "calle_numero": "Blvd. Agua Caliente 10450",
+          "colonia": "Hipódromo",
+          "ciudad": "Tijuana",
+          "estado": "Baja California",
+          "codigo_postal": "22020",
+          "latitud": 32.5098,
+          "longitud": -117.0094
+        },
+        "equipos": [
+          {
+            "id": "fadd235f-97db-4579-90f4-eebd4a3ae5fa",
+            "perfil_cliente_id": "e49c35c1-6154-41fc-8513-567e97fc1f14",
+            "nombre": "NVR Hikvision 8 canales",
+            "tipo": "red",
+            "marca": "Hikvision",
+            "modelo": "DS-7608NI",
+            "estado": "en_mantenimiento"
+          },
+          {
+            "id": "b69f2e88-85bc-44b1-a99a-e8f6863ae84b",
+            "perfil_cliente_id": "e49c35c1-6154-41fc-8513-567e97fc1f14",
+            "nombre": "Servidor expediente clínico",
+            "tipo": "desktop",
+            "marca": "Dell",
+            "modelo": "PowerEdge R250",
+            "estado": "en_mantenimiento"
+          }
+        ],
+        "clasificacion_pendiente": false,
+        "intencion": "arreglar",
+        "sintoma": "sin_internet",
+        "fotos": [],
+        "sin_cobertura": false,
+        "participacion_estado": null,
+        "aceptada_en": null,
+        "costo_mxn": null,
+        "cubre": true
+      },
+      {
+        "id": "949f9601-b94b-404b-9e0a-e7062838beb3",
+        "titulo": "No enciende la PC de refacciones",
+        "descripcion": "La Lenovo de mostrador no da imagen. El LED de power sí prende. El escáner de códigos sigue bien en el otro equipo. No sabemos si es fuente, disco o Windows.",
+        "categoria_id": "a4bea911-0935-4402-b971-0fcaa1048801",
+        "categoria": "Soporte técnico",
+        "estado": "abierta",
+        "datos_cerrados": false,
+        "creado_en": "2026-12-07T00:18:36.041449Z",
+        "ubicacion": {
+          "id": "832aa256-dea8-40f6-aba8-11a32e6a1d61",
+          "calle_numero": "Blvd. Héctor Terán Terán 2100",
+          "colonia": "Industrial",
+          "ciudad": "Mexicali",
+          "estado": "Baja California",
+          "codigo_postal": "21090",
+          "latitud": 32.6402,
+          "longitud": -115.4678
+        },
+        "equipos": [
+          {
+            "id": "c794fab7-4a68-4039-89bb-80ef698089a9",
+            "perfil_cliente_id": "5c16c110-7e3c-4818-af7c-5b6b2c406e42",
+            "nombre": "PC refacciones (caja)",
+            "tipo": "desktop",
+            "marca": "Lenovo",
+            "modelo": "ThinkCentre M70s",
+            "estado": "en_mantenimiento"
+          }
+        ],
+        "clasificacion_pendiente": false,
+        "intencion": "arreglar",
+        "sintoma": "no_enciende",
+        "fotos": [],
+        "sin_cobertura": false,
+        "participacion_estado": null,
+        "aceptada_en": null,
+        "costo_mxn": null,
+        "cubre": true
+      },
+      {
+        "id": "5c5c4fcf-3b2f-4a99-b714-870c56eb2acf",
+        "titulo": "La red de recepción se cae cada tarde",
+        "descripcion": "Desde el lunes la red de la recepción pierde conexión entre las 16:00 y las 18:00. Las tres cajas se quedan sin sistema y hay que cobrar a mano. Ya se reinició el módem Telmex tres veces y el problema vuelve.",
+        "categoria_id": "8bf9f085-59c7-4c6d-9975-20ddf69501dc",
+        "categoria": "Redes",
+        "estado": "abierta",
+        "datos_cerrados": false,
+        "creado_en": "2026-12-07T00:18:36.041449Z",
+        "ubicacion": {
+          "id": "77358e5a-8e2d-4bd9-ad8e-6b2f84bb5508",
+          "calle_numero": "Paseo Pedregal 220-B",
+          "colonia": "Playas de Tijuana",
+          "ciudad": "Tijuana",
+          "estado": "Baja California",
+          "codigo_postal": "22504",
+          "latitud": 32.5305,
+          "longitud": -117.1173
+        },
+        "equipos": [
+          {
+            "id": "92c833af-f5d5-40e8-97c3-a1d6bd5d37b5",
+            "perfil_cliente_id": "22ed7119-c30c-4e0b-842a-704d0ce763cb",
+            "nombre": "Switch TP-Link 8 puertos (recepción)",
+            "tipo": "red",
+            "marca": "TP-Link",
+            "modelo": "TL-SG108",
+            "estado": "en_mantenimiento"
+          }
+        ],
+        "clasificacion_pendiente": false,
+        "intencion": "arreglar",
+        "sintoma": "sin_internet",
+        "fotos": [],
+        "sin_cobertura": false,
+        "participacion_estado": null,
+        "aceptada_en": null,
+        "costo_mxn": null,
+        "cubre": true
+      },
+      {
+        "id": "2a31d726-2362-416b-a948-9e7fcb2074f2",
+        "titulo": "La térmica de tickets atasca el papel",
+        "descripcion": "La Brother del mostrador jala dos hojas y el ticket sale cortado. Cambiamos el rollo y no cambió. El café abre a las 7 y no podemos cobrar con ticket.",
+        "categoria_id": "0812bbe1-bacb-4fd6-84e2-995ff0005a61",
+        "categoria": "Hardware",
+        "estado": "abierta",
+        "datos_cerrados": true,
+        "creado_en": "2026-12-07T00:18:36.041449Z",
+        "ubicacion": {
+          "id": "1f3728dd-f3eb-472c-b774-6ad6daf871dd",
+          "calle_numero": "Paseo Pedregal 220-B",
+          "colonia": "Playas de Tijuana",
+          "ciudad": "Tijuana",
+          "estado": "Baja California",
+          "codigo_postal": "22504",
+          "latitud": 32.5305,
+          "longitud": -117.1173
+        },
+        "equipos": [
+          {
+            "id": "37e15811-c43d-466c-bed1-6d8d7c04e381",
+            "perfil_cliente_id": "22ed7119-c30c-4e0b-842a-704d0ce763cb",
+            "nombre": "Impresora Brother HL-L2460DW",
+            "tipo": "impresora",
+            "marca": "Brother",
+            "modelo": "HL-L2460DW",
+            "estado": "en_mantenimiento"
+          }
+        ],
+        "clasificacion_pendiente": false,
+        "intencion": "arreglar",
+        "sintoma": "no_seguro",
+        "fotos": [],
+        "sin_cobertura": false,
+        "participacion_estado": null,
+        "aceptada_en": null,
+        "costo_mxn": null,
+        "cubre": true
+      },
+      {
+        "id": "0ccc0984-a2e0-4b8a-8bd1-56637ea0efd8",
+        "titulo": "ContPAQ no abre en la PC del despacho",
+        "descripcion": "ContPAQ tira un recuadro de licencia al abrir. Es periodo de declaración. Pedimos soporte remoto hoy si se puede.",
+        "categoria_id": "3cb1f55e-fe07-4be2-b804-b4fc5487cab8",
+        "categoria": "Software",
+        "estado": "abierta",
+        "datos_cerrados": true,
+        "creado_en": "2026-12-07T00:18:36.041449Z",
+        "ubicacion": {
+          "id": "3c29c1a5-76a9-47d3-a99b-b60578f462b1",
+          "calle_numero": "Paseo de los Héroes 9350 int. 4",
+          "colonia": "Zona Río",
+          "ciudad": "Tijuana",
+          "estado": "Baja California",
+          "codigo_postal": "22010",
+          "latitud": 32.5301,
+          "longitud": -117.0198
+        },
+        "equipos": [
+          {
+            "id": "2700cbfd-631f-4a63-bfb2-3ec878c78b83",
+            "perfil_cliente_id": "5d02a92a-2c65-459d-b0ef-b031deaed781",
+            "nombre": "PC contable HP EliteDesk",
+            "tipo": "desktop",
+            "marca": "HP",
+            "modelo": "EliteDesk 800 G9",
+            "estado": "en_mantenimiento"
+          }
+        ],
+        "clasificacion_pendiente": false,
+        "intencion": "arreglar",
+        "sintoma": "error_pantalla",
+        "fotos": [],
+        "sin_cobertura": false,
+        "participacion_estado": null,
+        "aceptada_en": null,
+        "costo_mxn": null,
+        "cubre": false
+      },
+      {
+        "id": "062a89cd-4e8b-486f-8c79-60e278618882",
+        "titulo": "Switch PoE para el laboratorio de redes",
+        "descripcion": "El laboratorio quiere un switch PoE de 24 para APs de práctica. Hoy usan un de 8 puertos y se calienta. No es producción; es aula.",
+        "categoria_id": "8bf9f085-59c7-4c6d-9975-20ddf69501dc",
+        "categoria": "Redes",
+        "estado": "abierta",
+        "datos_cerrados": true,
+        "creado_en": "2026-12-07T00:18:36.041449Z",
+        "ubicacion": {
+          "id": "588068de-350d-46b1-b327-5a98bf880f73",
+          "calle_numero": "Blvd. Díaz Ordaz 15400 local 12",
+          "colonia": "La Mesa",
+          "ciudad": "Tijuana",
+          "estado": "Baja California",
+          "codigo_postal": "22650",
+          "latitud": 32.5024,
+          "longitud": -116.9782
+        },
+        "equipos": [
+          {
+            "id": "e1c6b674-5eeb-4c5d-97f3-9725dc2c81b0",
+            "perfil_cliente_id": "54ed1acb-85fb-4ce2-8db9-4cceb7831325",
+            "nombre": "Switch PoE 24 puertos (laboratorio)",
+            "tipo": "red",
+            "marca": "TP-Link",
+            "modelo": "TL-SG2428P",
+            "estado": "en_mantenimiento"
+          }
+        ],
+        "clasificacion_pendiente": false,
+        "intencion": "arreglar",
+        "sintoma": "sin_internet",
+        "fotos": [],
+        "sin_cobertura": false,
+        "participacion_estado": null,
+        "aceptada_en": null,
+        "costo_mxn": null,
+        "cubre": true
+      }
+    ],
+    "avisos": []
+  }
+}

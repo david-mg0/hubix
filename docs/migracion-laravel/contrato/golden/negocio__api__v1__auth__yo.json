@@ -1,0 +1,15 @@
+{
+  "rol": "negocio",
+  "path": "/api/v1/auth/yo",
+  "status": 200,
+  "body": {
+    "id": "2dbdeaf2-3002-4b09-9b3c-0d352aa489b7",
+    "nombre": "Nora Espinoza",
+    "correo": "negocio@example.com",
+    "telefono": "6611042289",
+    "tipo_cuenta": "negocio",
+    "funcion": "administrativo_campo",
+    "perfil_cliente_id": null,
+    "perfil_proveedor_id": "9f8c751e-ac6d-4522-b873-b4db144679d0"
+  }
+}

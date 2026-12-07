@@ -1,0 +1,43 @@
+{
+  "rol": "admin",
+  "path": "/api/v1/admin/tarifas",
+  "status": 200,
+  "body": {
+    "tramos": [
+      {
+        "id": "3d72296f-0f99-4259-9f5b-a6844391f646",
+        "costo_desde_mxn": "0.00",
+        "costo_hasta_mxn": "1999.00",
+        "porcentaje": "5.00",
+        "actualizado_en": "2026-12-07T00:18:36.041449Z"
+      },
+      {
+        "id": "a76a14f9-b70d-4588-bc06-6a3bfd03b759",
+        "costo_desde_mxn": "2000.00",
+        "costo_hasta_mxn": "7999.00",
+        "porcentaje": "7.00",
+        "actualizado_en": "2026-12-07T00:18:36.041449Z"
+      },
+      {
+        "id": "993b3c9e-6e83-4a40-9e83-866f9eaee2e4",
+        "costo_desde_mxn": "8000.00",
+        "costo_hasta_mxn": "24999.00",
+        "porcentaje": "8.00",
+        "actualizado_en": "2026-12-07T00:18:36.041449Z"
+      },
+      {
+        "id": "4bba033b-becb-4c0b-9485-ef03a8f14963",
+        "costo_desde_mxn": "25000.00",
+        "costo_hasta_mxn": null,
+        "porcentaje": "9.00",
+        "actualizado_en": "2026-12-07T00:18:36.041449Z"
+      }
+    ],
+    "alquiler": {
+      "id": "ee9b60cd-8c94-4310-bd72-d5c49ea846c9",
+      "clave": "esp32_n",
+      "porcentaje_n": "10.00",
+      "actualizado_en": "2026-12-07T00:18:36.041449Z"
+    }
+  }
+}

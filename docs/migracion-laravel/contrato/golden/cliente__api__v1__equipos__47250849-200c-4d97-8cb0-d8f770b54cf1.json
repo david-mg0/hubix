@@ -1,0 +1,15 @@
+{
+  "rol": "cliente",
+  "path": "/api/v1/equipos/47250849-200c-4d97-8cb0-d8f770b54cf1",
+  "status": 200,
+  "body": {
+    "id": "47250849-200c-4d97-8cb0-d8f770b54cf1",
+    "perfil_cliente_id": "22ed7119-c30c-4e0b-842a-704d0ce763cb",
+    "nombre": "Dell Latitude 5540 (almacén)",
+    "tipo": "laptop",
+    "marca": "Dell",
+    "modelo": "Latitude 5540",
+    "estado": "en_mantenimiento",
+    "historial": []
+  }
+}

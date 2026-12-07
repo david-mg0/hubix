@@ -1,0 +1,8 @@
+{
+  "rol": "public",
+  "path": "/salud",
+  "status": 200,
+  "body": {
+    "estado": "ok"
+  }
+}

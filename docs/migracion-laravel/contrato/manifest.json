@@ -1,0 +1,187 @@
+[
+  {
+    "rol": "public",
+    "path": "/salud",
+    "file": "public__salud.json"
+  },
+  {
+    "rol": "admin",
+    "path": "/api/v1/auth/yo",
+    "file": "admin__api__v1__auth__yo.json"
+  },
+  {
+    "rol": "admin",
+    "path": "/api/v1/sintomas",
+    "file": "admin__api__v1__sintomas.json"
+  },
+  {
+    "rol": "admin",
+    "path": "/api/v1/admin/tablero",
+    "file": "admin__api__v1__admin__tablero.json"
+  },
+  {
+    "rol": "admin",
+    "path": "/api/v1/admin/usuarios",
+    "file": "admin__api__v1__admin__usuarios.json"
+  },
+  {
+    "rol": "admin",
+    "path": "/api/v1/admin/trabajos",
+    "file": "admin__api__v1__admin__trabajos.json"
+  },
+  {
+    "rol": "admin",
+    "path": "/api/v1/admin/mapa?calle_numero=Av%20Revolucion%20123&colonia=Centro&ciudad=Tijuana&estado=Baja%20California&codigo_postal=22000",
+    "file": "admin__api__v1__admin__mapa_calle_numero-Av%20Revolucion%20123_colonia-Centro_ciudad-Tijuana_estado-Baja%20California_codigo_postal-22000.json"
+  },
+  {
+    "rol": "admin",
+    "path": "/api/v1/admin/ingresos",
+    "file": "admin__api__v1__admin__ingresos.json"
+  },
+  {
+    "rol": "admin",
+    "path": "/api/v1/admin/auditoria",
+    "file": "admin__api__v1__admin__auditoria.json"
+  },
+  {
+    "rol": "admin",
+    "path": "/api/v1/admin/reportes",
+    "file": "admin__api__v1__admin__reportes.json"
+  },
+  {
+    "rol": "admin",
+    "path": "/api/v1/admin/tarifas",
+    "file": "admin__api__v1__admin__tarifas.json"
+  },
+  {
+    "rol": "admin",
+    "path": "/api/v1/admin/conversiones",
+    "file": "admin__api__v1__admin__conversiones.json"
+  },
+  {
+    "rol": "cliente",
+    "path": "/api/v1/auth/yo",
+    "file": "cliente__api__v1__auth__yo.json"
+  },
+  {
+    "rol": "cliente",
+    "path": "/api/v1/equipos",
+    "file": "cliente__api__v1__equipos.json"
+  },
+  {
+    "rol": "cliente",
+    "path": "/api/v1/solicitudes",
+    "file": "cliente__api__v1__solicitudes.json"
+  },
+  {
+    "rol": "cliente",
+    "path": "/api/v1/reportes",
+    "file": "cliente__api__v1__reportes.json"
+  },
+  {
+    "rol": "cliente",
+    "path": "/api/v1/historial",
+    "file": "cliente__api__v1__historial.json"
+  },
+  {
+    "rol": "proveedor",
+    "path": "/api/v1/auth/yo",
+    "file": "proveedor__api__v1__auth__yo.json"
+  },
+  {
+    "rol": "proveedor",
+    "path": "/api/v1/proveedor/tablero",
+    "file": "proveedor__api__v1__proveedor__tablero.json"
+  },
+  {
+    "rol": "proveedor",
+    "path": "/api/v1/proveedor/categorias",
+    "file": "proveedor__api__v1__proveedor__categorias.json"
+  },
+  {
+    "rol": "proveedor",
+    "path": "/api/v1/proveedor/perfil",
+    "file": "proveedor__api__v1__proveedor__perfil.json"
+  },
+  {
+    "rol": "proveedor",
+    "path": "/api/v1/proveedor/solicitudes",
+    "file": "proveedor__api__v1__proveedor__solicitudes.json"
+  },
+  {
+    "rol": "proveedor",
+    "path": "/api/v1/proveedor/por-cotizar",
+    "file": "proveedor__api__v1__proveedor__por-cotizar.json"
+  },
+  {
+    "rol": "proveedor",
+    "path": "/api/v1/empresa/usuarios",
+    "file": "proveedor__api__v1__empresa__usuarios.json"
+  },
+  {
+    "rol": "proveedor",
+    "path": "/api/v1/empresa/conversion/estado",
+    "file": "proveedor__api__v1__empresa__conversion__estado.json"
+  },
+  {
+    "rol": "proveedor",
+    "path": "/api/v1/historial",
+    "file": "proveedor__api__v1__historial.json"
+  },
+  {
+    "rol": "tecnico",
+    "path": "/api/v1/auth/yo",
+    "file": "tecnico__api__v1__auth__yo.json"
+  },
+  {
+    "rol": "negocio",
+    "path": "/api/v1/auth/yo",
+    "file": "negocio__api__v1__auth__yo.json"
+  },
+  {
+    "rol": "negocio",
+    "path": "/api/v1/equipos",
+    "file": "negocio__api__v1__equipos.json"
+  },
+  {
+    "rol": "negocio",
+    "path": "/api/v1/solicitudes",
+    "file": "negocio__api__v1__solicitudes.json"
+  },
+  {
+    "rol": "admin",
+    "path": "/api/v1/admin/usuarios/61bc833d-6bcd-484f-9e7e-98efb5a5e2c8",
+    "file": "admin__api__v1__admin__usuarios__61bc833d-6bcd-484f-9e7e-98efb5a5e2c8.json"
+  },
+  {
+    "rol": "admin",
+    "path": "/api/v1/admin/perfiles-proveedor/9431087f-d58f-4edb-b4d7-ca4718cdb4c3",
+    "file": "admin__api__v1__admin__perfiles-proveedor__9431087f-d58f-4edb-b4d7-ca4718cdb4c3.json"
+  },
+  {
+    "rol": "proveedor",
+    "path": "/api/v1/clientes/1893cb11-46a7-4253-9de6-1a0e334d98f6/historial",
+    "file": "proveedor__api__v1__clientes__1893cb11-46a7-4253-9de6-1a0e334d98f6__historial.json"
+  },
+  {
+    "rol": "admin",
+    "path": "/api/v1/admin/trabajos/5c5c4fcf-3b2f-4a99-b714-870c56eb2acf",
+    "file": "admin__api__v1__admin__trabajos__5c5c4fcf-3b2f-4a99-b714-870c56eb2acf.json"
+  },
+  {
+    "rol": "cliente",
+    "path": "/api/v1/solicitudes/5c5c4fcf-3b2f-4a99-b714-870c56eb2acf/cotizaciones",
+    "file": "cliente__api__v1__solicitudes__5c5c4fcf-3b2f-4a99-b714-870c56eb2acf__cotizaciones.json"
+  },
+  {
+    "rol": "admin",
+    "path": "/api/v1/servicios/8d84f1ae-b8c9-4551-ad4b-d3873177dca2",
+    "file": "admin__api__v1__servicios__8d84f1ae-b8c9-4551-ad4b-d3873177dca2.json"
+  },
+  {
+    "rol": "cliente",
+    "path": "/api/v1/equipos/47250849-200c-4d97-8cb0-d8f770b54cf1",
+    "file": "cliente__api__v1__equipos__47250849-200c-4d97-8cb0-d8f770b54cf1.json"
+  }
+]

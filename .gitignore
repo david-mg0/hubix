@@ -8,6 +8,9 @@ dist/
 
 # Uploads locales (fallback sin Cloudinary)
 backend/var/
+api/public/uploads/
+api/vendor/
+api/database/database.sqlite
 
 # Python
 .venv/

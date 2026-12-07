@@ -1,0 +1,81 @@
+{
+  "rol": "proveedor",
+  "path": "/api/v1/proveedor/tablero",
+  "status": 200,
+  "body": {
+    "kpis": {
+      "mercado_visible": 15,
+      "pendientes_sin_cotizar": 0,
+      "cotizaciones_en_espera": 3,
+      "participaciones_aceptadas_abiertas": 0,
+      "participaciones_rechazadas": 1,
+      "participaciones_vencidas": 0,
+      "participaciones_retiradas": 0,
+      "participaciones_en_plazo": 0,
+      "participaciones_por_vencer_6h": 0,
+      "cotizaciones_enviadas_activas": 3,
+      "cotizaciones_aceptadas": 9,
+      "cotizaciones_rechazadas": 0,
+      "cotizaciones_descartadas": 0,
+      "servicios_activos": 5,
+      "servicios_sin_tecnico": 0,
+      "servicios_en_curso": 2,
+      "servicios_pendiente_historial": 1,
+      "servicios_cerrados": 3,
+      "servicios_cancelados": 1,
+      "promedio_calificacion": 5.0,
+      "calificaciones_totales": 3,
+      "calificaciones_manuales": 2,
+      "calificaciones_automaticas_45": 1,
+      "calificaciones_bajas": 0,
+      "reclamaciones_abiertas": 1,
+      "reclamaciones_totales": 2,
+      "marcas_totales": 2,
+      "bloqueado": false,
+      "en_riesgo": false,
+      "vencimientos_24h": 0
+    },
+    "cobertura_pares": [
+      {
+        "intencion": "arreglar",
+        "codigo": "sin_internet",
+        "etiqueta": "Que lo revisen y lo dejen funcionando · No hay internet",
+        "atiende": true,
+        "demanda_abierta": 6,
+        "sin_atender": false
+      },
+      {
+        "intencion": "arreglar",
+        "codigo": "no_seguro",
+        "etiqueta": "Que lo revisen y lo dejen funcionando · No estoy seguro",
+        "atiende": true,
+        "demanda_abierta": 2,
+        "sin_atender": false
+      },
+      {
+        "intencion": "instalar",
+        "codigo": "red",
+        "etiqueta": "Instalar o configurar algo nuevo · Red",
+        "atiende": true,
+        "demanda_abierta": 1,
+        "sin_atender": false
+      },
+      {
+        "intencion": "arreglar",
+        "codigo": "no_enciende",
+        "etiqueta": "Que lo revisen y lo dejen funcionando · No enciende",
+        "atiende": true,
+        "demanda_abierta": 1,
+        "sin_atender": false
+      },
+      {
+        "intencion": "diagnosticar",
+        "codigo": "sin_internet",
+        "etiqueta": "Solo diagnóstico · No hay internet",
+        "atiende": true,
+        "demanda_abierta": 0,
+        "sin_atender": false
+      }
+    ]
+  }
+}

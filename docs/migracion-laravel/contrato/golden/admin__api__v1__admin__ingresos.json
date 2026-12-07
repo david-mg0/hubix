@@ -1,0 +1,149 @@
+{
+  "rol": "admin",
+  "path": "/api/v1/admin/ingresos",
+  "status": 200,
+  "body": {
+    "comision_total_mxn": 4589.0,
+    "comision_base_mxn": 59100.0,
+    "cierres": 12,
+    "comisiones": [
+      {
+        "servicio_id": "0a4f6067-5fb3-4cc4-bbee-6c5dc20ef86f",
+        "solicitud_id": "d90dcc37-51f2-48e9-ad0b-0e67e96cfb14",
+        "titulo": "AP del lobby se calienta y se apaga",
+        "cotizacion_id": "7648a845-a18b-42ca-a49b-eb0bdb3ec340",
+        "perfil_proveedor_id": "4daae55d-c7cd-43e7-a23f-83e094cacef6",
+        "costo_mxn": 1650.0,
+        "porcentaje": 5.0,
+        "comision_mxn": 82.5,
+        "cerrado_en": null
+      },
+      {
+        "servicio_id": "2187e58c-6097-4d80-842f-bb0cd01f8cce",
+        "solicitud_id": "75b53d71-6529-498c-b33f-2231b142b617",
+        "titulo": "Reparar la laptop del café en Rosarito",
+        "cotizacion_id": "18846c0a-c7e8-4d36-9518-4a0e8b5c4a11",
+        "perfil_proveedor_id": "9f8c751e-ac6d-4522-b873-b4db144679d0",
+        "costo_mxn": 1350.0,
+        "porcentaje": 5.0,
+        "comision_mxn": 67.5,
+        "cerrado_en": null
+      },
+      {
+        "servicio_id": "4a85456e-729b-48e8-a5ba-e19413270365",
+        "solicitud_id": "186ab692-2786-4536-96f0-7c67ce546f28",
+        "titulo": "Licencias de Windows en la caja de la farmacia",
+        "cotizacion_id": "99e7795a-2766-4882-8496-d71d82a3fb31",
+        "perfil_proveedor_id": "7a07835d-b85a-485b-a7de-0079d3d09ef9",
+        "costo_mxn": 2200.0,
+        "porcentaje": 7.0,
+        "comision_mxn": 154.0,
+        "cerrado_en": null
+      },
+      {
+        "servicio_id": "80ac906e-039f-45be-be84-98572f57cac0",
+        "solicitud_id": "48cf86d4-9bf2-4e93-956f-b1fbb4b3fd1a",
+        "titulo": "Montaje de rack y UPS en Distribuidora del Pacífico",
+        "cotizacion_id": "a7873ce1-3382-45ad-a198-05bdd5a8e7a1",
+        "perfil_proveedor_id": "62672179-fefd-41a6-859c-0b11ed55a6f2",
+        "costo_mxn": 28600.0,
+        "porcentaje": 9.0,
+        "comision_mxn": 2574.0,
+        "cerrado_en": null
+      },
+      {
+        "servicio_id": "a774ef15-c63d-46f6-8ac7-030b75b5171d",
+        "solicitud_id": "8272e5a6-7df7-4bb3-86b3-a831259b23c0",
+        "titulo": "Limpieza y respaldo del NAS de la oficina",
+        "cotizacion_id": "5c0dbc53-c26c-4a1c-a58b-03386437d2a5",
+        "perfil_proveedor_id": "62672179-fefd-41a6-859c-0b11ed55a6f2",
+        "costo_mxn": 1600.0,
+        "porcentaje": 5.0,
+        "comision_mxn": 80.0,
+        "cerrado_en": null
+      },
+      {
+        "servicio_id": "b8474db1-4061-4352-bb46-8be76495d9c6",
+        "solicitud_id": "bd667798-8f0f-49cd-a8c9-09c80cefa727",
+        "titulo": "Formateo de la laptop de Irene",
+        "cotizacion_id": "b20a44dc-52bd-4c85-bad3-7ff5c1f3b4a7",
+        "perfil_proveedor_id": "1eca941e-ecdf-43e6-a8a1-e68ebe2ebe61",
+        "costo_mxn": 1500.0,
+        "porcentaje": 5.0,
+        "comision_mxn": 75.0,
+        "cerrado_en": null
+      },
+      {
+        "servicio_id": "cfecd77d-d202-40f3-8a3b-2b7df6551f98",
+        "solicitud_id": "ee2a196c-d8a5-49ff-baa5-50c122005a62",
+        "titulo": "Instalar Ubuntu y Docker en Tecate",
+        "cotizacion_id": "17e6a1eb-c154-4da4-849a-aa11bb1482c7",
+        "perfil_proveedor_id": "fac4edf4-ca9f-4427-89a4-b7759ff5e7be",
+        "costo_mxn": 1600.0,
+        "porcentaje": 5.0,
+        "comision_mxn": 80.0,
+        "cerrado_en": null
+      },
+      {
+        "servicio_id": "d7e504c7-374a-4faf-8c6e-a26c251ed98f",
+        "solicitud_id": "55a4fe25-04a2-406b-9931-0b401701b18c",
+        "titulo": "Limpieza de virus en la PC de Miguel",
+        "cotizacion_id": "33abb220-b4c3-4342-9e76-b4e7109e26b0",
+        "perfil_proveedor_id": "9f8c751e-ac6d-4522-b873-b4db144679d0",
+        "costo_mxn": 950.0,
+        "porcentaje": 5.0,
+        "comision_mxn": 47.5,
+        "cerrado_en": null
+      },
+      {
+        "servicio_id": "e2b74df0-b785-49c1-b3ba-4f6b2be87d6f",
+        "solicitud_id": "439698d6-4103-467c-b8c7-5cf3a17a50b7",
+        "titulo": "Cambio de SSD en la laptop del despacho",
+        "cotizacion_id": "229ed74a-5c25-48e8-ac8e-e0a138ef2c4a",
+        "perfil_proveedor_id": "1eca941e-ecdf-43e6-a8a1-e68ebe2ebe61",
+        "costo_mxn": 6500.0,
+        "porcentaje": 7.0,
+        "comision_mxn": 455.0,
+        "cerrado_en": null
+      },
+      {
+        "servicio_id": "ed0b41fe-31e8-49ed-8e56-b6fc2f8c050b",
+        "solicitud_id": "e1703c1d-4dd9-41e2-9bf6-1ad868fd1067",
+        "titulo": "Revisión de firewall Fortinet del despacho",
+        "cotizacion_id": "cff4559e-6f2a-4e61-811b-c6ec1a3f6fda",
+        "perfil_proveedor_id": "9431087f-d58f-4edb-b4d7-ca4718cdb4c3",
+        "costo_mxn": 8900.0,
+        "porcentaje": 8.0,
+        "comision_mxn": 712.0,
+        "cerrado_en": null
+      },
+      {
+        "servicio_id": "efdb8703-3c79-43f6-81e7-156556ffbcad",
+        "solicitud_id": "92208c6a-9eed-43b0-91f6-58149ca91240",
+        "titulo": "Actualizar el NVR de la clínica",
+        "cotizacion_id": "5db53a3b-0c56-4cff-8754-60172f9ceea8",
+        "perfil_proveedor_id": "6406c625-c660-4041-9fc9-bafe72ca1a59",
+        "costo_mxn": 1800.0,
+        "porcentaje": 5.0,
+        "comision_mxn": 90.0,
+        "cerrado_en": null
+      },
+      {
+        "servicio_id": "f958c04d-5d79-48c5-a3d6-a135d6f533e8",
+        "solicitud_id": "397bad69-db31-4705-a778-25d28576b840",
+        "titulo": "Cambio de fuente en la PC de diseño",
+        "cotizacion_id": "ca3752bd-1924-4894-a6d0-9924318f3141",
+        "perfil_proveedor_id": "62672179-fefd-41a6-859c-0b11ed55a6f2",
+        "costo_mxn": 2450.0,
+        "porcentaje": 7.0,
+        "comision_mxn": 171.5,
+        "cerrado_en": null
+      }
+    ],
+    "alquiler": {
+      "total_mxn": 8767.0,
+      "dispositivos_asignados": 5,
+      "detalle": "Tokens de IA + N % registrados al cerrar. Sin tokens el monto de alquiler es 0."
+    }
+  }
+}

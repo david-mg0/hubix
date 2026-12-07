@@ -1,0 +1,38 @@
+{
+  "rol": "admin",
+  "path": "/api/v1/admin/perfiles-proveedor/9431087f-d58f-4edb-b4d7-ca4718cdb4c3",
+  "status": 200,
+  "body": {
+    "perfil_proveedor_id": "9431087f-d58f-4edb-b4d7-ca4718cdb4c3",
+    "nombre_comercial": "CiberNorte",
+    "descripcion": "Hardening, respaldo y respuesta a incidentes para comercios de Mexicali. También hacen limpiezas de malware a distancia.",
+    "intenciones": [
+      "arreglar",
+      "asesoria"
+    ],
+    "razones": [
+      {
+        "intencion": "arreglar",
+        "codigo": "lento",
+        "etiqueta_intencion": "Que lo revisen y lo dejen funcionando",
+        "etiqueta_razon": "Va lento"
+      },
+      {
+        "intencion": "arreglar",
+        "codigo": "virus",
+        "etiqueta_intencion": "Que lo revisen y lo dejen funcionando",
+        "etiqueta_razon": "Virus o amenaza"
+      },
+      {
+        "intencion": "asesoria",
+        "codigo": "seguridad",
+        "etiqueta_intencion": "Asesoría",
+        "etiqueta_razon": "Seguridad"
+      }
+    ],
+    "categorias_derivadas": [
+      "Ciberseguridad",
+      "Software"
+    ]
+  }
+}

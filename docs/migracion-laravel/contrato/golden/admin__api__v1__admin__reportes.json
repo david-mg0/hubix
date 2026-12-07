@@ -1,0 +1,547 @@
+{
+  "rol": "admin",
+  "path": "/api/v1/admin/reportes",
+  "status": 200,
+  "body": [
+    {
+      "id": "2c3575d6-8739-470d-93c7-0048e1e88275",
+      "perfil_cliente_id": null,
+      "perfil_proveedor_id": "4daae55d-c7cd-43e7-a23f-83e094cacef6",
+      "accion": "cierre_servicio:0a4f6067-5fb3-4cc4-bbee-6c5dc20ef86f",
+      "metrica": "alquiler_n_mxn",
+      "valor": "0.00",
+      "fecha": "2026-12-07T00:19:09.342529Z"
+    },
+    {
+      "id": "1564e1f4-b336-433e-8dea-c2b4a5a4c1a9",
+      "perfil_cliente_id": null,
+      "perfil_proveedor_id": "4daae55d-c7cd-43e7-a23f-83e094cacef6",
+      "accion": "cierre_servicio:0a4f6067-5fb3-4cc4-bbee-6c5dc20ef86f",
+      "metrica": "cotizacion_id",
+      "valor": "7648a845-a18b-42ca-a49b-eb0bdb3ec340",
+      "fecha": "2026-12-07T00:19:09.342529Z"
+    },
+    {
+      "id": "d626f97a-f161-46a6-9ff4-9ea8ba95820f",
+      "perfil_cliente_id": null,
+      "perfil_proveedor_id": "4daae55d-c7cd-43e7-a23f-83e094cacef6",
+      "accion": "cierre_servicio:0a4f6067-5fb3-4cc4-bbee-6c5dc20ef86f",
+      "metrica": "costo_mxn",
+      "valor": "1650.00",
+      "fecha": "2026-12-07T00:19:09.341528Z"
+    },
+    {
+      "id": "507f7952-2de9-45dc-a23d-85abe6cf6800",
+      "perfil_cliente_id": null,
+      "perfil_proveedor_id": "4daae55d-c7cd-43e7-a23f-83e094cacef6",
+      "accion": "cierre_servicio:0a4f6067-5fb3-4cc4-bbee-6c5dc20ef86f",
+      "metrica": "comision_pct",
+      "valor": "5.00",
+      "fecha": "2026-12-07T00:19:09.340531Z"
+    },
+    {
+      "id": "9bb4ebe1-c8f9-48f4-9874-83cdb20bdea4",
+      "perfil_cliente_id": null,
+      "perfil_proveedor_id": "4daae55d-c7cd-43e7-a23f-83e094cacef6",
+      "accion": "cierre_servicio:0a4f6067-5fb3-4cc4-bbee-6c5dc20ef86f",
+      "metrica": "comision_mxn",
+      "valor": "82.50",
+      "fecha": "2026-12-07T00:19:09.339529Z"
+    },
+    {
+      "id": "162593e8-ffde-454a-92b0-02c270018571",
+      "perfil_cliente_id": null,
+      "perfil_proveedor_id": "1eca941e-ecdf-43e6-a8a1-e68ebe2ebe61",
+      "accion": "cierre_servicio:b8474db1-4061-4352-bb46-8be76495d9c6",
+      "metrica": "cotizacion_id",
+      "valor": "b20a44dc-52bd-4c85-bad3-7ff5c1f3b4a7",
+      "fecha": "2026-12-07T00:19:09.334528Z"
+    },
+    {
+      "id": "638ff589-cc99-4d5b-ac65-015ac6f3fc1d",
+      "perfil_cliente_id": null,
+      "perfil_proveedor_id": "1eca941e-ecdf-43e6-a8a1-e68ebe2ebe61",
+      "accion": "cierre_servicio:b8474db1-4061-4352-bb46-8be76495d9c6",
+      "metrica": "alquiler_n_mxn",
+      "valor": "0.00",
+      "fecha": "2026-12-07T00:19:09.333531Z"
+    },
+    {
+      "id": "e6156390-b612-4cba-bc4f-7164b2d9bca0",
+      "perfil_cliente_id": null,
+      "perfil_proveedor_id": "1eca941e-ecdf-43e6-a8a1-e68ebe2ebe61",
+      "accion": "cierre_servicio:b8474db1-4061-4352-bb46-8be76495d9c6",
+      "metrica": "costo_mxn",
+      "valor": "1500.00",
+      "fecha": "2026-12-07T00:19:09.332522Z"
+    },
+    {
+      "id": "dec5edea-8c1e-4c27-82dd-b07a8d677ffb",
+      "perfil_cliente_id": null,
+      "perfil_proveedor_id": "1eca941e-ecdf-43e6-a8a1-e68ebe2ebe61",
+      "accion": "cierre_servicio:b8474db1-4061-4352-bb46-8be76495d9c6",
+      "metrica": "comision_pct",
+      "valor": "5.00",
+      "fecha": "2026-12-07T00:19:09.332015Z"
+    },
+    {
+      "id": "daced314-ed0d-4f44-a751-80ff6bc0e471",
+      "perfil_cliente_id": null,
+      "perfil_proveedor_id": "1eca941e-ecdf-43e6-a8a1-e68ebe2ebe61",
+      "accion": "cierre_servicio:b8474db1-4061-4352-bb46-8be76495d9c6",
+      "metrica": "comision_mxn",
+      "valor": "75.00",
+      "fecha": "2026-12-07T00:19:09.331006Z"
+    },
+    {
+      "id": "f7c94012-4865-4a21-812e-3a7e8351454a",
+      "perfil_cliente_id": null,
+      "perfil_proveedor_id": "7a07835d-b85a-485b-a7de-0079d3d09ef9",
+      "accion": "cierre_servicio:4a85456e-729b-48e8-a5ba-e19413270365",
+      "metrica": "alquiler_n_mxn",
+      "valor": "0.00",
+      "fecha": "2026-12-07T00:19:09.326354Z"
+    },
+    {
+      "id": "2d9c62da-9d79-4e5c-9497-b08dea1157b7",
+      "perfil_cliente_id": null,
+      "perfil_proveedor_id": "7a07835d-b85a-485b-a7de-0079d3d09ef9",
+      "accion": "cierre_servicio:4a85456e-729b-48e8-a5ba-e19413270365",
+      "metrica": "cotizacion_id",
+      "valor": "99e7795a-2766-4882-8496-d71d82a3fb31",
+      "fecha": "2026-12-07T00:19:09.326354Z"
+    },
+    {
+      "id": "0709ba8b-bd59-4204-88a5-399f305a88dc",
+      "perfil_cliente_id": null,
+      "perfil_proveedor_id": "7a07835d-b85a-485b-a7de-0079d3d09ef9",
+      "accion": "cierre_servicio:4a85456e-729b-48e8-a5ba-e19413270365",
+      "metrica": "costo_mxn",
+      "valor": "2200.00",
+      "fecha": "2026-12-07T00:19:09.325348Z"
+    },
+    {
+      "id": "8762f39e-2edd-4f93-a7b4-32395b1c45b3",
+      "perfil_cliente_id": null,
+      "perfil_proveedor_id": "7a07835d-b85a-485b-a7de-0079d3d09ef9",
+      "accion": "cierre_servicio:4a85456e-729b-48e8-a5ba-e19413270365",
+      "metrica": "comision_pct",
+      "valor": "7.00",
+      "fecha": "2026-12-07T00:19:09.323967Z"
+    },
+    {
+      "id": "30a3add4-711c-4efb-8feb-ae011ceab4ad",
+      "perfil_cliente_id": null,
+      "perfil_proveedor_id": "7a07835d-b85a-485b-a7de-0079d3d09ef9",
+      "accion": "cierre_servicio:4a85456e-729b-48e8-a5ba-e19413270365",
+      "metrica": "comision_mxn",
+      "valor": "154.00",
+      "fecha": "2026-12-07T00:19:09.322965Z"
+    },
+    {
+      "id": "19379ab3-8a81-4ddf-a19c-290d882f3a96",
+      "perfil_cliente_id": null,
+      "perfil_proveedor_id": "9f8c751e-ac6d-4522-b873-b4db144679d0",
+      "accion": "cierre_servicio:d7e504c7-374a-4faf-8c6e-a26c251ed98f",
+      "metrica": "cotizacion_id",
+      "valor": "33abb220-b4c3-4342-9e76-b4e7109e26b0",
+      "fecha": "2026-12-07T00:19:09.318968Z"
+    },
+    {
+      "id": "19c8ef83-90f0-4c5e-9778-6c10cb42b311",
+      "perfil_cliente_id": null,
+      "perfil_proveedor_id": "9f8c751e-ac6d-4522-b873-b4db144679d0",
+      "accion": "cierre_servicio:d7e504c7-374a-4faf-8c6e-a26c251ed98f",
+      "metrica": "alquiler_n_mxn",
+      "valor": "198.00",
+      "fecha": "2026-12-07T00:19:09.317965Z"
+    },
+    {
+      "id": "1c2489d3-caa9-4583-b333-1243b34b5798",
+      "perfil_cliente_id": null,
+      "perfil_proveedor_id": "9f8c751e-ac6d-4522-b873-b4db144679d0",
+      "accion": "cierre_servicio:d7e504c7-374a-4faf-8c6e-a26c251ed98f",
+      "metrica": "costo_mxn",
+      "valor": "950.00",
+      "fecha": "2026-12-07T00:19:09.316968Z"
+    },
+    {
+      "id": "b0d2bd9d-d76f-4708-9ed4-400d42db9dde",
+      "perfil_cliente_id": null,
+      "perfil_proveedor_id": "9f8c751e-ac6d-4522-b873-b4db144679d0",
+      "accion": "cierre_servicio:d7e504c7-374a-4faf-8c6e-a26c251ed98f",
+      "metrica": "comision_pct",
+      "valor": "5.00",
+      "fecha": "2026-12-07T00:19:09.315965Z"
+    },
+    {
+      "id": "160e70b6-dfd4-4cdd-a521-c643734462f4",
+      "perfil_cliente_id": null,
+      "perfil_proveedor_id": "9f8c751e-ac6d-4522-b873-b4db144679d0",
+      "accion": "cierre_servicio:d7e504c7-374a-4faf-8c6e-a26c251ed98f",
+      "metrica": "comision_mxn",
+      "valor": "47.50",
+      "fecha": "2026-12-07T00:19:09.314967Z"
+    },
+    {
+      "id": "4ad49504-dc51-4e61-bc4a-d1a07fcc2617",
+      "perfil_cliente_id": null,
+      "perfil_proveedor_id": "6406c625-c660-4041-9fc9-bafe72ca1a59",
+      "accion": "cierre_servicio:efdb8703-3c79-43f6-81e7-156556ffbcad",
+      "metrica": "alquiler_n_mxn",
+      "valor": "0.00",
+      "fecha": "2026-12-07T00:19:09.310454Z"
+    },
+    {
+      "id": "d50b3b65-6a5a-4c56-9f47-9a5ca47e9ea2",
+      "perfil_cliente_id": null,
+      "perfil_proveedor_id": "6406c625-c660-4041-9fc9-bafe72ca1a59",
+      "accion": "cierre_servicio:efdb8703-3c79-43f6-81e7-156556ffbcad",
+      "metrica": "cotizacion_id",
+      "valor": "5db53a3b-0c56-4cff-8754-60172f9ceea8",
+      "fecha": "2026-12-07T00:19:09.310454Z"
+    },
+    {
+      "id": "55558828-c8f0-4420-9fae-a133bc3ca705",
+      "perfil_cliente_id": null,
+      "perfil_proveedor_id": "6406c625-c660-4041-9fc9-bafe72ca1a59",
+      "accion": "cierre_servicio:efdb8703-3c79-43f6-81e7-156556ffbcad",
+      "metrica": "costo_mxn",
+      "valor": "1800.00",
+      "fecha": "2026-12-07T00:19:09.309456Z"
+    },
+    {
+      "id": "10130208-e1fd-4e9e-bfc3-a84cf6814fb0",
+      "perfil_cliente_id": null,
+      "perfil_proveedor_id": "6406c625-c660-4041-9fc9-bafe72ca1a59",
+      "accion": "cierre_servicio:efdb8703-3c79-43f6-81e7-156556ffbcad",
+      "metrica": "comision_mxn",
+      "valor": "90.00",
+      "fecha": "2026-12-07T00:19:09.308456Z"
+    },
+    {
+      "id": "ee8a2193-033f-41da-a7e6-1c48cc514802",
+      "perfil_cliente_id": null,
+      "perfil_proveedor_id": "6406c625-c660-4041-9fc9-bafe72ca1a59",
+      "accion": "cierre_servicio:efdb8703-3c79-43f6-81e7-156556ffbcad",
+      "metrica": "comision_pct",
+      "valor": "5.00",
+      "fecha": "2026-12-07T00:19:09.308456Z"
+    },
+    {
+      "id": "f933c7cb-3e94-4b3d-8028-cc9d2428bec2",
+      "perfil_cliente_id": null,
+      "perfil_proveedor_id": "62672179-fefd-41a6-859c-0b11ed55a6f2",
+      "accion": "cierre_servicio:80ac906e-039f-45be-be84-98572f57cac0",
+      "metrica": "cotizacion_id",
+      "valor": "a7873ce1-3382-45ad-a198-05bdd5a8e7a1",
+      "fecha": "2026-12-07T00:19:09.304456Z"
+    },
+    {
+      "id": "ffac1523-1d60-448a-908a-e386e7efa07c",
+      "perfil_cliente_id": null,
+      "perfil_proveedor_id": "62672179-fefd-41a6-859c-0b11ed55a6f2",
+      "accion": "cierre_servicio:80ac906e-039f-45be-be84-98572f57cac0",
+      "metrica": "alquiler_n_mxn",
+      "valor": "2640.00",
+      "fecha": "2026-12-07T00:19:09.303455Z"
+    },
+    {
+      "id": "e9a5ebaf-25bf-4e08-8e3a-f64c0ff60588",
+      "perfil_cliente_id": null,
+      "perfil_proveedor_id": "62672179-fefd-41a6-859c-0b11ed55a6f2",
+      "accion": "cierre_servicio:80ac906e-039f-45be-be84-98572f57cac0",
+      "metrica": "costo_mxn",
+      "valor": "28600.00",
+      "fecha": "2026-12-07T00:19:09.302458Z"
+    },
+    {
+      "id": "fb8a89fa-9aa8-45a3-a0fb-4fe16ac64bef",
+      "perfil_cliente_id": null,
+      "perfil_proveedor_id": "62672179-fefd-41a6-859c-0b11ed55a6f2",
+      "accion": "cierre_servicio:80ac906e-039f-45be-be84-98572f57cac0",
+      "metrica": "comision_pct",
+      "valor": "9.00",
+      "fecha": "2026-12-07T00:19:09.301455Z"
+    },
+    {
+      "id": "e806aedd-de47-48ff-8d52-b1ed63a031fe",
+      "perfil_cliente_id": null,
+      "perfil_proveedor_id": "62672179-fefd-41a6-859c-0b11ed55a6f2",
+      "accion": "cierre_servicio:80ac906e-039f-45be-be84-98572f57cac0",
+      "metrica": "comision_mxn",
+      "valor": "2574.00",
+      "fecha": "2026-12-07T00:19:09.300458Z"
+    },
+    {
+      "id": "a07af229-2fb3-4666-a000-5d00a548d390",
+      "perfil_cliente_id": null,
+      "perfil_proveedor_id": "9431087f-d58f-4edb-b4d7-ca4718cdb4c3",
+      "accion": "cierre_servicio:ed0b41fe-31e8-49ed-8e56-b6fc2f8c050b",
+      "metrica": "cotizacion_id",
+      "valor": "cff4559e-6f2a-4e61-811b-c6ec1a3f6fda",
+      "fecha": "2026-12-07T00:19:09.296450Z"
+    },
+    {
+      "id": "510cad06-03ca-43f9-8bd1-b04d3d2baff0",
+      "perfil_cliente_id": null,
+      "perfil_proveedor_id": "9431087f-d58f-4edb-b4d7-ca4718cdb4c3",
+      "accion": "cierre_servicio:ed0b41fe-31e8-49ed-8e56-b6fc2f8c050b",
+      "metrica": "alquiler_n_mxn",
+      "valor": "451.00",
+      "fecha": "2026-12-07T00:19:09.295450Z"
+    },
+    {
+      "id": "14a87189-108b-477c-9ae2-a531a39813ec",
+      "perfil_cliente_id": null,
+      "perfil_proveedor_id": "9431087f-d58f-4edb-b4d7-ca4718cdb4c3",
+      "accion": "cierre_servicio:ed0b41fe-31e8-49ed-8e56-b6fc2f8c050b",
+      "metrica": "costo_mxn",
+      "valor": "8900.00",
+      "fecha": "2026-12-07T00:19:09.294450Z"
+    },
+    {
+      "id": "bdd30caa-bce2-49cd-8fe4-eecf5df79b99",
+      "perfil_cliente_id": null,
+      "perfil_proveedor_id": "9431087f-d58f-4edb-b4d7-ca4718cdb4c3",
+      "accion": "cierre_servicio:ed0b41fe-31e8-49ed-8e56-b6fc2f8c050b",
+      "metrica": "comision_pct",
+      "valor": "8.00",
+      "fecha": "2026-12-07T00:19:09.293450Z"
+    },
+    {
+      "id": "57618f7f-7886-4634-b330-430d8999773a",
+      "perfil_cliente_id": null,
+      "perfil_proveedor_id": "9431087f-d58f-4edb-b4d7-ca4718cdb4c3",
+      "accion": "cierre_servicio:ed0b41fe-31e8-49ed-8e56-b6fc2f8c050b",
+      "metrica": "comision_mxn",
+      "valor": "712.00",
+      "fecha": "2026-12-07T00:19:09.292450Z"
+    },
+    {
+      "id": "56c82e78-4b9d-4668-9e91-98a42aafdaca",
+      "perfil_cliente_id": null,
+      "perfil_proveedor_id": "1eca941e-ecdf-43e6-a8a1-e68ebe2ebe61",
+      "accion": "cierre_servicio:e2b74df0-b785-49c1-b3ba-4f6b2be87d6f",
+      "metrica": "alquiler_n_mxn",
+      "valor": "0.00",
+      "fecha": "2026-12-07T00:19:09.288449Z"
+    },
+    {
+      "id": "4d487a37-4fda-4c22-9f57-802f12464750",
+      "perfil_cliente_id": null,
+      "perfil_proveedor_id": "1eca941e-ecdf-43e6-a8a1-e68ebe2ebe61",
+      "accion": "cierre_servicio:e2b74df0-b785-49c1-b3ba-4f6b2be87d6f",
+      "metrica": "cotizacion_id",
+      "valor": "229ed74a-5c25-48e8-ac8e-e0a138ef2c4a",
+      "fecha": "2026-12-07T00:19:09.288449Z"
+    },
+    {
+      "id": "3f3f0884-af37-4dd9-9ffb-378ad4f730a3",
+      "perfil_cliente_id": null,
+      "perfil_proveedor_id": "1eca941e-ecdf-43e6-a8a1-e68ebe2ebe61",
+      "accion": "cierre_servicio:e2b74df0-b785-49c1-b3ba-4f6b2be87d6f",
+      "metrica": "costo_mxn",
+      "valor": "6500.00",
+      "fecha": "2026-12-07T00:19:09.287448Z"
+    },
+    {
+      "id": "b63cffb2-5f80-4666-bc9a-31f67a0137a2",
+      "perfil_cliente_id": null,
+      "perfil_proveedor_id": "1eca941e-ecdf-43e6-a8a1-e68ebe2ebe61",
+      "accion": "cierre_servicio:e2b74df0-b785-49c1-b3ba-4f6b2be87d6f",
+      "metrica": "comision_pct",
+      "valor": "7.00",
+      "fecha": "2026-12-07T00:19:09.286452Z"
+    },
+    {
+      "id": "00b19f5b-231e-4712-b1d8-a64f40207c0d",
+      "perfil_cliente_id": null,
+      "perfil_proveedor_id": "1eca941e-ecdf-43e6-a8a1-e68ebe2ebe61",
+      "accion": "cierre_servicio:e2b74df0-b785-49c1-b3ba-4f6b2be87d6f",
+      "metrica": "comision_mxn",
+      "valor": "455.00",
+      "fecha": "2026-12-07T00:19:09.285450Z"
+    },
+    {
+      "id": "83b7aa91-64a2-4a21-962e-29a1bf7fa76a",
+      "perfil_cliente_id": null,
+      "perfil_proveedor_id": "fac4edf4-ca9f-4427-89a4-b7759ff5e7be",
+      "accion": "cierre_servicio:cfecd77d-d202-40f3-8a3b-2b7df6551f98",
+      "metrica": "cotizacion_id",
+      "valor": "17e6a1eb-c154-4da4-849a-aa11bb1482c7",
+      "fecha": "2026-12-07T00:19:09.281450Z"
+    },
+    {
+      "id": "2951e8be-ffac-447b-a491-7f9e79f4dd1d",
+      "perfil_cliente_id": null,
+      "perfil_proveedor_id": "fac4edf4-ca9f-4427-89a4-b7759ff5e7be",
+      "accion": "cierre_servicio:cfecd77d-d202-40f3-8a3b-2b7df6551f98",
+      "metrica": "alquiler_n_mxn",
+      "valor": "0.00",
+      "fecha": "2026-12-07T00:19:09.280450Z"
+    },
+    {
+      "id": "05da4df9-656a-47d7-ab3b-c51e84c78c30",
+      "perfil_cliente_id": null,
+      "perfil_proveedor_id": "fac4edf4-ca9f-4427-89a4-b7759ff5e7be",
+      "accion": "cierre_servicio:cfecd77d-d202-40f3-8a3b-2b7df6551f98",
+      "metrica": "comision_pct",
+      "valor": "5.00",
+      "fecha": "2026-12-07T00:19:09.279449Z"
+    },
+    {
+      "id": "f8a26aec-6a86-4855-8649-2903fb8c69ac",
+      "perfil_cliente_id": null,
+      "perfil_proveedor_id": "fac4edf4-ca9f-4427-89a4-b7759ff5e7be",
+      "accion": "cierre_servicio:cfecd77d-d202-40f3-8a3b-2b7df6551f98",
+      "metrica": "costo_mxn",
+      "valor": "1600.00",
+      "fecha": "2026-12-07T00:19:09.279449Z"
+    },
+    {
+      "id": "e1a88a66-fcb1-4fbd-ac6a-d35cecc304dd",
+      "perfil_cliente_id": null,
+      "perfil_proveedor_id": "fac4edf4-ca9f-4427-89a4-b7759ff5e7be",
+      "accion": "cierre_servicio:cfecd77d-d202-40f3-8a3b-2b7df6551f98",
+      "metrica": "comision_mxn",
+      "valor": "80.00",
+      "fecha": "2026-12-07T00:19:09.278447Z"
+    },
+    {
+      "id": "7b86930a-63d6-4eed-9666-345d96ead5f6",
+      "perfil_cliente_id": null,
+      "perfil_proveedor_id": "9f8c751e-ac6d-4522-b873-b4db144679d0",
+      "accion": "cierre_servicio:2187e58c-6097-4d80-842f-bb0cd01f8cce",
+      "metrica": "cotizacion_id",
+      "valor": "18846c0a-c7e8-4d36-9518-4a0e8b5c4a11",
+      "fecha": "2026-12-07T00:19:09.274448Z"
+    },
+    {
+      "id": "8ba45c67-b899-4f13-a82f-df097827f797",
+      "perfil_cliente_id": null,
+      "perfil_proveedor_id": "9f8c751e-ac6d-4522-b873-b4db144679d0",
+      "accion": "cierre_servicio:2187e58c-6097-4d80-842f-bb0cd01f8cce",
+      "metrica": "alquiler_n_mxn",
+      "valor": "198.00",
+      "fecha": "2026-12-07T00:19:09.273449Z"
+    },
+    {
+      "id": "c29ab3c6-6694-4d30-bb80-bbfdb2837c80",
+      "perfil_cliente_id": null,
+      "perfil_proveedor_id": "9f8c751e-ac6d-4522-b873-b4db144679d0",
+      "accion": "cierre_servicio:2187e58c-6097-4d80-842f-bb0cd01f8cce",
+      "metrica": "costo_mxn",
+      "valor": "1350.00",
+      "fecha": "2026-12-07T00:19:09.272449Z"
+    },
+    {
+      "id": "a57b9978-2088-4677-b83c-327555c9a251",
+      "perfil_cliente_id": null,
+      "perfil_proveedor_id": "9f8c751e-ac6d-4522-b873-b4db144679d0",
+      "accion": "cierre_servicio:2187e58c-6097-4d80-842f-bb0cd01f8cce",
+      "metrica": "comision_pct",
+      "valor": "5.00",
+      "fecha": "2026-12-07T00:19:09.271452Z"
+    },
+    {
+      "id": "a844d5a0-d26f-43c7-a3b3-1d997d9a682a",
+      "perfil_cliente_id": null,
+      "perfil_proveedor_id": "9f8c751e-ac6d-4522-b873-b4db144679d0",
+      "accion": "cierre_servicio:2187e58c-6097-4d80-842f-bb0cd01f8cce",
+      "metrica": "comision_mxn",
+      "valor": "67.50",
+      "fecha": "2026-12-07T00:19:09.270450Z"
+    },
+    {
+      "id": "7565fab7-7b4c-49f4-a5bb-5ee22d35041d",
+      "perfil_cliente_id": null,
+      "perfil_proveedor_id": "62672179-fefd-41a6-859c-0b11ed55a6f2",
+      "accion": "cierre_servicio:f958c04d-5d79-48c5-a3d6-a135d6f533e8",
+      "metrica": "cotizacion_id",
+      "valor": "ca3752bd-1924-4894-a6d0-9924318f3141",
+      "fecha": "2026-12-07T00:19:09.266448Z"
+    },
+    {
+      "id": "b5ee3479-b776-44df-bf56-4d7d16ec907e",
+      "perfil_cliente_id": null,
+      "perfil_proveedor_id": "62672179-fefd-41a6-859c-0b11ed55a6f2",
+      "accion": "cierre_servicio:f958c04d-5d79-48c5-a3d6-a135d6f533e8",
+      "metrica": "alquiler_n_mxn",
+      "valor": "2640.00",
+      "fecha": "2026-12-07T00:19:09.265450Z"
+    },
+    {
+      "id": "93595fc6-8dbc-403b-8bbf-e758ce5f7aae",
+      "perfil_cliente_id": null,
+      "perfil_proveedor_id": "62672179-fefd-41a6-859c-0b11ed55a6f2",
+      "accion": "cierre_servicio:f958c04d-5d79-48c5-a3d6-a135d6f533e8",
+      "metrica": "costo_mxn",
+      "valor": "2450.00",
+      "fecha": "2026-12-07T00:19:09.264450Z"
+    },
+    {
+      "id": "49f9c7fd-7e61-4ce2-baae-5f1c030c5e5b",
+      "perfil_cliente_id": null,
+      "perfil_proveedor_id": "62672179-fefd-41a6-859c-0b11ed55a6f2",
+      "accion": "cierre_servicio:f958c04d-5d79-48c5-a3d6-a135d6f533e8",
+      "metrica": "comision_pct",
+      "valor": "7.00",
+      "fecha": "2026-12-07T00:19:09.263453Z"
+    },
+    {
+      "id": "bff93960-140f-4341-9462-e9c7cae3c925",
+      "perfil_cliente_id": null,
+      "perfil_proveedor_id": "62672179-fefd-41a6-859c-0b11ed55a6f2",
+      "accion": "cierre_servicio:f958c04d-5d79-48c5-a3d6-a135d6f533e8",
+      "metrica": "comision_mxn",
+      "valor": "171.50",
+      "fecha": "2026-12-07T00:19:09.262452Z"
+    },
+    {
+      "id": "d69e9014-fb2c-4243-8898-c212776d219f",
+      "perfil_cliente_id": null,
+      "perfil_proveedor_id": "62672179-fefd-41a6-859c-0b11ed55a6f2",
+      "accion": "cierre_servicio:a774ef15-c63d-46f6-8ac7-030b75b5171d",
+      "metrica": "cotizacion_id",
+      "valor": "5c0dbc53-c26c-4a1c-a58b-03386437d2a5",
+      "fecha": "2026-12-07T00:19:09.257937Z"
+    },
+    {
+      "id": "b2c5d0fe-bfe7-40c2-a3f0-acb5bc278ee4",
+      "perfil_cliente_id": null,
+      "perfil_proveedor_id": "62672179-fefd-41a6-859c-0b11ed55a6f2",
+      "accion": "cierre_servicio:a774ef15-c63d-46f6-8ac7-030b75b5171d",
+      "metrica": "costo_mxn",
+      "valor": "1600.00",
+      "fecha": "2026-12-07T00:19:09.256936Z"
+    },
+    {
+      "id": "4558b02f-d6e6-48fd-a7f0-e20dc63fa2f8",
+      "perfil_cliente_id": null,
+      "perfil_proveedor_id": "62672179-fefd-41a6-859c-0b11ed55a6f2",
+      "accion": "cierre_servicio:a774ef15-c63d-46f6-8ac7-030b75b5171d",
+      "metrica": "alquiler_n_mxn",
+      "valor": "2640.00",
+      "fecha": "2026-12-07T00:19:09.256936Z"
+    },
+    {
+      "id": "5f985a90-1be6-4770-9978-bcdb2086ec39",
+      "perfil_cliente_id": null,
+      "perfil_proveedor_id": "62672179-fefd-41a6-859c-0b11ed55a6f2",
+      "accion": "cierre_servicio:a774ef15-c63d-46f6-8ac7-030b75b5171d",
+      "metrica": "comision_pct",
+      "valor": "5.00",
+      "fecha": "2026-12-07T00:19:09.255937Z"
+    },
+    {
+      "id": "63e95c7a-d661-4cdc-80a8-0e22794c2544",
+      "perfil_cliente_id": null,
+      "perfil_proveedor_id": "62672179-fefd-41a6-859c-0b11ed55a6f2",
+      "accion": "cierre_servicio:a774ef15-c63d-46f6-8ac7-030b75b5171d",
+      "metrica": "comision_mxn",
+      "valor": "80.00",
+      "fecha": "2026-12-07T00:19:09.252938Z"
+    }
+  ]
+}

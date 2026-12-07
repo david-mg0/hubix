@@ -1,0 +1,8 @@
+{
+  "rol": "negocio",
+  "path": "/api/v1/solicitudes",
+  "status": 403,
+  "body": {
+    "detail": "Solo un cliente puede realizar esta operación"
+  }
+}

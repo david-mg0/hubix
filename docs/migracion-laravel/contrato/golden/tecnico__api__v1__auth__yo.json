@@ -1,0 +1,15 @@
+{
+  "rol": "tecnico",
+  "path": "/api/v1/auth/yo",
+  "status": 200,
+  "body": {
+    "id": "d4ee2857-4232-42b3-8733-aefe7adc5aac",
+    "nombre": "Gerardo Núñez",
+    "correo": "tecnico@example.com",
+    "telefono": "6643334481",
+    "tipo_cuenta": "empresa",
+    "funcion": "tecnico",
+    "perfil_cliente_id": null,
+    "perfil_proveedor_id": "62672179-fefd-41a6-859c-0b11ed55a6f2"
+  }
+}
