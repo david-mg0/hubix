@@ -97,8 +97,9 @@ def resolver_ruta_dinamica(path: str, client: httpx.Client, tokens: dict[str, st
         sid = t[0].get("solicitud_id") or t[0].get("id") if t else None
         return f"/api/v1/admin/trabajos/{sid}" if sid else path
     if path.startswith("/api/v1/solicitudes/") and path.endswith("/cotizaciones"):
-        t = client.get("/api/v1/admin/trabajos", headers=admin_h).json()
-        sid = t[0].get("solicitud_id") or t[0].get("id") if t else None
+        cli_h = {"Authorization": f"Bearer {tokens['cliente']}"}
+        sols = client.get("/api/v1/solicitudes", headers=cli_h).json()
+        sid = sols[0].get("id") if sols else None
         return f"/api/v1/solicitudes/{sid}/cotizaciones" if sid else path
     if path.startswith("/api/v1/servicios/"):
         t = client.get("/api/v1/admin/trabajos", headers=admin_h).json()
