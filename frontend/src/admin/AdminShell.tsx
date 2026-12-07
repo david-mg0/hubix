@@ -2,7 +2,6 @@ import { useEffect, useMemo, useState, type ComponentType, type ReactNode } from
 import {
   ChartColumnIcon,
   ClipboardListIcon,
-  CpuIcon,
   HouseIcon,
   LogOutIcon,
   MoonIcon,
@@ -92,7 +91,6 @@ const NEGOCIO: ItemNav[] = [
 ];
 
 const SISTEMA: ItemNav[] = [
-  { to: "/admin/dispositivos", etiqueta: "Dispositivos", icono: CpuIcon },
   { to: "/admin/auditoria", etiqueta: "Auditoría", icono: ScrollTextIcon },
 ];
 
@@ -163,7 +161,6 @@ function tituloBarra(pathname: string): string {
   if (pathname.startsWith("/admin/metricas")) return "Métricas";
   if (pathname.startsWith("/admin/ingresos")) return "Métricas";
   if (pathname.startsWith("/admin/reportes")) return "Métricas";
-  if (pathname.startsWith("/admin/dispositivos")) return "Dispositivos";
   if (pathname.startsWith("/admin/auditoria")) return "Auditoría";
   return "Inicio";
 }

@@ -16,7 +16,6 @@ import { SolicitudesProveedor } from "./paginas/proveedor/SolicitudesProveedor";
 import { RedirigirHistorialATrabajo, ServiciosProveedor } from "./paginas/proveedor/ServiciosProveedor";
 import { EquipoProveedor } from "./paginas/proveedor/EmpresaPerfil";
 import { PerfilCobertura } from "./paginas/proveedor/PerfilCobertura";
-import { DispositivosAdmin } from "./paginas/admin/AdminExtension";
 import { AuditoriaAdmin } from "./paginas/admin/AuditoriaAdmin";
 import { MetricasAdmin } from "./paginas/admin/MetricasAdmin";
 import { MetricasProveedor } from "./paginas/proveedor/MetricasProveedor";
@@ -136,14 +135,6 @@ export function App() {
         />
         <Route path="/admin/reportes" element={<Navigate to="/admin/metricas" replace />} />
         <Route path="/admin/ingresos" element={<Navigate to="/admin/metricas" replace />} />
-        <Route
-          path="/admin/dispositivos"
-          element={
-            <SoloAdministrador>
-              <DispositivosAdmin />
-            </SoloAdministrador>
-          }
-        />
         <Route
           path="/admin/auditoria"
           element={

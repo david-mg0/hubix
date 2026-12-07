@@ -33,7 +33,7 @@ import "./auditoria-admin.css";
 
 const LIMITE = 500;
 
-type Familia = "todas" | "cuentas" | "marcas" | "dispositivos" | "historial" | "conversiones" | "tarifas" | "otras";
+type Familia = "todas" | "cuentas" | "marcas" | "historial" | "conversiones" | "tarifas" | "otras";
 type Periodo = "todo" | "hoy" | "7d" | "30d";
 type Tono = "positiva" | "negativa" | "alerta" | "neutra";
 
@@ -41,7 +41,6 @@ const FAMILIAS: { valor: Familia; etiqueta: string }[] = [
   { valor: "todas", etiqueta: "Todas" },
   { valor: "cuentas", etiqueta: "Cuentas" },
   { valor: "marcas", etiqueta: "Marcas" },
-  { valor: "dispositivos", etiqueta: "Dispositivos" },
   { valor: "historial", etiqueta: "Historial" },
   { valor: "conversiones", etiqueta: "Conversiones" },
   { valor: "tarifas", etiqueta: "Tarifas" },
@@ -514,7 +513,6 @@ function dentroDePeriodo(iso: string | null, periodo: Periodo): boolean {
 function familiaDe(accion: string): Familia {
   if (accion === "alta_cuenta" || accion === "edicion_cuenta" || accion === "baja_procesada") return "cuentas";
   if (accion === "marca" || accion === "desbloqueo") return "marcas";
-  if (accion === "operacion_dispositivo") return "dispositivos";
   if (accion === "consulta_historial") return "historial";
   if (accion.startsWith("conversion_")) return "conversiones";
   if (accion === "edicion_tarifas") return "tarifas";

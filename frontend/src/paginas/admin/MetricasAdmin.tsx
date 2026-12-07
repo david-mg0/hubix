@@ -490,7 +490,6 @@ export function MetricasAdmin() {
     [categorias],
   );
 
-  const alquiler = ingresos?.alquiler.total_mxn ?? 0;
   const cierres = ingresos?.cierres ?? 0;
   const serieVacia = !serie || serie.serie.every((valor) => valor <= 0);
   const abiertas = kpis?.solicitudes_abiertas ?? 0;
@@ -624,7 +623,7 @@ export function MetricasAdmin() {
       </ListaScroll>
       {!cargando ? (
         <PieLista>
-          {entero.format(cierres)} cierres · {dineroMxn(alquiler)} alquiler
+          {entero.format(cierres)} cierres
           {elegida ? ` · ${elegida.nombre}` : ""}
         </PieLista>
       ) : null}

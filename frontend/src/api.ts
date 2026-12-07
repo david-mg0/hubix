@@ -21,6 +21,7 @@ export type Ubicacion = {
 };
 
 const TOKEN_KEY = "nexora_token";
+const API_BASE = (import.meta.env.VITE_API_URL ?? "").replace(/\/$/, "");
 
 export function leerToken(): string | null {
   try {
@@ -66,7 +67,7 @@ export async function api<T>(path: string, options: RequestInit = {}): Promise<T
 
   let respuesta: Response;
   try {
-    respuesta = await fetch(path, { ...options, headers });
+    respuesta = await fetch(`${API_BASE}${path}`, { ...options, headers });
   } catch {
     throw new Error(
       "No se pudo conectar con el servidor. Revisa que la API esté corriendo en el puerto 8000.",
@@ -174,7 +175,6 @@ export type KpisTableroAdmin = {
   proveedores_activos: number;
   usuarios_administrativos: number;
   usuarios_tecnicos: number;
-  dispositivos_esp32: number;
   cuentas_en_baja: number;
 };
 
@@ -1013,7 +1013,7 @@ export function etiquetaIntencion(valor: string | null | undefined): string {
 /** Chips, dropdowns y filtros (mercado); el wizard y el perfil usan `etiqueta` + `texto`. */
 export function etiquetaCortaIntencion(valor: string | null | undefined): string {
   const item = INTENCIONES_SOLICITUD.find((row) => row.valor === valor);
-  return item?.etiquetaCorta ?? item?.etiqueta ?? valor ?? "";
+  return item?.etiquetaCorta ?? valor ?? "";
 }
 
 export function etiquetaRazon(intencion: string | null | undefined, valor: string | null | undefined): string {
@@ -1337,31 +1337,6 @@ export type IngresosAdmin = {
     comision_mxn: number;
     cerrado_en: string | null;
   }[];
-  alquiler: {
-    total_mxn: number;
-    dispositivos_asignados: number;
-    detalle: string;
-  };
-};
-
-export type Dispositivo = {
-  id: string;
-  identificador: string;
-  nombre: string;
-  perfil_cliente_id: string | null;
-  perfil_proveedor_id: string | null;
-  perfil_nombre: string | null;
-  estatus: "pool" | "asignado_cliente" | "asignado_proveedor";
-  tokens_consumidos: number;
-  online: boolean;
-  visto_en: string | null;
-  clave_api?: string | null;
-};
-
-export type DispositivoEstatus = Dispositivo & {
-  asignado: boolean;
-  consultado_en: string;
-  ultimo_dato: string | null;
 };
 
 export type AuditoriaEvento = {
@@ -1427,16 +1402,8 @@ export type TarifaTramo = {
   actualizado_en: string | null;
 };
 
-export type TarifaAlquiler = {
-  id: string;
-  clave: string;
-  porcentaje_n: string;
-  actualizado_en: string | null;
-};
-
 export type Tarifas = {
   tramos: TarifaTramo[];
-  alquiler: TarifaAlquiler | null;
 };
 
 export function consultarTarifasAdmin() {
@@ -1448,42 +1415,6 @@ export function editarTramoTarifaAdmin(datos: { id: string; porcentaje: string }
     method: "PATCH",
     body: JSON.stringify(datos),
   });
-}
-
-export function editarAlquilerTarifaAdmin(porcentajeN: string) {
-  return api<Tarifas>("/api/v1/admin/tarifas/alquiler", {
-    method: "PATCH",
-    body: JSON.stringify({ porcentaje_n: porcentajeN }),
-  });
-}
-
-export function listarDispositivosAdmin() {
-  return api<Dispositivo[]>("/api/v1/admin/dispositivos");
-}
-
-export function altaDispositivoAdmin(datos: { identificador: string; nombre: string }) {
-  return api<Dispositivo>("/api/v1/admin/dispositivos", {
-    method: "POST",
-    body: JSON.stringify(datos),
-  });
-}
-
-export function asignarDispositivoAdmin(
-  dispositivoId: string,
-  datos: { perfil_cliente_id?: string; perfil_proveedor_id?: string },
-) {
-  return api<Dispositivo>(`/api/v1/admin/dispositivos/${dispositivoId}/asignar`, {
-    method: "POST",
-    body: JSON.stringify(datos),
-  });
-}
-
-export function desasignarDispositivoAdmin(dispositivoId: string) {
-  return api<Dispositivo>(`/api/v1/admin/dispositivos/${dispositivoId}/desasignar`, { method: "POST" });
-}
-
-export function estatusDispositivoAdmin(dispositivoId: string) {
-  return api<DispositivoEstatus>(`/api/v1/admin/dispositivos/${dispositivoId}/estatus`);
 }
 
 export function listarAuditoriaAdmin(opciones?: {

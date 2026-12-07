@@ -5,7 +5,6 @@ const ACCIONES: Record<string, string> = {
   marca: "Registro de marca",
   desbloqueo: "Desbloqueo de perfil",
   consulta_historial: "Consulta de historial",
-  operacion_dispositivo: "Operación de dispositivo",
   conversion_solicitada: "Conversión pedida",
   conversion_autorizada: "Conversión autorizada",
   conversion_rechazada: "Conversión rechazada",
@@ -16,11 +15,9 @@ const ENTIDADES: Record<string, string> = {
   usuario: "Usuario",
   sancion: "Marca",
   solicitud: "Solicitud",
-  dispositivo_esp32: "Dispositivo",
   perfil_cliente: "Cliente",
   perfil_proveedor: "Proveedor",
   tarifa_tramo: "Tramo de tarifa",
-  tarifa_alquiler: "Alquiler",
 };
 
 const TIPOS: Record<string, string> = {
@@ -79,7 +76,7 @@ export function nombreVisible(nombre: string | null, entidad: string): string {
     .join(" · ");
 }
 
-export function detalleLegible(detalle: string | null, accion: string): string | null {
+export function detalleLegible(detalle: string | null, _accion: string): string | null {
   const texto = detalle?.trim();
   if (!texto) return null;
 
@@ -90,17 +87,10 @@ export function detalleLegible(detalle: string | null, accion: string): string |
   }
   if (/^alta admin$/i.test(texto)) return "Cuenta de administrador";
 
-  const altaDispositivo = texto.match(/^alta\s+(\S+)$/i);
-  if (altaDispositivo && accion === "operacion_dispositivo") {
-    return `Dispositivo ${altaDispositivo[1]} dado de alta`;
-  }
-
   if (texto === "baja procesada" || texto === "baja de perfil procesada") {
     return "La baja del perfil quedó procesada";
   }
   if (texto === "desbloqueo de perfil") return "El perfil quedó desbloqueado";
-  if (texto === "asignar") return "El dispositivo quedó asignado";
-  if (texto === "desasignar al pool") return "El dispositivo volvió al pool";
 
   const edicion = texto.match(/^edici[oó]n\s+(\S+)$/i);
   if (edicion) return `Correo actualizado a ${edicion[1]}`;
@@ -113,8 +103,6 @@ export function detalleLegible(detalle: string | null, accion: string): string |
 
   const porcentaje = texto.match(/^porcentaje=(\S+)$/);
   if (porcentaje) return `Comisión del tramo actualizada al ${limpiarNumero(porcentaje[1])}%`;
-  const alquiler = texto.match(/^porcentaje_n=(\S+)$/);
-  if (alquiler) return `Porcentaje de alquiler actualizado al ${limpiarNumero(alquiler[1])}%`;
 
   if (texto.startsWith("hacia=")) {
     const destino = texto.includes("hacia=negocio") ? "negocio" : "empresa";

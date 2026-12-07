@@ -1,7 +1,6 @@
 import { type FormEvent, useEffect, useState } from "react";
 import {
   consultarTarifasAdmin,
-  editarAlquilerTarifaAdmin,
   editarTramoTarifaAdmin,
   type TarifaTramo,
   type Tarifas,
@@ -17,7 +16,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-import { Field, FieldLabel } from "@/components/ui/field";
+import { FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 
 function porcentajeEditable(valor: string): string {
@@ -38,113 +37,6 @@ function normalizarPorcentaje(texto: string): string | null {
 function etiquetaRango(tramo: TarifaTramo): string {
   if (tramo.costo_hasta_mxn == null) return `Desde ${dineroMxn(tramo.costo_desde_mxn)}`;
   return `${dineroMxn(tramo.costo_desde_mxn)} a ${dineroMxn(tramo.costo_hasta_mxn)}`;
-}
-
-export function DialogoTarifaAlquiler({
-  abierto,
-  onCerrar,
-  onGuardado,
-}: {
-  abierto: boolean;
-  onCerrar: () => void;
-  onGuardado: (porcentaje: string) => void;
-}) {
-  const [porcentaje, setPorcentaje] = useState("");
-  const [cargando, setCargando] = useState(false);
-  const [enviando, setEnviando] = useState(false);
-  const [error, setError] = useState("");
-
-  useEffect(() => {
-    if (!abierto) return;
-    let vivo = true;
-    setCargando(true);
-    setError("");
-    consultarTarifasAdmin()
-      .then((tarifas) => {
-        if (!vivo) return;
-        if (!tarifas.alquiler) {
-          setError("No hay tarifa de alquiler configurada.");
-          setPorcentaje("");
-          return;
-        }
-        setPorcentaje(porcentajeEditable(tarifas.alquiler.porcentaje_n));
-      })
-      .catch((causa) => {
-        if (vivo) setError(causa instanceof Error ? causa.message : "No se pudo cargar la tarifa");
-      })
-      .finally(() => {
-        if (vivo) setCargando(false);
-      });
-    return () => {
-      vivo = false;
-    };
-  }, [abierto]);
-
-  async function onGuardar(evento: FormEvent<HTMLFormElement>) {
-    evento.preventDefault();
-    if (enviando) return;
-    const normalizado = normalizarPorcentaje(porcentaje);
-    if (normalizado === null) {
-      setError("Escribe un porcentaje entre 0 y 100, con hasta dos decimales.");
-      return;
-    }
-    setEnviando(true);
-    setError("");
-    try {
-      await editarAlquilerTarifaAdmin(normalizado);
-      onGuardado(normalizado);
-      onCerrar();
-    } catch (causa) {
-      setError(causa instanceof Error ? causa.message : "No se pudo guardar la tarifa");
-    } finally {
-      setEnviando(false);
-    }
-  }
-
-  return (
-    <Dialog open={abierto} onOpenChange={(sigue) => { if (!sigue) onCerrar(); }}>
-      <DialogContent className="sm:max-w-md" showCloseButton>
-        <DialogHeader>
-          <DialogTitle>Tarifa N %</DialogTitle>
-          <DialogDescription>
-            Porcentaje del alquiler de ESP32. Los cobros ya registrados no cambian.
-          </DialogDescription>
-        </DialogHeader>
-        <form onSubmit={(e) => void onGuardar(e)}>
-          <Field>
-            <FieldLabel htmlFor="tarifa-n">Porcentaje N</FieldLabel>
-            <Input
-              id="tarifa-n"
-              inputMode="decimal"
-              value={porcentaje}
-              onChange={(e) => setPorcentaje(e.target.value)}
-              disabled={cargando || enviando}
-              required
-              autoComplete="off"
-              aria-describedby="tarifa-n-ayuda"
-            />
-            <p id="tarifa-n-ayuda" className="text-muted-foreground mt-1 text-xs">
-              De 0 a 100. Se aplica a los alquileres que se registren después de guardar.
-            </p>
-          </Field>
-          {error ? (
-            <Alert variant="destructive" className="mt-3">
-              <AlertTitle>Tarifa N %</AlertTitle>
-              <AlertDescription>{error}</AlertDescription>
-            </Alert>
-          ) : null}
-          <DialogFooter className="mt-4">
-            <Button type="button" variant="outline" onClick={onCerrar} disabled={enviando}>
-              Cancelar
-            </Button>
-            <Button type="submit" disabled={cargando || enviando || porcentaje.trim() === ""}>
-              {enviando ? "Guardando…" : "Guardar"}
-            </Button>
-          </DialogFooter>
-        </form>
-      </DialogContent>
-    </Dialog>
-  );
 }
 
 export function DialogoTarifasTramo({

@@ -136,7 +136,6 @@ function etiquetaAccion(accion: string) {
     desbloqueo: "Desbloqueo de perfil",
     baja_procesada: "Baja de perfil",
     consulta_historial: "Consulta de historial",
-    operacion_dispositivo: "Operación de dispositivo",
     edicion_tarifas: "Edición de tarifas",
     conversion_solicitada: "Conversión pedida",
     conversion_autorizada: "Conversión autorizada",

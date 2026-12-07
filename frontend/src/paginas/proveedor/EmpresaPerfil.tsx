@@ -665,19 +665,6 @@ function etiquetaTipoCuenta(tipo: EmpresaUsuario["tipo_cuenta"]): string {
   return "Administrador";
 }
 
-export function CapturaCampo() {
-  return (
-    <VistaLista titulo="Captura en campo" descripcion="Voz en campo con el dispositivo autorizado.">
-      <CuerpoLista>
-        <AvisoLista>
-          La captura por voz usa el ESP32 autorizado del perfil. Sin credenciales configuradas, la transcripción y
-          la respuesta de voz son simuladas. La web funciona igual sin el aparato.
-        </AvisoLista>
-      </CuerpoLista>
-    </VistaLista>
-  );
-}
-
 function etiquetaFuncion(funcion: EmpresaUsuario["funcion"]): string {
   if (funcion === "tecnico") return "Técnico";
   if (funcion === "administrativo") return "Administrativo";
