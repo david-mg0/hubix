@@ -1,95 +1,83 @@
 # Arranque de Nexora
 
-Tres piezas desacopladas: base de datos PostgreSQL, API REST en Laravel 13 (`api/`) y frontend React (`web/`). La carpeta `mobile/` queda reservada y vacía para el futuro cliente React Native (Expo). El backend Python/FastAPI de `backend/` es legacy y no se necesita para ejecutar esta versión.
+Los comandos de contenedores usan Podman. Si utilizas Docker, sustituye `podman compose` por `docker compose`.
 
-## Requisitos
-- Git, Podman (o Docker: cambia `podman` por `docker`)
-- PHP ≥ 8.5 (con `pdo_pgsql`, `mbstring`, `openssl`, `fileinfo`, `zip`, `curl`, `bcmath`, `argon2id`), Composer
-- Node.js, pnpm
+Necesitas Git, Podman o Docker, PHP 8.5 o superior, Composer, Node.js y pnpm.
 
-## 1. Base de datos
+Los comandos de esta guía funcionan en CMD y PowerShell. Ejecuta los comandos desde la carpeta del proyecto, salvo que se indique lo contrario.
 
-```powershell
+## Primera configuración
+
+### 1. Iniciar la base de datos
+
+```text
 podman compose up -d
 ```
 
-Si es la primera vez y no existe la base `nexora_api`:
+Crea las bases de datos de la API y las pruebas una sola vez. Si ya existen, omite estos comandos:
 
-```powershell
+```text
 podman compose exec -T db psql -U nexora -d postgres -c "CREATE DATABASE nexora_api;"
 podman compose exec -T db psql -U nexora -d postgres -c "CREATE DATABASE nexora_api_test;"
 ```
 
-## 2. API Laravel (`api/`)
+### 2. Preparar la API
 
-**Primera vez:**
-
-```powershell
+```text
 cd api
 composer install
-Copy-Item .env.example .env
+copy .env.example .env
 php artisan key:generate
 php artisan migrate --seed
 ```
 
-**Cada vez:**
+### 3. Preparar el frontend
 
-```powershell
-cd api
-php artisan serve --port=8000
+En una terminal nueva, desde la carpeta del proyecto:
+
+```text
+cd web
+copy .env.example .env
+pnpm install
 ```
 
-Comprobar: http://127.0.0.1:8000/salud
+## Arranque habitual
 
-**Scheduler (opcional, ciclo 24 h de vencimientos):**
+1. Inicia la base de datos desde la carpeta del proyecto:
 
-```powershell
+   ```text
+   podman compose up -d
+   ```
+
+2. En una terminal, inicia la API:
+
+   ```text
+   cd api
+   php artisan serve --port=8000
+   ```
+
+   La API estará disponible en http://127.0.0.1:8000. Puedes comprobarla en http://127.0.0.1:8000/salud.
+
+3. En otra terminal, inicia el frontend:
+
+   ```text
+   cd web
+   pnpm dev
+   ```
+
+   Abre http://localhost:5173.
+
+Para ejecutar el scheduler de vencimientos, abre otra terminal y ejecuta:
+
+```text
 cd api
 php artisan schedule:work
 ```
 
-### Datos de prueba
-
-`php artisan migrate --seed` (o `php artisan db:seed`, idempotente) siembra 44 cuentas demo con contraseña `demo12345`:
-
-| Lugar | Nombre | Correo | Contraseña |
-|-------|--------|--------|------------|
-| administrador | Héctor Rivas | `admin@example.com` | `demo12345` |
-| cliente | Daniela Camacho | `cliente@example.com` | `demo12345` |
-| empresa | Luis Armendáriz (Nortec) | `proveedor@example.com` | `demo12345` |
-| técnico | Gerardo Núñez | `tecnico@example.com` | `demo12345` |
-| negocio | Nora Espinoza | `negocio@example.com` | `demo12345` |
-
-## 3. Frontend Web (`web/`)
-
-En otra terminal (con `api/` corriendo en el puerto 8000):
-
-**Primera vez:**
-
-```powershell
-cd web
-Copy-Item .env.example .env
-pnpm install
-```
-
-**Cada vez:**
-
-```powershell
-cd web
-pnpm dev
-```
-
-Abrir: http://localhost:5173
-
-## 4. App Móvil (`mobile/`)
-
-Pendiente de implementación (React Native / Expo). Consumirá la misma API `/api/v1` mediante tokens Sanctum Bearer.
-
 ## Apagar
 
-1. `Ctrl + C` en web y API.
-2. Opcional — apagar la base:
+Detén la API y el frontend con `Ctrl + C`. Para apagar también la base de datos:
 
-```powershell
+```text
 podman compose down
 ```
