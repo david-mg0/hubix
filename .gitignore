@@ -36,19 +36,4 @@ Thumbs.db
 .vscode/
 *.log
 
-
-.cursor/
-**/.cursor/
-.cursorignore
-.cursorindexingignore
-
-
-# Ignore Rama David
-.taste-skill/
-prototipos/
-skills-lock.json
-.agents/
-.impeccable/
-PRODUCT.md
-AGENTS.md
-skill-observations/
+# No subir
