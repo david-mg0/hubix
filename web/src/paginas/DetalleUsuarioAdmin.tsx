@@ -36,7 +36,7 @@ import "../usuarios-admin.css";
 import "../usuarios-v2.css";
 
 type TipoVista = "persona" | "negocio" | "empresa" | "administrador";
-type PestaniaDetalle = "servicios" | "solicitudes" | "cotizaciones" | "reclamaciones" | "acciones";
+type PestaniaDetalle = "cuentas" | "servicios" | "solicitudes" | "cotizaciones" | "reclamaciones" | "acciones";
 
 const fechaCorta = new Intl.DateTimeFormat("es-MX", {
   day: "2-digit",
@@ -77,6 +77,7 @@ function pestaniasDe(tipo: TipoVista): { id: PestaniaDetalle; etiqueta: string }
     ];
   }
   return [
+    { id: "cuentas", etiqueta: "Cuentas" },
     { id: "servicios", etiqueta: "Servicios" },
     { id: "cotizaciones", etiqueta: "Cotizaciones" },
     { id: "reclamaciones", etiqueta: "Reclamaciones" },
@@ -86,6 +87,7 @@ function pestaniasDe(tipo: TipoVista): { id: PestaniaDetalle; etiqueta: string }
 function pestaniaPorDefecto(tipo: TipoVista): PestaniaDetalle {
   if (tipo === "administrador") return "acciones";
   if (tipo === "persona") return "solicitudes";
+  if (tipo === "empresa") return "cuentas";
   return "servicios";
 }
 
@@ -413,6 +415,8 @@ export function DetalleUsuarioAdmin() {
               )}
             </SeccionColapsable>
 
+<<<<<<< HEAD
+=======
             {perfilActivo.tipo === "proveedor" ? (
               <SeccionColapsable titulo="Cobertura de trabajo" abierta>
                 <AdminCoberturaProveedor
@@ -482,6 +486,7 @@ export function DetalleUsuarioAdmin() {
                 </div>
               </SeccionColapsable>
             ) : null}
+>>>>>>> 2292969e032026aaf1771a69c05b6b40329c1e8b
             </BarraScroll>
           </aside>
 
@@ -497,7 +502,9 @@ export function DetalleUsuarioAdmin() {
                   onClick={() => setPestania(p.id)}
                 >
                   {p.etiqueta}
-                  {p.id !== "acciones" ? (
+                  {p.id === "cuentas" ? (
+                    <span className="ficha-crm-pestania-n">{cuentasDelPerfil.length}</span>
+                  ) : p.id !== "acciones" ? (
                     <span className="ficha-crm-pestania-n">
                       {trabajos.filter((t) => pasaPestania(t, p.id)).length}
                     </span>
@@ -512,6 +519,18 @@ export function DetalleUsuarioAdmin() {
               <BarraScroll>
               {pestania === "acciones" ? (
                 <TablaAccionesAdmin eventos={auditoria?.eventos ?? []} cargando={auditoria === null} />
+              ) : pestania === "cuentas" && tipoVista === "empresa" ? (
+                <PestaniaCuentasEmpresa
+                  cuentasDelPerfil={cuentasDelPerfil}
+                  detalle={detalle}
+                  perfil={perfilActivo}
+                  editando={editandoCuenta}
+                  onAlternarEdicion={() => setEditandoCuenta((abierta) => !abierta)}
+                  onCerrarEdicion={() => setEditandoCuenta(false)}
+                  onElegirCuenta={(id) => navigate(`/admin/usuarios/${id}`)}
+                  onActualizado={onActualizado}
+                  onVolverListado={() => navigate(rutaListado)}
+                />
               ) : (
                 <TablaTrabajosFicha
                   pestania={pestania}
@@ -540,6 +559,82 @@ export function DetalleUsuarioAdmin() {
         </div>
       )}
     </section>
+  );
+}
+
+function PestaniaCuentasEmpresa({
+  cuentasDelPerfil,
+  detalle,
+  perfil,
+  editando,
+  onAlternarEdicion,
+  onCerrarEdicion,
+  onElegirCuenta,
+  onActualizado,
+  onVolverListado,
+}: {
+  cuentasDelPerfil: UsuarioLista[];
+  detalle: UsuarioDetalle;
+  perfil: PerfilGrupo;
+  editando: boolean;
+  onAlternarEdicion: () => void;
+  onCerrarEdicion: () => void;
+  onElegirCuenta: (cuentaId: string) => void;
+  onActualizado: (siguiente: UsuarioDetalle) => Promise<void>;
+  onVolverListado: () => void;
+}) {
+  return (
+    <div className="ficha-crm-tab-cuentas">
+      <p className="ficha-crm-seccion-nota">Elige una cuenta para ver y editar sus datos</p>
+      <ul className="ficha-cuentas-asociadas">
+        {cuentasDelPerfil.map((cuenta) => {
+          const activa = cuenta.id === detalle.id;
+          return (
+            <li key={cuenta.id}>
+              <button
+                type="button"
+                className={cn("ficha-cuenta-asociada", activa && "es-activa")}
+                onClick={() => {
+                  if (!activa) onElegirCuenta(cuenta.id);
+                }}
+              >
+                <span className="avatar" style={{ ["--h" as string]: hueDeId(cuenta.id) }}>
+                  {iniciales(cuenta.nombre)}
+                </span>
+                <span className="ficha-cuenta-asociada-texto">
+                  <span className="ficha-cuenta-asociada-nombre">
+                    {cuenta.nombre}
+                    {activa ? <span className="pastilla">Seleccionada</span> : null}
+                  </span>
+                  <span className="ficha-cuenta-asociada-meta">
+                    {rolDe(cuenta, perfil)} · {cuenta.correo}
+                  </span>
+                </span>
+              </button>
+            </li>
+          );
+        })}
+      </ul>
+
+      <div className="ficha-cuenta-seleccionada">
+        <div className="ficha-crm-seccion-cab ficha-cuenta-seleccionada-cab">
+          <h3>Cuenta seleccionada</h3>
+          <BotonEditarCuenta editando={editando} onAlternar={onAlternarEdicion} />
+        </div>
+        <FichaCuenta
+          detalle={detalle}
+          perfil={perfil}
+          onVolver={onVolverListado}
+          onActualizado={onActualizado}
+          compacto
+          editando={editando}
+          onCerrarEdicion={onCerrarEdicion}
+          ocultarMarcas
+          ocultarAccionesPerfil
+          ocultarCabecera
+        />
+      </div>
+    </div>
   );
 }
 

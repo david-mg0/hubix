@@ -1,6 +1,7 @@
 import { type FormEvent, type ReactNode, useCallback, useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { ChevronDownIcon } from "lucide-react";
+import { cn } from "cn";
 import {
   abrirReclamacionServicio,
   asignarTecnicoServicio,
@@ -26,7 +27,6 @@ import {
   esPendienteInforme,
   fechaCorta,
   fechaDia,
-  horaCorta,
   tituloEstado,
   tituloTipoInforme,
 } from "../../utilidades/formato";
@@ -46,7 +46,7 @@ import {
 } from "@/components/ui/select";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Textarea } from "@/components/ui/textarea";
-import { Avatar, Pastilla } from "../../vista-lista/VistaLista";
+import { Pastilla } from "../../vista-lista/VistaLista";
 import "./servicio-detalle.css";
 
 type Props = {
@@ -142,8 +142,12 @@ export function ServicioDetalle({ servicioId, tecnicos = [], volverA }: Props) {
   const k = estado.toLowerCase();
   const cerrado = k === "cerrado" || k === "cancelado";
   const miLado = rol === "cliente" ? "cliente" : "proveedor";
+<<<<<<< HEAD
+  const yaCalifique = detalle.calificaciones.some((c) => c.lado === miLado);
+=======
   const yaCalifique = detalle.calificaciones.some((c) => c.lado === miLado && !c.es_automatica);
   const leyenda = leyendaAvance(rol, k, detalle.tecnico);
+>>>>>>> 2292969e032026aaf1771a69c05b6b40329c1e8b
   const asignar = puedeAsignar(rol, k, detalle.tecnico_usuario_id, usuario);
   const iniciar = puedeIniciar(rol, k, detalle.tecnico_usuario_id, usuario);
   const terminar = puedeTerminar(rol, k, detalle.tecnico_usuario_id, usuario);
@@ -210,9 +214,6 @@ export function ServicioDetalle({ servicioId, tecnicos = [], volverA }: Props) {
               })}
             </ol>
           ) : null}
-          {leyenda && !asignar && !iniciar && !terminar && !informe ? (
-            <p className="ficha-etapas-leyenda">{leyenda}</p>
-          ) : null}
           <div className="ficha-caso-intro">
             <h2 id="ficha-caso" className="ficha-kicker">
               Descripción
@@ -234,7 +235,6 @@ export function ServicioDetalle({ servicioId, tecnicos = [], volverA }: Props) {
             <div className="ficha-hecho">
               <span>Creado</span>
               <strong>{fechaDia(detalle.creado_en)}</strong>
-              {horaCorta(detalle.creado_en) ? <em>{horaCorta(detalle.creado_en)}</em> : null}
             </div>
             {detalle.plazo_inicio_horas || detalle.modalidad ? (
               <div className="ficha-hecho">
@@ -247,6 +247,40 @@ export function ServicioDetalle({ servicioId, tecnicos = [], volverA }: Props) {
               </div>
             ) : null}
           </div>
+<<<<<<< HEAD
+          {detalle.informe || detalle.calificaciones.length > 0 ? (
+            <div
+              className={cn(
+                "ficha-bloques-fila",
+                detalle.informe && detalle.calificaciones.length > 0 && "ficha-bloques-fila--dos",
+              )}
+            >
+              {detalle.informe ? (
+                <div className="ficha-bloque">
+                  <h3>Informe de servicio</h3>
+                  <p className="ficha-bloque-meta">
+                    {tituloTipoInforme(detalle.informe.tipo)}
+                    {detalle.informe.detalle_pieza ? ` · Pieza: ${detalle.informe.detalle_pieza}` : ""}
+                    {detalle.informe.fecha ? ` · ${fechaCorta(detalle.informe.fecha)}` : ""}
+                  </p>
+                  <p>{detalle.informe.descripcion}</p>
+                </div>
+              ) : null}
+              {detalle.calificaciones.length > 0 ? (
+                <div className="ficha-bloque">
+                  <h3>Calificaciones</h3>
+                  <div className="ficha-califs">
+                    {detalle.calificaciones.map((c) => (
+                      <div key={c.id} className="ficha-calif">
+                        <span>{c.lado === "cliente" ? "Cliente" : "Proveedor"}</span>
+                        <strong>
+                          <span className="ficha-estrellas">{estrellas(Number(c.valor))}</span>{" "}
+                          {Number(c.valor).toFixed(1)}
+                        </strong>
+                        {c.comentario ? <p>{c.comentario}</p> : null}
+                      </div>
+                    ))}
+=======
           <GaleriaFotos fotos={detalle.fotos_solicitud} etiqueta="Fotos de la solicitud" />
           {detalle.equipos && detalle.equipos.length > 0 ? (
             <p className="ayuda">
@@ -290,12 +324,30 @@ export function ServicioDetalle({ servicioId, tecnicos = [], volverA }: Props) {
                       )}
                     </strong>
                     {c.comentario ? <p>{c.comentario}</p> : null}
+>>>>>>> 2292969e032026aaf1771a69c05b6b40329c1e8b
                   </div>
-                ))}
-              </div>
+                </div>
+              ) : null}
             </div>
           ) : null}
+<<<<<<< HEAD
+          <div className="ficha-hechos ficha-hechos-partes" aria-label="Participantes">
+            <div className="ficha-hecho">
+              <span>Cliente</span>
+              <strong>{detalle.cliente}</strong>
+            </div>
+            <div className="ficha-hecho">
+              <span>Proveedor</span>
+              <strong>{detalle.proveedor}</strong>
+            </div>
+            <div className="ficha-hecho">
+              <span>Técnico</span>
+              <strong>{detalle.tecnico || "Sin asignar"}</strong>
+            </div>
+          </div>
+=======
           </BarraScroll>
+>>>>>>> 2292969e032026aaf1771a69c05b6b40329c1e8b
         </section>
 
         {hayHerramientas ? (
@@ -369,6 +421,8 @@ function Herramienta({ titulo, defaultOpen = true, children }: { titulo: string;
   );
 }
 
+<<<<<<< HEAD
+=======
 function Parte({ etiqueta, nombre, vacio = "—" }: { etiqueta: string; nombre: string | null; vacio?: string }) {
   return (
     <div className="ficha-parte">
@@ -402,6 +456,7 @@ function leyendaAvance(rol: string, estado: string, tecnico: string | null): str
   return "";
 }
 
+>>>>>>> 2292969e032026aaf1771a69c05b6b40329c1e8b
 function FormAsignar({
   ocupado,
   usuario,

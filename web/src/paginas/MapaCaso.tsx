@@ -42,13 +42,19 @@ export function MapaCaso({
   direccion,
   lat,
   lng,
+<<<<<<< HEAD
+=======
   ilustrativo = false,
+>>>>>>> 2292969e032026aaf1771a69c05b6b40329c1e8b
 }: {
   direccion: string;
   lat?: number | string | null;
   lng?: number | string | null;
+<<<<<<< HEAD
+=======
   /** Sin zoom ni teclado: el mapa es ilustración, no un widget anidado. */
   ilustrativo?: boolean;
+>>>>>>> 2292969e032026aaf1771a69c05b6b40329c1e8b
 }) {
   const contenedor = useRef<HTMLDivElement>(null);
   const mapa = useRef<L.Map | null>(null);
@@ -80,10 +86,26 @@ export function MapaCaso({
     const timeout = window.setTimeout(() => control.abort(), 6000);
     async function buscar() {
       try {
+<<<<<<< HEAD
+        const url = new URL("https://nominatim.openstreetmap.org/search");
+        url.searchParams.set("format", "jsonv2");
+        url.searchParams.set("limit", "1");
+        url.searchParams.set("q", direccion);
+        const respuesta = await fetch(url.toString(), {
+          headers: { Accept: "application/json" },
+          signal: control.signal,
+        });
+        if (!respuesta.ok) throw new Error();
+        const datos = (await respuesta.json()) as Array<{ lat: string; lon: string }>;
+        if (!activo) return;
+        if (datos[0]) {
+          setPunto({ lat: Number(datos[0].lat), lng: Number(datos[0].lon) });
+=======
         const datos = await geocodificarDireccion(direccion, { signal: control.signal });
         if (!activo) return;
         if (datos.latitud != null && datos.longitud != null) {
           setPunto({ lat: datos.latitud, lng: datos.longitud });
+>>>>>>> 2292969e032026aaf1771a69c05b6b40329c1e8b
           setNota("Ubicación aproximada según la dirección.");
         } else {
           setPunto({ lat: 32.5149, lng: -117.0382 });
@@ -110,6 +132,12 @@ export function MapaCaso({
     const instancia = L.map(contenedor.current, {
       center: TIJUANA,
       zoom: 12,
+<<<<<<< HEAD
+      zoomControl: true,
+      attributionControl: true,
+    });
+    L.tileLayer(TESELA, { attribution: ATRIBUCION, maxZoom: 19 }).addTo(instancia);
+=======
       zoomControl: !ilustrativo,
       attributionControl: !ilustrativo,
       dragging: !ilustrativo,
@@ -124,6 +152,7 @@ export function MapaCaso({
       instancia.getContainer().tabIndex = -1;
       instancia.getContainer().setAttribute("aria-hidden", "true");
     }
+>>>>>>> 2292969e032026aaf1771a69c05b6b40329c1e8b
     mapa.current = instancia;
 
     const resize = () => instancia.invalidateSize();
@@ -138,12 +167,27 @@ export function MapaCaso({
       mapa.current = null;
       marcador.current = null;
     };
+<<<<<<< HEAD
+  }, []);
+=======
   }, [ilustrativo]);
+>>>>>>> 2292969e032026aaf1771a69c05b6b40329c1e8b
 
   useEffect(() => {
     const instancia = mapa.current;
     if (!instancia || !punto) return;
     if (marcador.current) marcador.current.remove();
+<<<<<<< HEAD
+    const m = L.marker([punto.lat, punto.lng], { icon: pinIcon() }).addTo(instancia);
+    m.bindPopup(direccion || "Ubicación del servicio").openPopup();
+    marcador.current = m;
+    instancia.flyTo([punto.lat, punto.lng], 15, { duration: 0.45 });
+  }, [punto, direccion]);
+
+  return (
+    <div className="mapa-caso-envoltura">
+      <div ref={contenedor} className="mapa-caso" role="img" aria-label="Mapa de la ubicación del servicio" />
+=======
     const m = L.marker([punto.lat, punto.lng], {
       icon: pinIcon(),
       keyboard: !ilustrativo,
@@ -164,6 +208,7 @@ export function MapaCaso({
         role={ilustrativo ? undefined : "region"}
         aria-label={ilustrativo ? undefined : "Mapa de la ubicación del servicio"}
       />
+>>>>>>> 2292969e032026aaf1771a69c05b6b40329c1e8b
       <p className="mapa-caso-nota">{nota}</p>
     </div>
   );
@@ -171,9 +216,16 @@ export function MapaCaso({
 
 function pinIcon(): L.DivIcon {
   return L.divIcon({
+<<<<<<< HEAD
+    className: "",
+    iconSize: [26, 26],
+    iconAnchor: [13, 26],
+    html: `<span style="display:block;width:26px;height:26px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#306998;border:3px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.45);"></span>`,
+=======
     className: "nx-pin-wrap",
     iconSize: [26, 26],
     iconAnchor: [13, 26],
     html: `<span class="nx-pin"></span>`,
+>>>>>>> 2292969e032026aaf1771a69c05b6b40329c1e8b
   });
 }

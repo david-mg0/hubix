@@ -116,16 +116,6 @@
   font-weight: 500;
 }
 
-.ficha-etapas-leyenda {
-  margin: 0;
-  padding: 8px 20px 12px;
-  border-bottom: 1px solid var(--ficha-line);
-  color: var(--ficha-muted);
-  font-size: 13px;
-  line-height: 1.45;
-  text-align: center;
-}
-
 .ficha-kicker {
   margin: 0;
   font-family: var(--fuente-cuerpo);
@@ -143,8 +133,7 @@
 }
 
 .ficha-caso-intro,
-.ficha-bloque,
-.ficha-partes {
+.ficha-bloque {
   padding: 16px 20px;
 }
 
@@ -153,6 +142,11 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
   border-top: 1px solid var(--ficha-line);
   border-bottom: 1px solid var(--ficha-line);
+}
+
+.ficha-hechos-partes {
+  border-top: 1px solid var(--ficha-line);
+  border-bottom: 0;
 }
 
 .ficha-hecho {
@@ -233,6 +227,36 @@
   white-space: nowrap;
 }
 
+.ficha-bloques-fila {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  border-top: 1px solid var(--ficha-line);
+}
+
+.ficha-bloques-fila--dos {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+
+.ficha-bloques-fila .ficha-bloque {
+  border-top: 0;
+  min-width: 0;
+}
+
+.ficha-bloques-fila--dos .ficha-bloque + .ficha-bloque {
+  border-left: 1px solid var(--ficha-line);
+}
+
+@media (max-width: 720px) {
+  .ficha-bloques-fila--dos {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ficha-bloques-fila--dos .ficha-bloque + .ficha-bloque {
+    border-left: 0;
+    border-top: 1px solid var(--ficha-line);
+  }
+}
+
 .ficha-bloque {
   border-top: 1px solid var(--ficha-line);
 }
@@ -258,14 +282,20 @@
 
 .ficha-califs {
   display: flex;
-  flex-direction: column;
-  gap: 10px;
+  flex-flow: row wrap;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 16px 32px;
 }
 
 .ficha-calif {
   display: flex;
   flex-direction: column;
+  align-items: center;
   gap: 2px;
+  flex: 0 1 auto;
+  min-width: 0;
+  text-align: center;
 }
 
 .ficha-calif span {

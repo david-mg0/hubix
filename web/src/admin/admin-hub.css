@@ -1036,6 +1036,14 @@
   color: var(--hub-faint);
 }
 
+.marco-admin .vista-usuario-detalle .ficha-crm-tab-cuentas {
+  max-width: 40rem;
+}
+
+.marco-admin .vista-usuario-detalle .ficha-crm-tab-cuentas .ficha-crm-seccion-nota {
+  margin: 0 0 12px;
+}
+
 .marco-admin .vista-usuario-detalle .ficha-cuentas-asociadas {
   list-style: none;
   margin: 0 0 12px;
