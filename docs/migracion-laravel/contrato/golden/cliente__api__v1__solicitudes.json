@@ -1,0 +1,455 @@
+{
+  "rol": "cliente",
+  "path": "/api/v1/solicitudes",
+  "status": 200,
+  "body": [
+    {
+      "id": "f7e15894-4606-4feb-8a86-ce77640cce47",
+      "titulo": "La impresora del mostrador sigue sacando hojas en blanco",
+      "descripcion": "Es una Brother HL-L2460DW. Cambiamos tóner y no cambió nada. El técnico confirmó visita a las 10:00 del jueves y a las 13:00 nadie había llegado. El mostrador cobra sin ticket.",
+      "categoria_id": "a4bea911-0935-4402-b971-0fcaa1048801",
+      "categoria": "Soporte técnico",
+      "estado": "asignada",
+      "datos_cerrados": true,
+      "creado_en": "2026-12-07T00:18:36.041449Z",
+      "ubicacion": {
+        "id": "55959e27-d907-4a9f-8f37-9d57e3a742cd",
+        "calle_numero": "Paseo Pedregal 220-B",
+        "colonia": "Playas de Tijuana",
+        "ciudad": "Tijuana",
+        "estado": "Baja California",
+        "codigo_postal": "22504",
+        "latitud": 32.5305,
+        "longitud": -117.1173
+      },
+      "equipos": [
+        {
+          "id": "37e15811-c43d-466c-bed1-6d8d7c04e381",
+          "perfil_cliente_id": "22ed7119-c30c-4e0b-842a-704d0ce763cb",
+          "nombre": "Impresora Brother HL-L2460DW",
+          "tipo": "impresora",
+          "marca": "Brother",
+          "modelo": "HL-L2460DW",
+          "estado": "en_mantenimiento"
+        }
+      ],
+      "clasificacion_pendiente": false,
+      "intencion": "arreglar",
+      "sintoma": "no_seguro",
+      "fotos": [],
+      "sin_cobertura": false
+    },
+    {
+      "id": "e7dffc04-557e-4a97-b8a8-56564e393e83",
+      "titulo": "Instalar repetidor Wi-Fi en la bodega de Otay",
+      "descripcion": "En la bodega de Otay no pega la red de la oficina. Queríamos un repetidor o un punto de acceso. Al final ya no se pudo ese día: había inventario y no dejaban pasar.",
+      "categoria_id": "8bf9f085-59c7-4c6d-9975-20ddf69501dc",
+      "categoria": "Redes",
+      "estado": "cancelada",
+      "datos_cerrados": true,
+      "creado_en": "2026-12-07T00:18:36.041449Z",
+      "ubicacion": {
+        "id": "83d981cc-db3c-4d21-bc4e-67e339af9658",
+        "calle_numero": "Blvd. Lázaro Cárdenas 1850",
+        "colonia": "Otay Constituyentes",
+        "ciudad": "Tijuana",
+        "estado": "Baja California",
+        "codigo_postal": "22457",
+        "latitud": 32.5476,
+        "longitud": -116.938
+      },
+      "equipos": [],
+      "clasificacion_pendiente": false,
+      "intencion": "instalar",
+      "sintoma": "red",
+      "fotos": [],
+      "sin_cobertura": false
+    },
+    {
+      "id": "c52e2f44-0b60-45f7-b5dd-7a32b22ecb99",
+      "titulo": "Formatear e instalar Windows 11 en caja 2",
+      "descripcion": "La PC de caja 2 (HP ProDesk) está lentísima y el Punto de Venta se cierra solo. Queremos formateo, Windows 11 Pro y dejar instalado el soft de SoftRestaurant.",
+      "categoria_id": "3cb1f55e-fe07-4be2-b804-b4fc5487cab8",
+      "categoria": "Software",
+      "estado": "asignada",
+      "datos_cerrados": true,
+      "creado_en": "2026-12-07T00:18:36.041449Z",
+      "ubicacion": {
+        "id": "ab4b1cdb-7202-4c44-8af9-3d5dfd30d367",
+        "calle_numero": "Av. Revolución 1480",
+        "colonia": "Zona Centro",
+        "ciudad": "Tijuana",
+        "estado": "Baja California",
+        "codigo_postal": "22000",
+        "latitud": 32.5149,
+        "longitud": -117.0382
+      },
+      "equipos": [
+        {
+          "id": "36d05c47-ef5f-414f-8fc8-12c7a67d1c2a",
+          "perfil_cliente_id": "22ed7119-c30c-4e0b-842a-704d0ce763cb",
+          "nombre": "HP ProDesk caja 2 (Playas)",
+          "tipo": "desktop",
+          "marca": "HP",
+          "modelo": "ProDesk 400 G9",
+          "estado": "en_mantenimiento"
+        }
+      ],
+      "clasificacion_pendiente": false,
+      "intencion": "instalar",
+      "sintoma": "pos",
+      "fotos": [],
+      "sin_cobertura": false
+    },
+    {
+      "id": "ae5a796b-0dfc-4ed3-98a7-761fb931924b",
+      "titulo": "Revisión de cámaras en el estacionamiento",
+      "descripcion": "Dos cámaras del estacionamiento (Hikvision) dejaron de grabar el viernes. El técnico ya vino, las dejó funcionando, pero no ha subido el informe y no podemos cerrar.",
+      "categoria_id": "31a3ebdb-e492-4022-a424-cf404b54713b",
+      "categoria": "Ciberseguridad",
+      "estado": "asignada",
+      "datos_cerrados": true,
+      "creado_en": "2026-12-07T00:18:36.041449Z",
+      "ubicacion": {
+        "id": "1cb0b6c5-201d-462c-9c55-783ffc4ff6bd",
+        "calle_numero": "Av. Revolución 1480",
+        "colonia": "Zona Centro",
+        "ciudad": "Tijuana",
+        "estado": "Baja California",
+        "codigo_postal": "22000",
+        "latitud": 32.5149,
+        "longitud": -117.0382
+      },
+      "equipos": [],
+      "clasificacion_pendiente": false,
+      "intencion": "arreglar",
+      "sintoma": "sin_internet",
+      "fotos": [],
+      "sin_cobertura": false
+    },
+    {
+      "id": "9113beaa-fad1-43da-8c67-ffd56c198d64",
+      "titulo": "Laptop del almacén no enciende",
+      "descripcion": "Es una Dell Latitude 5540. El viernes hubo un corte de luz y desde entonces no da señal, ni siquiera el LED de carga. La necesitamos para el inventario del lunes.",
+      "categoria_id": "0812bbe1-bacb-4fd6-84e2-995ff0005a61",
+      "categoria": "Hardware",
+      "estado": "abierta",
+      "datos_cerrados": true,
+      "creado_en": "2026-12-07T00:18:36.041449Z",
+      "ubicacion": {
+        "id": "7bb051eb-e432-4d8d-a028-320524e09e66",
+        "calle_numero": "Paseo Pedregal 220-B",
+        "colonia": "Playas de Tijuana",
+        "ciudad": "Tijuana",
+        "estado": "Baja California",
+        "codigo_postal": "22504",
+        "latitud": 32.5305,
+        "longitud": -117.1173
+      },
+      "equipos": [
+        {
+          "id": "47250849-200c-4d97-8cb0-d8f770b54cf1",
+          "perfil_cliente_id": "22ed7119-c30c-4e0b-842a-704d0ce763cb",
+          "nombre": "Dell Latitude 5540 (almacén)",
+          "tipo": "laptop",
+          "marca": "Dell",
+          "modelo": "Latitude 5540",
+          "estado": "en_mantenimiento"
+        }
+      ],
+      "clasificacion_pendiente": false,
+      "intencion": "arreglar",
+      "sintoma": "no_enciende",
+      "fotos": [],
+      "sin_cobertura": false
+    },
+    {
+      "id": "8272e5a6-7df7-4bb3-86b3-a831259b23c0",
+      "titulo": "Limpieza y respaldo del NAS de la oficina",
+      "descripcion": "El Synology DS223 ya no deja entrar desde la red. Pedimos limpieza, revisión de discos y un respaldo en un disco externo que nosotros ponemos.",
+      "categoria_id": "a4bea911-0935-4402-b971-0fcaa1048801",
+      "categoria": "Soporte técnico",
+      "estado": "cerrada",
+      "datos_cerrados": true,
+      "creado_en": "2026-12-07T00:18:36.041449Z",
+      "ubicacion": {
+        "id": "6d30c268-e9e6-49c5-99e3-400f7382b2ae",
+        "calle_numero": "Paseo de los Héroes 9350 int. 4",
+        "colonia": "Zona Río",
+        "ciudad": "Tijuana",
+        "estado": "Baja California",
+        "codigo_postal": "22010",
+        "latitud": 32.5301,
+        "longitud": -117.0198
+      },
+      "equipos": [
+        {
+          "id": "a0915e5b-b687-46b9-92db-53dc00f1503f",
+          "perfil_cliente_id": "22ed7119-c30c-4e0b-842a-704d0ce763cb",
+          "nombre": "NAS Synology DS223 (café)",
+          "tipo": "red",
+          "marca": "Synology",
+          "modelo": "DS223",
+          "estado": "activo"
+        }
+      ],
+      "clasificacion_pendiente": false,
+      "intencion": "arreglar",
+      "sintoma": "no_seguro",
+      "fotos": [],
+      "sin_cobertura": false
+    },
+    {
+      "id": "79244aba-193c-48c7-8d1f-6276689cce6e",
+      "titulo": "El iPad del menú no carga las fotos",
+      "descripcion": "El iPad de mostrador tarda minutos en abrir el PDF del menú. Ya se reinició y se liberó espacio. Queremos a Nora otra vez; ya nos arregló el teclado de la Pavilion.",
+      "categoria_id": "a4bea911-0935-4402-b971-0fcaa1048801",
+      "categoria": "Soporte técnico",
+      "estado": "abierta",
+      "datos_cerrados": false,
+      "creado_en": "2026-12-07T00:18:36.041449Z",
+      "ubicacion": {
+        "id": "149dd153-9f1d-46ad-a10a-23e90417a859",
+        "calle_numero": "Paseo Pedregal 220-B",
+        "colonia": "Playas de Tijuana",
+        "ciudad": "Tijuana",
+        "estado": "Baja California",
+        "codigo_postal": "22504",
+        "latitud": 32.5305,
+        "longitud": -117.1173
+      },
+      "equipos": [
+        {
+          "id": "db13ed6c-9618-499e-a444-1443113f90f8",
+          "perfil_cliente_id": "22ed7119-c30c-4e0b-842a-704d0ce763cb",
+          "nombre": "iPad de mostrador (9ª gen)",
+          "tipo": "otro",
+          "marca": "Apple",
+          "modelo": "iPad 9ª gen",
+          "estado": "en_mantenimiento"
+        }
+      ],
+      "clasificacion_pendiente": false,
+      "intencion": "arreglar",
+      "sintoma": "lento",
+      "fotos": [],
+      "sin_cobertura": false
+    },
+    {
+      "id": "75b53d71-6529-498c-b33f-2231b142b617",
+      "titulo": "Reparar la laptop del café en Rosarito",
+      "descripcion": "Es una HP Pavilion que usamos para el menú y Square. Se mojó un poco de café en el teclado; ahora algunas teclas no responden y el click del trackpad está loco.",
+      "categoria_id": "0812bbe1-bacb-4fd6-84e2-995ff0005a61",
+      "categoria": "Hardware",
+      "estado": "cerrada",
+      "datos_cerrados": true,
+      "creado_en": "2026-12-07T00:18:36.041449Z",
+      "ubicacion": {
+        "id": "736651ee-5301-4030-97f3-e0fcfcd57989",
+        "calle_numero": "Blvd. Benito Juárez 2108",
+        "colonia": "Centro",
+        "ciudad": "Playas de Rosarito",
+        "estado": "Baja California",
+        "codigo_postal": "22710",
+        "latitud": 32.366,
+        "longitud": -117.0618
+      },
+      "equipos": [
+        {
+          "id": "b8b641d6-9dfe-4d20-a947-d2aff70f374a",
+          "perfil_cliente_id": "22ed7119-c30c-4e0b-842a-704d0ce763cb",
+          "nombre": "HP Pavilion 15-eh (café Rosarito)",
+          "tipo": "laptop",
+          "marca": "HP",
+          "modelo": "Pavilion 15-eh",
+          "estado": "en_mantenimiento"
+        }
+      ],
+      "clasificacion_pendiente": false,
+      "intencion": "arreglar",
+      "sintoma": "no_seguro",
+      "fotos": [],
+      "sin_cobertura": false
+    },
+    {
+      "id": "65a0187c-edc8-445c-8bd6-35e77a64396d",
+      "titulo": "Mantenimiento del teclado que Nora ya reparó",
+      "descripcion": "La Pavilion del café otra vez tiene la tecla espacio dura. No es derrame; parece polvo de harina. Queremos a Nora, ya conoce el equipo.",
+      "categoria_id": "0812bbe1-bacb-4fd6-84e2-995ff0005a61",
+      "categoria": "Hardware",
+      "estado": "asignada",
+      "datos_cerrados": true,
+      "creado_en": "2026-12-07T00:18:36.041449Z",
+      "ubicacion": {
+        "id": "d1043141-6e74-4c43-bac1-052c900ed5a5",
+        "calle_numero": "Blvd. Benito Juárez 2108",
+        "colonia": "Centro",
+        "ciudad": "Playas de Rosarito",
+        "estado": "Baja California",
+        "codigo_postal": "22710",
+        "latitud": 32.366,
+        "longitud": -117.0618
+      },
+      "equipos": [
+        {
+          "id": "b8b641d6-9dfe-4d20-a947-d2aff70f374a",
+          "perfil_cliente_id": "22ed7119-c30c-4e0b-842a-704d0ce763cb",
+          "nombre": "HP Pavilion 15-eh (café Rosarito)",
+          "tipo": "laptop",
+          "marca": "HP",
+          "modelo": "Pavilion 15-eh",
+          "estado": "en_mantenimiento"
+        }
+      ],
+      "clasificacion_pendiente": false,
+      "intencion": "arreglar",
+      "sintoma": "no_seguro",
+      "fotos": [],
+      "sin_cobertura": false
+    },
+    {
+      "id": "601b4eae-7fef-41e7-83e1-936a2d6ad544",
+      "titulo": "No se presentó el técnico el martes en Playas",
+      "descripcion": "Habíamos quedado a las 11:00 para revisar el switch de recepción. Nadie llegó. Ese día se cayó la red otra vez a las 16:30.",
+      "categoria_id": "8bf9f085-59c7-4c6d-9975-20ddf69501dc",
+      "categoria": "Redes",
+      "estado": "asignada",
+      "datos_cerrados": true,
+      "creado_en": "2026-12-07T00:18:36.041449Z",
+      "ubicacion": {
+        "id": "bd31e2af-9e3b-4d7f-aafd-bfd0d13b689e",
+        "calle_numero": "Paseo Pedregal 220-B",
+        "colonia": "Playas de Tijuana",
+        "ciudad": "Tijuana",
+        "estado": "Baja California",
+        "codigo_postal": "22504",
+        "latitud": 32.5305,
+        "longitud": -117.1173
+      },
+      "equipos": [
+        {
+          "id": "92c833af-f5d5-40e8-97c3-a1d6bd5d37b5",
+          "perfil_cliente_id": "22ed7119-c30c-4e0b-842a-704d0ce763cb",
+          "nombre": "Switch TP-Link 8 puertos (recepción)",
+          "tipo": "red",
+          "marca": "TP-Link",
+          "modelo": "TL-SG108",
+          "estado": "en_mantenimiento"
+        }
+      ],
+      "clasificacion_pendiente": false,
+      "intencion": "arreglar",
+      "sintoma": "sin_internet",
+      "fotos": [],
+      "sin_cobertura": false
+    },
+    {
+      "id": "5c5c4fcf-3b2f-4a99-b714-870c56eb2acf",
+      "titulo": "La red de recepción se cae cada tarde",
+      "descripcion": "Desde el lunes la red de la recepción pierde conexión entre las 16:00 y las 18:00. Las tres cajas se quedan sin sistema y hay que cobrar a mano. Ya se reinició el módem Telmex tres veces y el problema vuelve.",
+      "categoria_id": "8bf9f085-59c7-4c6d-9975-20ddf69501dc",
+      "categoria": "Redes",
+      "estado": "abierta",
+      "datos_cerrados": false,
+      "creado_en": "2026-12-07T00:18:36.041449Z",
+      "ubicacion": {
+        "id": "77358e5a-8e2d-4bd9-ad8e-6b2f84bb5508",
+        "calle_numero": "Paseo Pedregal 220-B",
+        "colonia": "Playas de Tijuana",
+        "ciudad": "Tijuana",
+        "estado": "Baja California",
+        "codigo_postal": "22504",
+        "latitud": 32.5305,
+        "longitud": -117.1173
+      },
+      "equipos": [
+        {
+          "id": "92c833af-f5d5-40e8-97c3-a1d6bd5d37b5",
+          "perfil_cliente_id": "22ed7119-c30c-4e0b-842a-704d0ce763cb",
+          "nombre": "Switch TP-Link 8 puertos (recepción)",
+          "tipo": "red",
+          "marca": "TP-Link",
+          "modelo": "TL-SG108",
+          "estado": "en_mantenimiento"
+        }
+      ],
+      "clasificacion_pendiente": false,
+      "intencion": "arreglar",
+      "sintoma": "sin_internet",
+      "fotos": [],
+      "sin_cobertura": false
+    },
+    {
+      "id": "397bad69-db31-4705-a778-25d28576b840",
+      "titulo": "Cambio de fuente en la PC de diseño",
+      "descripcion": "La workstation de diseño (Dell OptiPlex) se apaga sola a los diez minutos. Huele a quemado por la parte de atrás. Pedimos cambio de fuente y prueba con Photoshop.",
+      "categoria_id": "0812bbe1-bacb-4fd6-84e2-995ff0005a61",
+      "categoria": "Hardware",
+      "estado": "cerrada",
+      "datos_cerrados": true,
+      "creado_en": "2026-12-07T00:18:36.041449Z",
+      "ubicacion": {
+        "id": "5b6e7748-1f70-4ea3-a028-ef80c7ef8dd5",
+        "calle_numero": "Paseo de los Héroes 9350 int. 4",
+        "colonia": "Zona Río",
+        "ciudad": "Tijuana",
+        "estado": "Baja California",
+        "codigo_postal": "22010",
+        "latitud": 32.5301,
+        "longitud": -117.0198
+      },
+      "equipos": [
+        {
+          "id": "ec7be703-03b3-4d3d-8371-e5b3243062c0",
+          "perfil_cliente_id": "22ed7119-c30c-4e0b-842a-704d0ce763cb",
+          "nombre": "Dell OptiPlex (diseño de menú)",
+          "tipo": "desktop",
+          "marca": "Dell",
+          "modelo": "OptiPlex 3090",
+          "estado": "activo"
+        }
+      ],
+      "clasificacion_pendiente": false,
+      "intencion": "arreglar",
+      "sintoma": "no_enciende",
+      "fotos": [],
+      "sin_cobertura": false
+    },
+    {
+      "id": "2a31d726-2362-416b-a948-9e7fcb2074f2",
+      "titulo": "La térmica de tickets atasca el papel",
+      "descripcion": "La Brother del mostrador jala dos hojas y el ticket sale cortado. Cambiamos el rollo y no cambió. El café abre a las 7 y no podemos cobrar con ticket.",
+      "categoria_id": "0812bbe1-bacb-4fd6-84e2-995ff0005a61",
+      "categoria": "Hardware",
+      "estado": "abierta",
+      "datos_cerrados": true,
+      "creado_en": "2026-12-07T00:18:36.041449Z",
+      "ubicacion": {
+        "id": "1f3728dd-f3eb-472c-b774-6ad6daf871dd",
+        "calle_numero": "Paseo Pedregal 220-B",
+        "colonia": "Playas de Tijuana",
+        "ciudad": "Tijuana",
+        "estado": "Baja California",
+        "codigo_postal": "22504",
+        "latitud": 32.5305,
+        "longitud": -117.1173
+      },
+      "equipos": [
+        {
+          "id": "37e15811-c43d-466c-bed1-6d8d7c04e381",
+          "perfil_cliente_id": "22ed7119-c30c-4e0b-842a-704d0ce763cb",
+          "nombre": "Impresora Brother HL-L2460DW",
+          "tipo": "impresora",
+          "marca": "Brother",
+          "modelo": "HL-L2460DW",
+          "estado": "en_mantenimiento"
+        }
+      ],
+      "clasificacion_pendiente": false,
+      "intencion": "arreglar",
+      "sintoma": "no_seguro",
+      "fotos": [],
+      "sin_cobertura": false
+    }
+  ]
+}

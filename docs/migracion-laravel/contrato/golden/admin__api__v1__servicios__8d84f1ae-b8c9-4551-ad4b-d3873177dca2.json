@@ -1,0 +1,8 @@
+{
+  "rol": "admin",
+  "path": "/api/v1/servicios/8d84f1ae-b8c9-4551-ad4b-d3873177dca2",
+  "status": 404,
+  "body": {
+    "detail": "No existe ese servicio"
+  }
+}

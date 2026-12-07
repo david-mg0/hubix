@@ -1,0 +1,45 @@
+{
+  "rol": "admin",
+  "path": "/api/v1/admin/trabajos/5c5c4fcf-3b2f-4a99-b714-870c56eb2acf",
+  "status": 200,
+  "body": {
+    "solicitud": {
+      "id": "5c5c4fcf-3b2f-4a99-b714-870c56eb2acf",
+      "titulo": "La red de recepción se cae cada tarde",
+      "descripcion": "Desde el lunes la red de la recepción pierde conexión entre las 16:00 y las 18:00. Las tres cajas se quedan sin sistema y hay que cobrar a mano. Ya se reinició el módem Telmex tres veces y el problema vuelve.",
+      "estado": "abierta",
+      "categoria": "Redes",
+      "categoria_id": "8bf9f085-59c7-4c6d-9975-20ddf69501dc",
+      "cliente": "Daniela Camacho",
+      "perfil_cliente_id": "22ed7119-c30c-4e0b-842a-704d0ce763cb",
+      "dirigida_a_perfil_proveedor_id": null,
+      "datos_cerrados": false,
+      "creado_en": "2026-12-07T00:18:36.041449Z",
+      "clasificacion_pendiente": false,
+      "intencion": "arreglar",
+      "sintoma": "sin_internet",
+      "ubicacion": {
+        "id": "77358e5a-8e2d-4bd9-ad8e-6b2f84bb5508",
+        "calle_numero": "Paseo Pedregal 220-B",
+        "colonia": "Playas de Tijuana",
+        "ciudad": "Tijuana",
+        "estado": "Baja California",
+        "codigo_postal": "22504"
+      }
+    },
+    "participaciones": [
+      {
+        "id": "0d9aab4e-cde7-410a-90cc-c22fe6b6ec1a",
+        "perfil_proveedor_id": "85921269-a546-47a5-9f1a-999cf2758380",
+        "proveedor": "Omar Quiroz — Técnico",
+        "estado": "pendiente",
+        "aceptada_en": "2026-12-07T00:19:01.712326Z"
+      }
+    ],
+    "cotizaciones": [],
+    "servicio": null,
+    "reclamaciones": [],
+    "marcas": [],
+    "historial_perfiles": null
+  }
+}

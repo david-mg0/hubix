@@ -1,0 +1,8 @@
+{
+  "rol": "proveedor",
+  "path": "/api/v1/clientes/1893cb11-46a7-4253-9de6-1a0e334d98f6/historial",
+  "status": 403,
+  "body": {
+    "detail": "Sin servicio activo no hay acceso al historial de ese cliente"
+  }
+}

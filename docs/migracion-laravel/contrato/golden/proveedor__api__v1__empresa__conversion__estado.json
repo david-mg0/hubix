@@ -1,0 +1,11 @@
+{
+  "rol": "proveedor",
+  "path": "/api/v1/empresa/conversion/estado",
+  "status": 200,
+  "body": {
+    "puede_pedir": false,
+    "motivo": "Hay solicitudes de servicio activas en este perfil. Ciérralas o espera a que terminen antes de pedir el cambio de tipo de cuenta.",
+    "solicitudes_activas": 8,
+    "conversion_pendiente": false
+  }
+}

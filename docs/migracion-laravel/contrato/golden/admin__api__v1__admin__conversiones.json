@@ -1,0 +1,6 @@
+{
+  "rol": "admin",
+  "path": "/api/v1/admin/conversiones",
+  "status": 200,
+  "body": []
+}

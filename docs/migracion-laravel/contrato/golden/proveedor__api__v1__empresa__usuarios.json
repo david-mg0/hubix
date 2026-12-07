@@ -1,0 +1,57 @@
+{
+  "rol": "proveedor",
+  "path": "/api/v1/empresa/usuarios",
+  "status": 200,
+  "body": [
+    {
+      "id": "d4ee2857-4232-42b3-8733-aefe7adc5aac",
+      "nombre": "Gerardo Núñez",
+      "correo": "tecnico@example.com",
+      "telefono": "6643334481",
+      "tipo_cuenta": "empresa",
+      "funcion": "tecnico",
+      "primera": false,
+      "baja_procesada": false
+    },
+    {
+      "id": "228090e1-9730-4c70-895e-20584ad7e35f",
+      "nombre": "Iván Beltrán",
+      "correo": "ivan.beltran@example.com",
+      "telefono": "6643334482",
+      "tipo_cuenta": "empresa",
+      "funcion": "tecnico",
+      "primera": false,
+      "baja_procesada": false
+    },
+    {
+      "id": "26943c26-4eea-4ff9-af16-b351111bd89c",
+      "nombre": "Karla Méndez",
+      "correo": "karla.mendez@example.com",
+      "telefono": "6642220190",
+      "tipo_cuenta": "empresa",
+      "funcion": "administrativo",
+      "primera": false,
+      "baja_procesada": false
+    },
+    {
+      "id": "09ebbeab-c2b4-4834-b10a-67198ebe2e86",
+      "nombre": "Rosa Palacios",
+      "correo": "rosa.palacios@example.com",
+      "telefono": "6643334483",
+      "tipo_cuenta": "empresa",
+      "funcion": "tecnico",
+      "primera": true,
+      "baja_procesada": false
+    },
+    {
+      "id": "4417f20e-abe6-4490-a573-aa038c84bce3",
+      "nombre": "Luis Armendáriz",
+      "correo": "proveedor@example.com",
+      "telefono": "6642220188",
+      "tipo_cuenta": "empresa",
+      "funcion": "administrativo",
+      "primera": false,
+      "baja_procesada": false
+    }
+  ]
+}

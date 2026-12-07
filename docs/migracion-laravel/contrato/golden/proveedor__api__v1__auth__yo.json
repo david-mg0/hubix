@@ -1,0 +1,15 @@
+{
+  "rol": "proveedor",
+  "path": "/api/v1/auth/yo",
+  "status": 200,
+  "body": {
+    "id": "4417f20e-abe6-4490-a573-aa038c84bce3",
+    "nombre": "Luis Armendáriz",
+    "correo": "proveedor@example.com",
+    "telefono": "6642220188",
+    "tipo_cuenta": "empresa",
+    "funcion": "administrativo",
+    "perfil_cliente_id": null,
+    "perfil_proveedor_id": "62672179-fefd-41a6-859c-0b11ed55a6f2"
+  }
+}

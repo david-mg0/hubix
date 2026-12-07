@@ -1,6 +1,6 @@
 # Cuentas de prueba
 
-Datos de la seed local (`python -m app.seed` desde `backend`). Se puede repetir: no duplica usuarios.
+Listado de cuentas demo sembradas por Laravel (`php artisan migrate --seed` desde `api/`). Se puede repetir: los seeders son idempotentes.
 
 **Contraseña de todas las cuentas:** `demo12345`
 

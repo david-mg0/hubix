@@ -1,0 +1,23 @@
+{
+  "rol": "admin",
+  "path": "/api/v1/admin/usuarios/61bc833d-6bcd-484f-9e7e-98efb5a5e2c8",
+  "status": 200,
+  "body": {
+    "id": "61bc833d-6bcd-484f-9e7e-98efb5a5e2c8",
+    "nombre": "Héctor Rivas",
+    "correo": "admin@example.com",
+    "telefono": "6641201847",
+    "tipo_cuenta": "administrador",
+    "funcion": null,
+    "perfil_cliente_id": null,
+    "perfil_proveedor_id": null,
+    "perfil_nombre": "Plataforma",
+    "perfil_tipo": null,
+    "bloqueado": false,
+    "conteo_marcas": 0,
+    "advertencias_ciclo": 0,
+    "baja_solicitada": false,
+    "baja_procesada": false,
+    "marcas": []
+  }
+}
