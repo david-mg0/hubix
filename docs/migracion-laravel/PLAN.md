@@ -1,10 +1,10 @@
 # Plan: migrar Nexora a Laravel 13 (API REST) + frontends desacoplados (React web + React Native vacío)
 
 ## Contexto
-- Backend actual: `backend/` FastAPI + SQLModel (async) + Alembic + PostgreSQL 16 (`backend/compose.yaml`, podman; usuario/clave/BD `nexora`). Prefijo `/api/v1`, `/salud` → `{"estado":"ok"}`, estáticos en `/uploads` (`backend/var/uploads`).
+- Backend legacy: `backend/` FastAPI + SQLModel (async) + Alembic. PostgreSQL 16 se levanta con `compose.yaml` en la raíz (antes `backend/compose.yaml`, Podman; usuario/clave/BD `nexora`). Prefijo `/api/v1`, `/salud` → `{"estado":"ok"}`, estáticos en `/uploads` (`backend/var/uploads`).
 - Auth: JWT HS256 Bearer (`sub` = UUID del usuario, 60 min), hash argon2id (pwdlib). `usuario_actual` (`backend/app/api/deps.py`): sin token → 401 `"Falta el token"`; token malo o `baja_procesada_en` no nulo → 401 `"Token inválido"`; perfil cliente/proveedor `bloqueado` → 403 `"El perfil está bloqueado. Contacta a Nexora"`; admin: `tipo_cuenta == administrador` si no → 403.
-- Errores esperados por el frontend (`frontend/src/api.ts` `leerError`): `{"detail": "texto"}` o, en 422, `{"detail":[{"loc":["body","campo"],"msg":"..."}]}`.
-- Frontend: `frontend/` Vite 7 + React 19 + TS + Tailwind 4 + shadcn, proxy Vite `/api`, `/salud`, `/uploads` → `http://127.0.0.1:8000`.
+- Errores esperados por el frontend (`web/src/api.ts` `leerError`): `{"detail": "texto"}` o, en 422, `{"detail":[{"loc":["body","campo"],"msg":"..."}]}`.
+- Frontend: `web/` Vite 7 + React 19 + TS + Tailwind 4 + shadcn, proxy Vite `/api`, `/salud`, `/uploads` → `http://127.0.0.1:8000`.
 
 ## Alcance EXCLUIDO (ESP32 / Dispositivo / Agente IA)
 No portar a Laravel:
@@ -16,7 +16,7 @@ No portar a Laravel:
 - `firmware/` no se toca.
 
 ## Decisiones de arquitectura
-- Estructura monorepo: `api/` (Laravel 13), `web/` (React), `mobile/` (vacío: `README.md` + `.gitkeep`). `backend/` se conserva intacto como referencia legacy.
+- Estructura monorepo: `api/` (Laravel 13), `web/` (React), `mobile/` (vacío: `README.md` + `.gitkeep`). El código `backend/` es legacy y no se necesita para ejecutar esta versión; su Compose de PostgreSQL vive en la raíz.
 - BD: contenedor PostgreSQL 16 actual con bases `nexora_api` y `nexora_api_test`.
 - Esquema: migraciones Laravel que reproducen el esquema final de `esquema_python.sql` sin tablas excluidas. PK `uuid`, enums como `string` + PHP backed enums con casts, `timestampTz`, `decimal(12,2)`, coordenadas `decimal(9,6)`/`decimal(10,6)`.
 - Auth: Laravel Sanctum tokens Bearer (`personal_access_tokens` con `uuidMorphs('tokenable')`), `HASH_DRIVER=argon2id`, expiración `ACCESS_TOKEN_EXPIRE_MINUTES`.
@@ -31,5 +31,5 @@ No portar a Laravel:
 - Fase 2: Base transversal (auth Sanctum, middlewares, servicios compartidos, `CONVENCIONES.md`, seeders idempotentes) — **COMPLETADA**.
 - Fase 3+: Migración por módulos (Cuentas, Catálogo y geo, Mercado, Servicios y expediente, Tableros y métricas) — **COMPLETADA** (74 rutas API).
 - Fase 5: Paridad global (`comparar.py`: 34/37 `[OK]`, 3 diferencias esperadas por exclusión ESP32 en `DIFERENCIAS.md`) — **COMPLETADA**.
-- Fase 6: Frontends (`frontend/` conservado por bloqueo de archivos en Windows al intentar `git mv`, adaptado con `VITE_API_URL` y sin UI ESP32/IA, `pnpm build` OK; `mobile/` vacío con `README.md` y `.gitkeep`; proxy Vite verificado con las 5 cuentas demo, smoke visual en Chrome omitido por falta de `DevToolsActivePort`) — **COMPLETADA**.
+- Fase 6: Frontends (`web/`, adaptado con `VITE_API_URL` y sin UI ESP32/IA, `pnpm build` OK; `mobile/` vacío con `README.md` y `.gitkeep`; proxy Vite verificado con las 5 cuentas demo, smoke visual en Chrome omitido por falta de `DevToolsActivePort`) — **COMPLETADA**.
 - Fase 7: Documentación (`ARRANQUE.md`) y cierre — **COMPLETADA**.

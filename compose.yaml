@@ -12,3 +12,4 @@ services:
 
 volumes:
   nexora_pg:
+    name: backend_nexora_pg

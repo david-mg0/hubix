@@ -1,6 +1,6 @@
 # Arranque de Nexora
 
-Tres piezas desacopladas: base de datos PostgreSQL, API REST en Laravel 13 (`api/`) y frontend React (`frontend/`). La carpeta `mobile/` queda reservada y vacía para el futuro cliente React Native (Expo), y `backend/` (Python/FastAPI) se conserva únicamente como referencia legacy.
+Tres piezas desacopladas: base de datos PostgreSQL, API REST en Laravel 13 (`api/`) y frontend React (`web/`). La carpeta `mobile/` queda reservada y vacía para el futuro cliente React Native (Expo). El backend Python/FastAPI de `backend/` es legacy y no se necesita para ejecutar esta versión.
 
 ## Requisitos
 - Git, Podman (o Docker: cambia `podman` por `docker`)
@@ -10,14 +10,14 @@ Tres piezas desacopladas: base de datos PostgreSQL, API REST en Laravel 13 (`api
 ## 1. Base de datos
 
 ```powershell
-podman compose -f backend/compose.yaml up -d
+podman compose up -d
 ```
 
 Si es la primera vez y no existe la base `nexora_api`:
 
 ```powershell
-podman exec backend_db_1 psql -U nexora -d postgres -c "CREATE DATABASE nexora_api;"
-podman exec backend_db_1 psql -U nexora -d postgres -c "CREATE DATABASE nexora_api_test;"
+podman compose exec -T db psql -U nexora -d postgres -c "CREATE DATABASE nexora_api;"
+podman compose exec -T db psql -U nexora -d postgres -c "CREATE DATABASE nexora_api_test;"
 ```
 
 ## 2. API Laravel (`api/`)
@@ -60,14 +60,14 @@ php artisan schedule:work
 | técnico | Gerardo Núñez | `tecnico@example.com` | `demo12345` |
 | negocio | Nora Espinoza | `negocio@example.com` | `demo12345` |
 
-## 3. Frontend Web (`frontend/`)
+## 3. Frontend Web (`web/`)
 
 En otra terminal (con `api/` corriendo en el puerto 8000):
 
 **Primera vez:**
 
 ```powershell
-cd frontend
+cd web
 Copy-Item .env.example .env
 pnpm install
 ```
@@ -75,7 +75,7 @@ pnpm install
 **Cada vez:**
 
 ```powershell
-cd frontend
+cd web
 pnpm dev
 ```
 
@@ -87,9 +87,9 @@ Pendiente de implementación (React Native / Expo). Consumirá la misma API `/ap
 
 ## Apagar
 
-1. `Ctrl + C` en frontend y API.
+1. `Ctrl + C` en web y API.
 2. Opcional — apagar la base:
 
 ```powershell
-podman compose -f backend/compose.yaml down
+podman compose down
 ```
