@@ -26,10 +26,10 @@ No portar a Laravel:
 - Job 24 h: `php artisan nexora:vencer` + schedule diario.
 
 ## Fases
-- Fase 0: Preparación y contrato (rama, BDs, `esquema_python.sql`, golden del contrato).
-- Fase 1: Esqueleto Laravel 13, migraciones y modelos Eloquent.
-- Fase 2: Base transversal (auth, middlewares, servicios compartidos, `CONVENCIONES.md`, seeders).
-- Fase 3+: Migración por módulos (Oleada 1: Cuentas, Catálogo y geo; Oleada 2: Mercado; Oleada 3: Servicios y expediente; Oleada 4: Tableros y métricas).
-- Fase 5: Paridad global (`comparar.py` + `DIFERENCIAS.md`).
-- Fase 6: Frontends (`web/` + `mobile/` vacío + smoke test).
-- Fase 7: Documentación (`ARRANQUE.md`) y cierre.
+- Fase 0: Preparación y contrato — **COMPLETADA** (`esquema_python.sql`, `catalogo.json`, 37 endpoints golden).
+- Fase 1: Esqueleto Laravel 13, migraciones (23 tablas) y modelos Eloquent (21 enums, 23 modelos) — **COMPLETADA**.
+- Fase 2: Base transversal (auth Sanctum, middlewares, servicios compartidos, `CONVENCIONES.md`, seeders idempotentes) — **COMPLETADA**.
+- Fase 3+: Migración por módulos (Cuentas, Catálogo y geo, Mercado, Servicios y expediente, Tableros y métricas) — **COMPLETADA** (74 rutas API).
+- Fase 5: Paridad global (`comparar.py`: 34/37 `[OK]`, 3 diferencias esperadas por exclusión ESP32 en `DIFERENCIAS.md`) — **COMPLETADA**.
+- Fase 6: Frontends (`frontend/` conservado por bloqueo de archivos en Windows al intentar `git mv`, adaptado con `VITE_API_URL` y sin UI ESP32/IA, `pnpm build` OK; `mobile/` vacío con `README.md` y `.gitkeep`; proxy Vite verificado con las 5 cuentas demo, smoke visual en Chrome omitido por falta de `DevToolsActivePort`) — **COMPLETADA**.
+- Fase 7: Documentación (`ARRANQUE.md`) y cierre — **COMPLETADA**.

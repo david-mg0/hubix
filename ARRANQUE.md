@@ -1,8 +1,11 @@
 # Arranque de Nexora
 
-Tres piezas: base de datos, backend y frontend. En Windows usa **Podman** (o Docker: cambia `podman` por `docker`).
+Tres piezas desacopladas: base de datos PostgreSQL, API REST en Laravel 13 (`api/`) y frontend React (`frontend/`). La carpeta `mobile/` queda reservada y vacía para el futuro cliente React Native (Expo), y `backend/` (Python/FastAPI) se conserva únicamente como referencia legacy.
 
-## **Requisitos:** Git, Podman/Docker, Python ≥ 3.12, Node.js, pnpm.
+## Requisitos
+- Git, Podman (o Docker: cambia `podman` por `docker`)
+- PHP ≥ 8.5 (con `pdo_pgsql`, `mbstring`, `openssl`, `fileinfo`, `zip`, `curl`, `bcmath`, `argon2id`), Composer
+- Node.js, pnpm
 
 ## 1. Base de datos
 
@@ -10,51 +13,44 @@ Tres piezas: base de datos, backend y frontend. En Windows usa **Podman** (o Doc
 podman compose -f backend/compose.yaml up -d
 ```
 
-## 2. Configuración del backend
+Si es la primera vez y no existe la base `nexora_api`:
 
 ```powershell
-cd backend
-Copy-Item .env.example .env
+podman exec backend_db_1 psql -U nexora -d postgres -c "CREATE DATABASE nexora_api;"
+podman exec backend_db_1 psql -U nexora -d postgres -c "CREATE DATABASE nexora_api_test;"
 ```
 
-Opcional: cambia `SECRET_KEY` en `.env`. Luego `cd ..`.
-
-## 3. Backend
+## 2. API Laravel (`api/`)
 
 **Primera vez:**
 
 ```powershell
-cd backend
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-pip install -e ".[dev]"
-alembic upgrade head
-python -m app.seed
+cd api
+composer install
+Copy-Item .env.example .env
+php artisan key:generate
+php artisan migrate --seed
 ```
 
 **Cada vez:**
 
 ```powershell
-cd backend
-.\.venv\Scripts\Activate.ps1
-uvicorn app.main:app --reload --port 8000
+cd api
+php artisan serve --port=8000
 ```
 
-Comprobar: http://127.0.0.1:8000/docs
+Comprobar: http://127.0.0.1:8000/salud
+
+**Scheduler (opcional, ciclo 24 h de vencimientos):**
+
+```powershell
+cd api
+php artisan schedule:work
+```
 
 ### Datos de prueba
 
-Con el venv activo, la base encendida y las migraciones aplicadas:
-
-```powershell
-cd backend
-.\.venv\Scripts\Activate.ps1
-python -m app.seed
-```
-
-Se puede correr otra vez: no duplica cuentas, equipos ni trabajos. Al terminar imprime correo y contraseña de cada usuario.
-
-El login en desarrollo abre con el administrador. Todas las cuentas de prueba usan la misma contraseña: `demo12345`.
+`php artisan migrate --seed` (o `php artisan db:seed`, idempotente) siembra 44 cuentas demo con contraseña `demo12345`:
 
 | Lugar | Nombre | Correo | Contraseña |
 |-------|--------|--------|------------|
@@ -64,13 +60,17 @@ El login en desarrollo abre con el administrador. Todas las cuentas de prueba us
 | técnico | Gerardo Núñez | `tecnico@example.com` | `demo12345` |
 | negocio | Nora Espinoza | `negocio@example.com` | `demo12345` |
 
-Hay más cuentas (otros clientes, una empresa en Ensenada, un segundo negocio, administrativos y técnicos). La tabla completa sale al correr la seed.
+## 3. Frontend Web (`frontend/`)
 
-## 4. Frontend
+En otra terminal (con `api/` corriendo en el puerto 8000):
 
-Otra terminal (el backend sigue en la primera):
+**Primera vez:**
 
-**Primera vez:** `cd frontend` → `pnpm install`
+```powershell
+cd frontend
+Copy-Item .env.example .env
+pnpm install
+```
 
 **Cada vez:**
 
@@ -81,32 +81,15 @@ pnpm dev
 
 Abrir: http://localhost:5173
 
----
+## 4. App Móvil (`mobile/`)
+
+Pendiente de implementación (React Native / Expo). Consumirá la misma API `/api/v1` mediante tokens Sanctum Bearer.
 
 ## Apagar
 
-1. `Ctrl + C` en frontend y backend.
+1. `Ctrl + C` en frontend y API.
 2. Opcional — apagar la base:
 
 ```powershell
 podman compose -f backend/compose.yaml down
 ```
-
----
-
-## Día a día
-
-1. Base (paso 1), si no está encendida.
-2. Backend (paso 3). Si la base está vacía: `python -m app.seed`.
-3. Frontend (paso 4).
-4. http://localhost:5173
-
----
-
-## Notas
-
-- Clientes y proveedores los da de alta el administrador; no hay registro público. La primera cuenta admin y el resto de datos de prueba salen de `python -m app.seed`.
-- Web carga pero login/datos fallan → ¿backend en :8000?
-- Error de base / conexión → ¿paso 1? ¿existe `backend/.env`?
-- `pnpm`/`python` no reconocidos → instalar Node/pnpm o Python y reiniciar la terminal.
-- Puerto ocupado → cierra otra instancia de la app.
