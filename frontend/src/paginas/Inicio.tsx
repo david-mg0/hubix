@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { Navigate } from "react-router-dom";
+import { Link, Navigate } from "react-router-dom";
 import {
   historialPropio,
   etiquetaIntencion,
@@ -82,14 +82,11 @@ function TableroRol({ lugar, nombre, fecha }: { lugar: "administrativo" | "tecni
           { etiqueta: "Por informe", valor: porInforme, tono: porInforme > 0 ? "alerta" : undefined },
         ];
 
-<<<<<<< HEAD
-=======
   const enlaceRapido = lugar === "tecnico" ? "/proveedor/trabajos" : "/proveedor/solicitudes";
   const etiquetaCta = lugar === "tecnico" ? "Ir a trabajos" : "Ver mercado";
   const colaMercado = mercado.slice(0, 6);
   const colaInforme = historial.filter((h) => esPendienteInforme(h.estado)).slice(0, 6);
 
->>>>>>> 2292969e032026aaf1771a69c05b6b40329c1e8b
   const tituloTopbar = `${saludo(fecha)}, ${nombre}`;
   const accionesTopbar = useMemo(
     () => (
@@ -118,8 +115,6 @@ function TableroRol({ lugar, nombre, fecha }: { lugar: "administrativo" | "tecni
           </article>
         ))}
       </div>
-<<<<<<< HEAD
-=======
       <div className="tablero-cuerpo">
         <div className="tablero-columna-principal">
           <ColaOperativa
@@ -177,7 +172,6 @@ function TableroRol({ lugar, nombre, fecha }: { lugar: "administrativo" | "tecni
         ) : null}
       </div>
       </BarraScroll>
->>>>>>> 2292969e032026aaf1771a69c05b6b40329c1e8b
     </section>
   );
 }

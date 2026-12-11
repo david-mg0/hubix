@@ -1012,8 +1012,14 @@ export function etiquetaIntencion(valor: string | null | undefined): string {
 
 /** Chips, dropdowns y filtros (mercado); el wizard y el perfil usan `etiqueta` + `texto`. */
 export function etiquetaCortaIntencion(valor: string | null | undefined): string {
-  const item = INTENCIONES_SOLICITUD.find((row) => row.valor === valor);
-  return item?.etiquetaCorta ?? item?.etiqueta ?? valor ?? "";
+  for (const item of INTENCIONES_SOLICITUD) {
+    if (item.valor === valor) {
+      return "etiquetaCorta" in item
+        ? item.etiquetaCorta
+        : (item as { etiqueta: string }).etiqueta;
+    }
+  }
+  return valor ?? "";
 }
 
 export function etiquetaRazon(intencion: string | null | undefined, valor: string | null | undefined): string {

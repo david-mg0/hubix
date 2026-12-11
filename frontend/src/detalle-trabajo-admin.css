@@ -1571,36 +1571,8 @@
   line-height: 1.45;
 }
 
-<<<<<<< HEAD
-.marco-admin .vista-detalle-caso .ficha-crm-seccion-cab--con-estado.ficha-crm-seccion-cab {
-  cursor: default;
-}
-
-.marco-admin .vista-detalle-caso .ficha-crm-seccion-cab-toggle {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  flex: 1;
-  min-width: 0;
-  padding: 0;
-  border: 0;
-  background: none;
-  color: var(--hub-ink, var(--texto));
-  font: inherit;
-  font-size: 13px;
-  font-weight: 600;
-  text-align: left;
-  cursor: pointer;
-}
-
-.marco-admin .vista-detalle-caso .ficha-crm-seccion-cab-toggle > span:first-child {
-  color: var(--hub-faint, var(--texto-suave));
-  width: 12px;
-  flex: none;
-=======
 .vista-detalle-caso .ficha-caso-btn-mapa {
   margin-top: 8px;
->>>>>>> 2292969e032026aaf1771a69c05b6b40329c1e8b
 }
 
 .vista-detalle-caso .ficha-caso-proveedor-meta {

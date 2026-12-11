@@ -20,14 +20,10 @@ import {
   type FeedbackMarcaCasoModal,
 } from "../trabajos-expediente-formularios";
 import { BarraScroll } from "../components/BarraScroll";
-<<<<<<< HEAD
-import { MapaCaso } from "./MapaCaso";
-=======
 import { Pastilla, type TonoPastilla } from "../vista-lista/VistaLista";
 import { tonoEstadoServicio } from "./flujo/servicio-ui";
 import { MapaCaso } from "./MapaCaso";
 import { Badge } from "@/components/ui/badge";
->>>>>>> 2292969e032026aaf1771a69c05b6b40329c1e8b
 import { Button } from "@/components/ui/button";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import {
@@ -426,15 +422,11 @@ function FichaCaso({
               <DialogTitle>Ubicación del servicio</DialogTitle>
               <DialogDescription>{direccionMapa}</DialogDescription>
             </DialogHeader>
-<<<<<<< HEAD
-            <MapaCaso direccion={direccionMapa} />
-=======
             <MapaCaso
               direccion={direccionMapa}
               lat={solicitud.ubicacion?.latitud}
               lng={solicitud.ubicacion?.longitud}
             />
->>>>>>> 2292969e032026aaf1771a69c05b6b40329c1e8b
           </DialogContent>
         </Dialog>
       ) : null}
@@ -831,12 +823,8 @@ function PestaniaServicio({
               <EnlaceFichaPerfil cuentaId={cuentaProveedorId} etiqueta={servicio.proveedor} />
             </div>
             <span className="ficha-crm-caso-meta ficha-caso-proveedor-meta">
-<<<<<<< HEAD
-              {servicio.tecnico ? `Técnico: ${servicio.tecnico}` : "Sin técnico asignado"}
-=======
               <Pastilla tono={tonoEstadoServicio(servicio.estado)}>{etiquetaEstado(servicio.estado)}</Pastilla>
               <span>{servicio.tecnico ? `Técnico: ${servicio.tecnico}` : "Sin técnico asignado"}</span>
->>>>>>> 2292969e032026aaf1771a69c05b6b40329c1e8b
             </span>
           </div>
         </div>

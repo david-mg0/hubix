@@ -416,8 +416,6 @@ export function DetalleUsuarioAdmin() {
               )}
             </SeccionColapsable>
 
-<<<<<<< HEAD
-=======
             {perfilActivo.tipo === "proveedor" ? (
               <SeccionColapsable titulo="Cobertura de trabajo" abierta>
                 <AdminCoberturaProveedor
@@ -487,7 +485,6 @@ export function DetalleUsuarioAdmin() {
                 </div>
               </SeccionColapsable>
             ) : null}
->>>>>>> 2292969e032026aaf1771a69c05b6b40329c1e8b
             </BarraScroll>
           </aside>
 
